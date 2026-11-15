@@ -3,7 +3,10 @@
 Two sets are taken by rule:
 * every sample of the GENtoniK series (hESC and iPSC cortical neurons, DMSO or
   maturation compounds), the Group A bulk dataset from the Engram meeting;
-* bulk MCF7 and A549 samples, the two sci-Plex lines, spread across series.
+* bulk MCF7 and A549 samples, the two sci-Plex lines, spread across series;
+plus a training pool of bulk samples from series disjoint from both.
+
+Usage: python fetch_archs4.py [gentonik] [cell_lines] [training]   (default: all three)
 """
 
 from __future__ import annotations
@@ -140,8 +143,9 @@ def main() -> None:
     training = shuffled.groupby("first_series", sort=False).head(int(tr["max_per_series"])).head(int(tr["n_samples"]))
     print("training candidates", len(pool_meta), "chosen", len(training), "series", training["first_series"].nunique(), flush=True)
 
+    wanted = [a for a in sys.argv[1:] if not a.startswith("--")]
     for name, frame in [("gentonik", gentonik), ("cell_lines", lines_meta), ("training", training)]:
-        if (out / f"{name}_archs4.h5ad").exists():
+        if (wanted and name not in wanted) or (out / f"{name}_archs4.h5ad").exists():
             continue
         indices = frame.index.to_numpy()
         print(f"reading {indices.size} columns for {name}", flush=True)

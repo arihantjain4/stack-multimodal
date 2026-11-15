@@ -308,12 +308,42 @@ Cheaper next steps on the frozen checkpoint:
 - Make the side channel larger and train it longer, reporting the PCA control alongside.
 - Add the multi-depth embedding view (A5) for identity tasks.
 
-## 10. Reproduce
+## 10. Run a method on your own data
+
+`run_bulk.py` applies any method to a raw-count `.h5ad` (samples × genes). It needs only the files committed in `results/`; the STACK checkpoint is downloaded from Hugging Face on first use (`stack.repo_id`).
 
 ```bash
 cd bulk_stack
+../.venv/bin/pip install -r requirements.txt     # once, on top of the STACK package
+../.venv/bin/python run_bulk.py --list           # every method name
+../.venv/bin/python run_bulk.py my_bulk.h5ad my_bulk_stack.h5ad --method depth_scale_x1
+../.venv/bin/python run_bulk.py my_bulk.h5ad my_bulk_stack.h5ad --method context_x1 --group-column cell_line
+../.venv/bin/python run_bulk.py my_bulk.h5ad my_bulk_stack.h5ad --method side_channel --symbol-column symbol
+```
+
+- **Input:** raw counts, not TPM or log values; the script warns on non-integer input. Genes are matched to the 15,012-gene STACK panel by symbol, taken from `var_names` or from `--symbol-column`. Panel genes absent from the input are hidden from the model, so the output contains a prediction for them.
+- **Windows:** STACK looks at up to `benchmark.window_size` (64) samples at once. `--group-column` keeps samples of different groups (for example cell line or batch) out of each other's windows. This matters most for the context methods, whose "neighbours" are the other samples in the window.
+- **Output:** the input `obs`, with `X` the input counts on the panel, `layers["predicted_fraction"]` the predicted expression profile (each row sums to 1), `layers["predicted_counts"]` that profile times the sample's library size, `obsm["X_stack"]` the 1,600-dimensional embedding, and `var["measured"]`. The method and settings are recorded in `uns["stack_bulk"]`.
+
+Which method to use:
+
+| goal | method | notes |
+|---|---|---|
+| embeddings or a profile, no training involved | `depth_scale_x1` | the default fix; leaves single cells unchanged |
+| fill in genes in a cohort of similar samples | `context_x1` with `--group-column` | best scores; cannot predict genes missing from every sample (it warns) |
+| fill in genes for one sample or a mixed set | `side_channel` | best trained variant; costs 0.01–0.03 on single cells |
+| the original model, for comparison | `baseline` | |
+| a non-STACK reference | `pca_imputer` | the linear control; its "embedding" is 64 PCA coefficients |
+
+Check on the GENtoniK bulk file: `run_bulk.py` reproduces the benchmark's decoder fidelity on native GENtoniK exactly for `baseline` (0.287), `depth_scale_x1` (0.850) and ungrouped `context_x1` (0.963). With `--group-column line`, `context_x1` reaches 0.987 because its neighbours are the same cell line. `side_channel` gives 0.903 against the benchmark's 0.897, because the 256 panel genes missing from the file are marked as unknown instead of zero.
+
+## 11. Reproduce
+
+```bash
+cd bulk_stack
+../.venv/bin/pip install -r requirements.txt
 # Data (ARCHS4 is streamed remotely; SCP1756 needs the same access as engram_inference)
-../.venv/bin/python fetch_archs4.py          # GENtoniK, MCF7/A549 bulk, 384-sample training pool
+../.venv/bin/python fetch_archs4.py          # GENtoniK, MCF7/A549 bulk, 384-sample training pool (or name one: gentonik | cell_lines | training)
 ../.venv/bin/python fetch_singlecell.py      # organoid cells and sci-Plex controls (raw downloads shared with engram_inference/data)
 ../.venv/bin/python profiles.py              # data/profiles.h5ad: cells, pseudobulks, thinned, bulk, depth sweep
 # Unmodified STACK across dataset types
@@ -346,12 +376,14 @@ Everything runs on CPU. On 4 cores, `run_variants.py` takes about 40 minutes and
 | `train_bulk.py` | pool statistics, β fit, bulk head, side channel, PCA control |
 | `train_adapter.py` | the first FiLM + LoRA adapter |
 | `run_variants.py` | evaluates every configured variant |
+| `run_bulk.py` | runs one method on your own count matrix |
+| `requirements.txt` | extra packages on top of STACK |
 | `treatment_effect.py` | GENtoniK fold-change task, with published DESeq2 comparison |
 | `figures.py`, `summarize.py` | figures and tables |
 | `docs/brainstorm_agent.md` | the full brainstorm |
 | `results/` | per-variant `*_sets.csv` and `*_cross_modal.json`, training histories, trained weights (`*.pt`, `*.npz`), `treatment_effect*.csv` |
 
-## 11. Limitations
+## 12. Limitations
 
 - **Small cohorts.** Two real bulk cohorts with labels (29 and 96 samples) and one bulk downstream task. GENtoniK differences of ±0.01–0.02 are within mask-draw noise, even though the per-profile bootstrap CIs are narrower.
 - **Peer information.** The LOO baseline and the context decoder both use the peers' values of hidden genes. Both are fair within-cohort imputation settings, but neither applies to a single isolated sample; `context_x1_pool_prior` is the single-sample variant.

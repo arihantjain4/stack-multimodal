@@ -14,6 +14,8 @@ figures:
   embedding_panels: 2
 
 stack:
+  # Downloaded from this Hugging Face repo into paths.models when missing.
+  repo_id: arcinstitute/Stack-Large-Aligned
   checkpoint_name: bc_large_aligned.ckpt
   genelist_name: basecount_1000per_15000max.pkl
   random_seed: 0

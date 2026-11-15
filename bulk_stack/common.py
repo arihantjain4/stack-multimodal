@@ -38,8 +38,17 @@ def set_threads() -> None:
     torch.set_num_threads(int(threads))
 
 
+def model_file(cfg: dict, key: str) -> Path:
+    target = path(cfg, "models") / cfg["stack"][key]
+    if not target.exists():
+        from huggingface_hub import hf_hub_download
+
+        hf_hub_download(repo_id=cfg["stack"]["repo_id"], filename=cfg["stack"][key], local_dir=str(target.parent))
+    return target
+
+
 def load_gene_list(cfg: dict) -> list[str]:
-    with (path(cfg, "models") / cfg["stack"]["genelist_name"]).open("rb") as handle:
+    with model_file(cfg, "genelist_name").open("rb") as handle:
         return [str(gene) for gene in pickle.load(handle)]
 
 
@@ -48,7 +57,7 @@ def load_stack(cfg: dict):
     from stack.model_loading import load_model_from_checkpoint
 
     model = load_model_from_checkpoint(
-        str(path(cfg, "models") / cfg["stack"]["checkpoint_name"]),
+        str(model_file(cfg, "checkpoint_name")),
         model_class="ICL_FinetunedModel",
     )
     model.eval()
