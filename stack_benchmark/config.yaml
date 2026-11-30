@@ -25,7 +25,7 @@ stack:
   readouts: [sample, mean, context, context_prior]
   context_beta: 1.0
   # null loads no trained adapter. A path is a file written by `python -m stack_benchmark train`.
-  adapter: null
+  adapter: stack_benchmark/models/cpu_adapter.pt
 
 sciplex:
   figshare_article_id: 24681285
