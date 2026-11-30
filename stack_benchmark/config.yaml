@@ -19,6 +19,13 @@ stack:
   random_seed: 0
   # A second seed reorders the same context cells inside the window.
   shuffle_seed: 1
+  # sample: one negative-binomial draw. mean: the draw's mean.
+  # context: observed context cells, tilted by the model's composition ratio, wrapped to the query length.
+  # context_prior: those context cells with the ratio turned off.
+  readouts: [sample, mean, context, context_prior]
+  context_beta: 1.0
+  # null loads no trained adapter. A path is a file written by `python -m stack_benchmark train`.
+  adapter: null
 
 sciplex:
   figshare_article_id: 24681285
@@ -34,8 +41,13 @@ sciplex:
   cell_line: null
   time: null
   dose: null
-  # Cap on how many perturbations to score, taken from the largest eligible group.
+  # Cap on how many perturbations to score inside one group.
   max_perturbations: 3
+  # strongest: largest expression changes. diverse: changes at least diverse_null_multiple
+  # times the control-vs-control noise, picked to point in different directions.
+  # 1.5 drops groups whose most different compounds are only barely above that noise.
+  selections: [strongest, diverse]
+  diverse_null_multiple: 1.5
 
 metrics:
   # Rhaister / State defaults.
@@ -44,6 +56,24 @@ metrics:
   de_overlap_k: null
   # Added to both means before log2 fold change so a zero mean stays finite.
   pseudocount: 1.0
+
+# CPU adapter. `python -m stack_benchmark train` only reports the freeze split.
+# `python -m stack_benchmark train --steps <n>` is what actually updates weights.
+training:
+  lora_last_layers: 2
+  lora_rank: 8
+  lora_alpha: 16
+  context_rank: 16
+  lr: 0.0001
+  weight_decay: 0.01
+  swap_margin: 0.2
+  loss_nb: 1.0
+  loss_delta: 1.0
+  loss_swap: 1.0
+  grad_clip: 1.0
+  seed: 0
+  save_every: 50
+  adapter_name: cpu_adapter.pt
 
 # Earlier STACK generations already in the repo. Scored only when every file
 # in a directory is the same set of cells under a different context.

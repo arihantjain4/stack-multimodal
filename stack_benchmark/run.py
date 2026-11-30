@@ -16,7 +16,8 @@ from scipy import sparse
 
 from .de import compare_groups, expression_delta
 from .metrics import discrimination_score, pearson_delta, profile_shift, score_perturbations
-from .model import checkpoint_path, genelist_path, load_genes, load_model, predict, read_model_config, window_split
+from .model import checkpoint_path, forward_window, genelist_path, load_genes, load_model, read_model_config, window_split
+from .readout import matrices
 from .sciplex import load_cohort
 
 ZONE = ZoneInfo("America/New_York")
@@ -153,14 +154,125 @@ def _existing_generations(cfg: dict) -> list[dict]:
     return reports
 
 
-def _predict_named(model, label, context, query, genes, genelist, stack_cfg, seed, negatives: list[int]):
+def _forward(model, label, context, query, stack_cfg, ratio, seed, readouts, beta, negatives: list[int]):
     started = time.perf_counter()
     print(f"predict {label} context={context.shape[0]} query={query.shape[0]}", flush=True)
-    call_cfg = dict(stack_cfg)
-    counts, negative = predict(model, context, query, genes, genelist, call_cfg, seed)
-    negatives.append(negative)
+    call = dict(stack_cfg)
+    call["context_ratio"] = ratio
+    window = forward_window(model, context, query, call, seed)
+    negatives.append(int(window["negative_sample"]))
     print(f"done {label} {time.perf_counter() - started:.1f}s", flush=True)
-    return counts
+    return matrices(window, context, query, readouts, beta)
+
+
+def _empty_pack():
+    return {"delta": [], "lfc": [], "fdr": [], "profile": []}
+
+
+def _push(pack, counts, reference, pseudocount):
+    delta, fold_change, fdr, profile = _effects(counts, reference, pseudocount)
+    pack["delta"].append(delta)
+    pack["lfc"].append(fold_change)
+    pack["fdr"].append(fdr)
+    pack["profile"].append(profile)
+
+
+def _finish(names, real, pack, fdr_threshold, overlap_k, matched_profiles=None):
+    scored = _score(names, real, pack, fdr_threshold, overlap_k)
+    if matched_profiles is not None:
+        _attach_shift(scored, matched_profiles, pack["profile"])
+    return scored
+
+
+def _score_cohort(model, cohort, splits, headline, stack_cfg, readouts, beta, pseudocount, fdr_threshold, overlap_k, negatives):
+    names = list(cohort["info"]["perturbations"])
+    query = cohort["query"]
+    if float(np.median(query.sum(axis=1))) <= 0:
+        raise RuntimeError("Query cells have no counts on the model genes")
+    reference = query
+    real_rows = _empty_pack()
+    for name in names:
+        _push(real_rows, cohort["perturbations"][name]["truth"], reference, pseudocount)
+        print(f"real DE {cohort['info']['selection']} {name}", flush=True)
+    real = {key: _stack(real_rows[key]) for key in ("delta", "lfc", "fdr")}
+    split_half = pearson_delta(
+        real["delta"],
+        _stack([
+            expression_delta(cohort["perturbations"][name]["context"][: headline["n_context"]], reference)
+            for name in names
+        ]),
+    )
+    seed = int(stack_cfg["random_seed"])
+    by_ratio = {name: [] for name in readouts}
+    matched = {name: None for name in readouts}
+
+    def collect(label, contexts, queries, ratio, condition_seed):
+        packs = {name: _empty_pack() for name in readouts}
+        shared = None
+        for name, context, query_rows in zip(names, contexts, queries, strict=True):
+            produced = _forward(
+                model, f"{cohort['info']['selection']} {name} {label}",
+                context, query_rows, stack_cfg, ratio, condition_seed, readouts, beta, negatives,
+            )
+            if shared is None:
+                shared = produced
+            for readout, counts in produced.items():
+                _push(packs[readout], counts, reference, pseudocount)
+        return packs
+
+    for split in splits:
+        contexts = [cohort["perturbations"][name]["context"][: split["n_context"]] for name in names]
+        packs = collect(f"ratio={split['context_ratio']}", contexts, [query[: split["n_query"]]] * len(names), split["context_ratio"], seed)
+        for readout, pack in packs.items():
+            scored = _finish(names, real, pack, fdr_threshold, overlap_k)
+            scored.update(split)
+            by_ratio[readout].append(scored)
+            if split is headline:
+                matched[readout] = pack["profile"]
+
+    query_headline = query[: headline["n_query"]]
+    matched_context = [cohort["perturbations"][name]["context"][: headline["n_context"]] for name in names]
+    swapped_context = [cohort["perturbations"][names[(index + 1) % len(names)]]["context"][: headline["n_context"]] for index in range(len(names))]
+    removed_context = cohort["control_context"][: headline["n_context"]]
+    swapped = collect("swapped", swapped_context, [query_headline] * len(names), headline["context_ratio"], seed)
+    shuffled = collect("shuffled", matched_context, [query_headline] * len(names), headline["context_ratio"], int(stack_cfg["shuffle_seed"]))
+    removed_once = _forward(
+        model, f"{cohort['info']['selection']} removed",
+        removed_context, query_headline, stack_cfg, headline["context_ratio"], seed, readouts, beta, negatives,
+    )
+    readouts_out = {}
+    for readout in readouts:
+        curve = by_ratio[readout]
+        removed_pack = _empty_pack()
+        for _name in names:
+            _push(removed_pack, removed_once[readout], reference, pseudocount)
+        dependence = {
+            "swapped": _finish(names, real, swapped[readout], fdr_threshold, overlap_k, matched[readout]),
+            "shuffled": _finish(names, real, shuffled[readout], fdr_threshold, overlap_k, matched[readout]),
+            "removed": _finish(names, real, removed_pack, fdr_threshold, overlap_k, matched[readout]),
+        }
+        readouts_out[readout] = {
+            "perturbation": {key: curve[-1][key] for key in (*HEADLINE, "per_perturbation")},
+            "icl": [{key: row[key] for key in (*HEADLINE, "context_ratio", "n_context", "n_query", "per_perturbation")} for row in curve],
+            "icl_gain": curve[-1]["pearson_delta_mean"] - curve[0]["pearson_delta_mean"],
+            "dependence": dependence,
+            "baseline_other_perturbations": _other_perturbation_baseline(real["delta"]),
+        }
+    return {
+        "info": {
+            **cohort["info"],
+            "median_library": {
+                "query": _library(query),
+                "control_context": _library(cohort["control_context"]),
+                "perturbations": {
+                    name: {"context": _library(block["context"]), "truth": _library(block["truth"])}
+                    for name, block in cohort["perturbations"].items()
+                },
+            },
+            "split_half_pearson": float(np.mean(split_half)),
+        },
+        "readouts": readouts_out,
+    }
 
 
 def run(config_path: str | None = None) -> dict:
@@ -193,138 +305,46 @@ def run(config_path: str | None = None) -> dict:
     n_query = max(item["n_query"] for item in splits)
     n_truth = headline["n_query"]
 
+    readouts = [str(name) for name in stack_cfg.get("readouts") or ["sample"]]
+    beta = float(stack_cfg.get("context_beta", 1.0))
     generator = np.random.default_rng(int(stack_cfg["random_seed"]))
-    cohort = load_cohort(cfg, genes, n_context, n_query, n_truth, generator)
-    names = list(cohort["info"]["perturbations"])
-    query = cohort["query"]
-    if float(np.median(query.sum(axis=1))) <= 0:
-        raise RuntimeError("Query cells have no counts on the model genes")
-    reference = query
-    real = {"delta": [], "lfc": [], "fdr": []}
-    for name in names:
-        delta, fold_change, fdr, _profile = _effects(cohort["perturbations"][name]["truth"], reference, pseudocount)
-        real["delta"].append(delta)
-        real["lfc"].append(fold_change)
-        real["fdr"].append(fdr)
-        print(f"real DE {name}", flush=True)
-    real = {key: _stack(rows) for key, rows in real.items()}
-
+    loaded = load_cohort(cfg, genes, n_context, n_query, n_truth, generator)
     print("loading STACK", flush=True)
     model = load_model(cfg)
     if int(model.n_cells) != n_cells:
         raise RuntimeError("Loaded model window does not match the checkpoint")
+    from .cpu import attach_adapter
 
+    attach_adapter(model, stack_cfg.get("adapter"))
     negatives: list[int] = []
-    seed = int(stack_cfg["random_seed"])
-    by_ratio = []
-    matched_profiles = None
-    for split in splits:
-        call = dict(stack_cfg)
-        call["context_ratio"] = split["context_ratio"]
-        pred = {"delta": [], "lfc": [], "fdr": []}
-        profiles = []
-        for name in names:
-            counts = _predict_named(
-                model,
-                f"{name} ratio={split['context_ratio']}",
-                cohort["perturbations"][name]["context"][: split["n_context"]],
-                query[: split["n_query"]],
-                genes,
-                genelist,
-                call,
-                seed,
-                negatives,
-            )
-            delta, fold_change, fdr, profile = _effects(counts, reference, pseudocount)
-            pred["delta"].append(delta)
-            pred["lfc"].append(fold_change)
-            pred["fdr"].append(fdr)
-            profiles.append(profile)
-        scored = _score(names, real, pred, fdr_threshold, overlap_k)
-        scored.update(split)
-        by_ratio.append(scored)
-        if split is headline:
-            matched_profiles = profiles
-
-    def _condition(label, contexts, queries, condition_seed):
-        call = dict(stack_cfg)
-        call["context_ratio"] = headline["context_ratio"]
-        pred = {"delta": [], "lfc": [], "fdr": []}
-        profiles = []
-        for name, context, query_rows in zip(names, contexts, queries, strict=True):
-            counts = _predict_named(model, f"{name} {label}", context, query_rows, genes, genelist, call, condition_seed, negatives)
-            delta, fold_change, fdr, profile = _effects(counts, reference, pseudocount)
-            pred["delta"].append(delta)
-            pred["lfc"].append(fold_change)
-            pred["fdr"].append(fdr)
-            profiles.append(profile)
-        return _attach_shift(_score(names, real, pred, fdr_threshold, overlap_k), matched_profiles, profiles)
-
-    query_headline = query[: headline["n_query"]]
-    swapped_context = [cohort["perturbations"][names[(index + 1) % len(names)]]["context"][: headline["n_context"]] for index in range(len(names))]
-    matched_context = [cohort["perturbations"][name]["context"][: headline["n_context"]] for name in names]
-    removed_context = cohort["control_context"][: headline["n_context"]]
-    removed_counts = _predict_named(
-        model,
-        "removed",
-        removed_context,
-        query_headline,
-        genes,
-        genelist,
-        {**stack_cfg, "context_ratio": headline["context_ratio"]},
-        seed,
-        negatives,
-    )
-    removed_delta, removed_lfc, removed_fdr, removed_profile = _effects(removed_counts, reference, pseudocount)
-    removed_pred = {
-        "delta": [removed_delta] * len(names),
-        "lfc": [removed_lfc] * len(names),
-        "fdr": [removed_fdr] * len(names),
-    }
-    dependence = {
-        "swapped": _condition("swapped", swapped_context, [query_headline] * len(names), seed),
-        "shuffled": _condition("shuffled", matched_context, [query_headline] * len(names), int(stack_cfg["shuffle_seed"])),
-        "removed": _attach_shift(
-            _score(names, real, removed_pred, fdr_threshold, overlap_k),
-            matched_profiles,
-            [removed_profile] * len(names),
-        ),
-    }
-
+    cohorts = [
+        _score_cohort(
+            model, cohort, splits, headline, stack_cfg, readouts, beta,
+            pseudocount, fdr_threshold, overlap_k, negatives,
+        )
+        for cohort in loaded["cohorts"]
+    ]
     created = datetime.now(ZONE)
     result = {
         "created_at": created.isoformat(timespec="seconds"),
         "suite": "Rhaister state_metrics.py (State paper Fig. 2, Adduri et al. 2025)",
         "delta": "mean(log1p counts), treated minus the same control cells",
-        "prediction": "one seeded negative-binomial draw per query cell from mode=predict",
+        "readouts": readouts,
+        "context_beta": beta,
         "model": {
             "repo_id": stack_cfg["repo_id"],
             "checkpoint": stack_cfg["checkpoint_name"],
+            "adapter": stack_cfg.get("adapter"),
             "n_cells": n_cells,
             "n_genes": len(genes),
             "device": str(next(model.parameters()).device),
-        },
-        "cohort": {
-            **cohort["info"],
-            "median_library": {
-                "query": _library(query),
-                "control_context": _library(cohort["control_context"]),
-                "perturbations": {
-                    name: {"context": _library(block["context"]), "truth": _library(block["truth"])}
-                    for name, block in cohort["perturbations"].items()
-                },
-            },
         },
         "window": {
             "prompt_ratio": stack_cfg["prompt_ratio"],
             "splits": splits,
             "note": "A larger context_ratio uses more context cells and fewer query cells. The public window ties the two together.",
         },
-        "perturbation": {key: by_ratio[-1][key] for key in (*HEADLINE, "per_perturbation")},
-        "icl": [{key: row[key] for key in (*HEADLINE, "context_ratio", "n_context", "n_query", "per_perturbation")} for row in by_ratio],
-        "icl_gain": by_ratio[-1]["pearson_delta_mean"] - by_ratio[0]["pearson_delta_mean"],
-        "dependence": dependence,
-        "baseline_other_perturbations": _other_perturbation_baseline(real["delta"]),
+        "cohorts": cohorts,
         "existing_generations": _existing_generations(cfg),
         "negative_prediction_entries": int(sum(negatives)),
     }
@@ -336,6 +356,32 @@ def run(config_path: str | None = None) -> dict:
     return result
 
 
+def _rows_from_payload(payload: dict, label: str) -> list[dict]:
+    if payload.get("cohorts"):
+        rows = []
+        for cohort in payload["cohorts"]:
+            info = cohort.get("info", {})
+            for readout, block in cohort.get("readouts", {}).items():
+                rows.append(_metric_row(label, info.get("selection", ""), readout, block, info))
+        return rows
+    return [_metric_row(label, "", "sample", payload, {})]
+
+
+def _metric_row(label, selection, readout, block, info) -> dict:
+    perturbation = block.get("perturbation", {})
+    dependence = block.get("dependence", {})
+    baseline = block.get("baseline_other_perturbations", {})
+    row = {"run": label, "selection": selection, "readout": readout}
+    for key in HEADLINE:
+        row[key] = perturbation.get(key)
+    row["icl_gain"] = block.get("icl_gain")
+    for name in ("swapped", "shuffled", "removed"):
+        row[f"{name}_shift"] = (dependence.get(name) or {}).get("profile_shift")
+    row["baseline_pearson_delta"] = baseline.get("pearson_delta_mean")
+    row["split_half_pearson"] = info.get("split_half_pearson")
+    return row
+
+
 def compare(config_path: str | None = None) -> list[dict]:
     """Print headline metrics for every saved run, oldest first."""
     cfg = load_config(config_path)
@@ -343,25 +389,19 @@ def compare(config_path: str | None = None) -> list[dict]:
     rows = []
     for path in paths:
         payload = json.loads(path.read_text())
-        perturbation = payload.get("perturbation", {})
-        dependence = payload.get("dependence", {})
-        baseline = payload.get("baseline_other_perturbations", {})
-        row = {"run": payload.get("created_at", path.stem)}
-        for key in HEADLINE:
-            row[key] = perturbation.get(key)
-        row["icl_gain"] = payload.get("icl_gain")
-        for name in ("swapped", "shuffled", "removed"):
-            row[f"{name}_shift"] = (dependence.get(name) or {}).get("profile_shift")
-        row["baseline_pearson_delta"] = baseline.get("pearson_delta_mean")
-        rows.append(row)
+        rows.extend(_rows_from_payload(payload, payload.get("created_at", path.stem)))
     if not rows:
         print("No saved runs.")
         return rows
-    columns = list(rows[0])
-    widths = {column: max(len(column), *(len(_format(row[column])) for row in rows)) for column in columns}
+    columns = []
+    for row in rows:
+        for key in row:
+            if key not in columns:
+                columns.append(key)
+    widths = {column: max(len(column), *(len(_format(row.get(column))) for row in rows)) for column in columns}
     print("  ".join(column.ljust(widths[column]) for column in columns))
     for row in rows:
-        print("  ".join(_format(row[column]).ljust(widths[column]) for column in columns))
+        print("  ".join(_format(row.get(column)).ljust(widths[column]) for column in columns))
     return rows
 
 
