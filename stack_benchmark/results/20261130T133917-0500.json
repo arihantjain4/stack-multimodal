@@ -1,0 +1,438 @@
+{
+  "created_at": "2026-11-30T13:39:17-05:00",
+  "suite": "Rhaister state_metrics.py (State paper Fig. 2, Adduri et al. 2025)",
+  "delta": "mean(log1p counts), treated minus the same control cells",
+  "prediction": "one seeded negative-binomial draw per query cell from mode=predict",
+  "model": {
+    "repo_id": "arcinstitute/Stack-Large-Aligned",
+    "checkpoint": "bc_large_aligned.ckpt",
+    "n_cells": 512,
+    "n_genes": 15012,
+    "device": "cpu"
+  },
+  "cohort": {
+    "cell_line": "MCF7",
+    "time": 24.0,
+    "dose": 10000.0,
+    "control": "control",
+    "control_dose": 0.0,
+    "perturbations": [
+      "Panobinostat (LBH589)",
+      "Pracinostat (SB939)",
+      "Abexinostat (PCI-24781)"
+    ],
+    "perturbation_cells": {
+      "Panobinostat (LBH589)": 561,
+      "Pracinostat (SB939)": 521,
+      "Abexinostat (PCI-24781)": 536
+    },
+    "screen_delta_norm": {
+      "Panobinostat (LBH589)": 11.788732528686523,
+      "Pracinostat (SB939)": 11.71153736114502,
+      "Abexinostat (PCI-24781)": 11.203638076782227
+    },
+    "selection": "strongest expression changes among groups that fill the window",
+    "control_cells": 7786,
+    "n_screened": 305,
+    "n_context": 333,
+    "n_query": 358,
+    "n_truth": 179,
+    "median_library": {
+      "query": 1458.0,
+      "control_context": 1168.0,
+      "perturbations": {
+        "Panobinostat (LBH589)": {
+          "context": 966.0,
+          "truth": 978.0
+        },
+        "Pracinostat (SB939)": {
+          "context": 982.0,
+          "truth": 910.0
+        },
+        "Abexinostat (PCI-24781)": {
+          "context": 984.0,
+          "truth": 914.0
+        }
+      }
+    }
+  },
+  "window": {
+    "prompt_ratio": 0.25,
+    "splits": [
+      {
+        "context_ratio": 0.05,
+        "n_context": 154,
+        "n_query": 358
+      },
+      {
+        "context_ratio": 0.2,
+        "n_context": 231,
+        "n_query": 281
+      },
+      {
+        "context_ratio": 0.4,
+        "n_context": 333,
+        "n_query": 179
+      }
+    ],
+    "note": "A larger context_ratio uses more context cells and fewer query cells. The public window ties the two together."
+  },
+  "perturbation": {
+    "pearson_delta_mean": 0.4904957316813614,
+    "discrimination_mean": 0.6666666666666666,
+    "spearman_lfc_sig_mean": 0.7824449067638669,
+    "pr_auc_mean": 0.3957332425604228,
+    "de_overlap_mean": 0.49308621555350696,
+    "de_spearman_sig": 0.5,
+    "per_perturbation": [
+      {
+        "perturbation": "Panobinostat (LBH589)",
+        "pearson_delta": 0.4510145452436857,
+        "discrimination": 0.33333333333333337,
+        "spearman_lfc_sig": 0.7456828677064505,
+        "pr_auc": 0.3702437093318838,
+        "de_overlap": 0.46950517836593786,
+        "n_significant_real": 2607,
+        "n_significant_pred": 8148
+      },
+      {
+        "perturbation": "Pracinostat (SB939)",
+        "pearson_delta": 0.48322943050145545,
+        "discrimination": 0.6666666666666667,
+        "spearman_lfc_sig": 0.7920801488346073,
+        "pr_auc": 0.3912449587937097,
+        "de_overlap": 0.48938506588579794,
+        "n_significant_real": 2732,
+        "n_significant_pred": 8187
+      },
+      {
+        "perturbation": "Abexinostat (PCI-24781)",
+        "pearson_delta": 0.537243219298943,
+        "discrimination": 1.0,
+        "spearman_lfc_sig": 0.8095717037505429,
+        "pr_auc": 0.42571105955567495,
+        "de_overlap": 0.520368402408785,
+        "n_significant_real": 2823,
+        "n_significant_pred": 8180
+      }
+    ]
+  },
+  "icl": [
+    {
+      "pearson_delta_mean": 0.48205253563180267,
+      "discrimination_mean": 0.6666666666666666,
+      "spearman_lfc_sig_mean": 0.776795908277923,
+      "pr_auc_mean": 0.4088769900634109,
+      "de_overlap_mean": 0.48509309549033847,
+      "de_spearman_sig": 0.5,
+      "context_ratio": 0.05,
+      "n_context": 154,
+      "n_query": 358,
+      "per_perturbation": [
+        {
+          "perturbation": "Panobinostat (LBH589)",
+          "pearson_delta": 0.4434617143276208,
+          "discrimination": 0.33333333333333337,
+          "spearman_lfc_sig": 0.7452614207274186,
+          "pr_auc": 0.3790544597482602,
+          "de_overlap": 0.46490218642117376,
+          "n_significant_real": 2607,
+          "n_significant_pred": 8944
+        },
+        {
+          "perturbation": "Pracinostat (SB939)",
+          "pearson_delta": 0.47614513399412633,
+          "discrimination": 0.6666666666666667,
+          "spearman_lfc_sig": 0.7847323537462394,
+          "pr_auc": 0.405269010669075,
+          "de_overlap": 0.4816983894582723,
+          "n_significant_real": 2732,
+          "n_significant_pred": 8990
+        },
+        {
+          "perturbation": "Abexinostat (PCI-24781)",
+          "pearson_delta": 0.5265507585736607,
+          "discrimination": 1.0,
+          "spearman_lfc_sig": 0.800393950360111,
+          "pr_auc": 0.4423074997728976,
+          "de_overlap": 0.5086787105915692,
+          "n_significant_real": 2823,
+          "n_significant_pred": 8952
+        }
+      ]
+    },
+    {
+      "pearson_delta_mean": 0.48315234626571635,
+      "discrimination_mean": 0.6666666666666666,
+      "spearman_lfc_sig_mean": 0.7782651348168979,
+      "pr_auc_mean": 0.40760073903868355,
+      "de_overlap_mean": 0.484070208391502,
+      "de_spearman_sig": 1.0,
+      "context_ratio": 0.2,
+      "n_context": 231,
+      "n_query": 281,
+      "per_perturbation": [
+        {
+          "perturbation": "Panobinostat (LBH589)",
+          "pearson_delta": 0.4442836273140129,
+          "discrimination": 0.33333333333333337,
+          "spearman_lfc_sig": 0.742619394755525,
+          "pr_auc": 0.3789587928917581,
+          "de_overlap": 0.46183352512466436,
+          "n_significant_real": 2607,
+          "n_significant_pred": 8705
+        },
+        {
+          "perturbation": "Pracinostat (SB939)",
+          "pearson_delta": 0.4766288032609743,
+          "discrimination": 0.6666666666666667,
+          "spearman_lfc_sig": 0.7880484541666021,
+          "pr_auc": 0.40303766111378025,
+          "de_overlap": 0.4816983894582723,
+          "n_significant_real": 2732,
+          "n_significant_pred": 8733
+        },
+        {
+          "perturbation": "Abexinostat (PCI-24781)",
+          "pearson_delta": 0.5285446082221619,
+          "discrimination": 1.0,
+          "spearman_lfc_sig": 0.8041275555285665,
+          "pr_auc": 0.4408057631105122,
+          "de_overlap": 0.5086787105915692,
+          "n_significant_real": 2823,
+          "n_significant_pred": 8778
+        }
+      ]
+    },
+    {
+      "pearson_delta_mean": 0.4904957316813614,
+      "discrimination_mean": 0.6666666666666666,
+      "spearman_lfc_sig_mean": 0.7824449067638669,
+      "pr_auc_mean": 0.3957332425604228,
+      "de_overlap_mean": 0.49308621555350696,
+      "de_spearman_sig": 0.5,
+      "context_ratio": 0.4,
+      "n_context": 333,
+      "n_query": 179,
+      "per_perturbation": [
+        {
+          "perturbation": "Panobinostat (LBH589)",
+          "pearson_delta": 0.4510145452436857,
+          "discrimination": 0.33333333333333337,
+          "spearman_lfc_sig": 0.7456828677064505,
+          "pr_auc": 0.3702437093318838,
+          "de_overlap": 0.46950517836593786,
+          "n_significant_real": 2607,
+          "n_significant_pred": 8148
+        },
+        {
+          "perturbation": "Pracinostat (SB939)",
+          "pearson_delta": 0.48322943050145545,
+          "discrimination": 0.6666666666666667,
+          "spearman_lfc_sig": 0.7920801488346073,
+          "pr_auc": 0.3912449587937097,
+          "de_overlap": 0.48938506588579794,
+          "n_significant_real": 2732,
+          "n_significant_pred": 8187
+        },
+        {
+          "perturbation": "Abexinostat (PCI-24781)",
+          "pearson_delta": 0.537243219298943,
+          "discrimination": 1.0,
+          "spearman_lfc_sig": 0.8095717037505429,
+          "pr_auc": 0.42571105955567495,
+          "de_overlap": 0.520368402408785,
+          "n_significant_real": 2823,
+          "n_significant_pred": 8180
+        }
+      ]
+    }
+  ],
+  "icl_gain": 0.008443196049558732,
+  "dependence": {
+    "swapped": {
+      "pearson_delta_mean": 0.4904824599363892,
+      "discrimination_mean": 0.6666666666666666,
+      "spearman_lfc_sig_mean": 0.7822502227549145,
+      "pr_auc_mean": 0.3952731685033039,
+      "de_overlap_mean": 0.4923503169146613,
+      "de_spearman_sig": -1.0,
+      "per_perturbation": [
+        {
+          "perturbation": "Panobinostat (LBH589)",
+          "pearson_delta": 0.44972520591102194,
+          "discrimination": 0.33333333333333337,
+          "spearman_lfc_sig": 0.7488045522992423,
+          "pr_auc": 0.3686902632089517,
+          "de_overlap": 0.4687380130418105,
+          "n_significant_real": 2607,
+          "n_significant_pred": 8187,
+          "profile_shift": 0.006906883410449871
+        },
+        {
+          "perturbation": "Pracinostat (SB939)",
+          "pearson_delta": 0.4848836410607422,
+          "discrimination": 0.6666666666666667,
+          "spearman_lfc_sig": 0.7915191623027917,
+          "pr_auc": 0.3921211364264023,
+          "de_overlap": 0.4886530014641288,
+          "n_significant_real": 2732,
+          "n_significant_pred": 8180,
+          "profile_shift": 0.007205391397105965
+        },
+        {
+          "perturbation": "Abexinostat (PCI-24781)",
+          "pearson_delta": 0.5368385328374035,
+          "discrimination": 1.0,
+          "spearman_lfc_sig": 0.8064269536627097,
+          "pr_auc": 0.4250081058745575,
+          "de_overlap": 0.5196599362380446,
+          "n_significant_real": 2823,
+          "n_significant_pred": 8148,
+          "profile_shift": 0.007259706568761515
+        }
+      ],
+      "profile_shift": 0.007123993792105783
+    },
+    "shuffled": {
+      "pearson_delta_mean": 0.4917393219220394,
+      "discrimination_mean": 0.6666666666666666,
+      "spearman_lfc_sig_mean": 0.7827625029064657,
+      "pr_auc_mean": 0.39639321947954276,
+      "de_overlap_mean": 0.49173652783740557,
+      "de_spearman_sig": 1.0,
+      "per_perturbation": [
+        {
+          "perturbation": "Panobinostat (LBH589)",
+          "pearson_delta": 0.45299761864832383,
+          "discrimination": 0.33333333333333337,
+          "spearman_lfc_sig": 0.7486402836034252,
+          "pr_auc": 0.3704632787843756,
+          "de_overlap": 0.4672036823935558,
+          "n_significant_real": 2607,
+          "n_significant_pred": 8160,
+          "profile_shift": 0.006960242994993759
+        },
+        {
+          "perturbation": "Pracinostat (SB939)",
+          "pearson_delta": 0.48490354930902924,
+          "discrimination": 0.6666666666666667,
+          "spearman_lfc_sig": 0.7904012388528454,
+          "pr_auc": 0.3927321383034861,
+          "de_overlap": 0.49011713030746706,
+          "n_significant_real": 2732,
+          "n_significant_pred": 8201,
+          "profile_shift": 0.007200030561041015
+        },
+        {
+          "perturbation": "Abexinostat (PCI-24781)",
+          "pearson_delta": 0.5373167978087652,
+          "discrimination": 1.0,
+          "spearman_lfc_sig": 0.8092459862631262,
+          "pr_auc": 0.42598424135076657,
+          "de_overlap": 0.5178887708111938,
+          "n_significant_real": 2823,
+          "n_significant_pred": 8211,
+          "profile_shift": 0.007184379100619975
+        }
+      ],
+      "profile_shift": 0.007114884218884916
+    },
+    "removed": {
+      "pearson_delta_mean": 0.4898657124271226,
+      "discrimination_mean": 0.6666666666666666,
+      "spearman_lfc_sig_mean": 0.7815464151972135,
+      "pr_auc_mean": 0.3951767988105797,
+      "de_overlap_mean": 0.49009188675302545,
+      "de_spearman_sig": null,
+      "per_perturbation": [
+        {
+          "perturbation": "Panobinostat (LBH589)",
+          "pearson_delta": 0.45039001266057854,
+          "discrimination": 0.33333333333333337,
+          "spearman_lfc_sig": 0.7474669673157558,
+          "pr_auc": 0.36846424931966754,
+          "de_overlap": 0.46336785577291906,
+          "n_significant_real": 2607,
+          "n_significant_pred": 8139,
+          "profile_shift": 0.0074742370399850655
+        },
+        {
+          "perturbation": "Pracinostat (SB939)",
+          "pearson_delta": 0.4836010819435185,
+          "discrimination": 0.6666666666666667,
+          "spearman_lfc_sig": 0.7903315427732652,
+          "pr_auc": 0.39140555441424296,
+          "de_overlap": 0.4890190336749634,
+          "n_significant_real": 2732,
+          "n_significant_pred": 8139,
+          "profile_shift": 0.0075005641435722525
+        },
+        {
+          "perturbation": "Abexinostat (PCI-24781)",
+          "pearson_delta": 0.5356060426772707,
+          "discrimination": 1.0,
+          "spearman_lfc_sig": 0.8068407355026195,
+          "pr_auc": 0.4256605926978288,
+          "de_overlap": 0.5178887708111938,
+          "n_significant_real": 2823,
+          "n_significant_pred": 8139,
+          "profile_shift": 0.0071662171542277164
+        }
+      ],
+      "profile_shift": 0.007380339445928345
+    }
+  },
+  "baseline_other_perturbations": {
+    "pearson_delta_mean": 0.970055341720581,
+    "discrimination_mean": 0.3333333333333333,
+    "per_perturbation": [
+      {
+        "pearson_delta": 0.9673396944999695,
+        "discrimination": 0.33333333333333337
+      },
+      {
+        "pearson_delta": 0.9840278625488281,
+        "discrimination": 0.33333333333333337
+      },
+      {
+        "pearson_delta": 0.958798348903656,
+        "discrimination": 0.33333333333333337
+      }
+    ]
+  },
+  "existing_generations": [
+    {
+      "name": "cortical_organoid",
+      "files": [
+        "23days.h5ad",
+        "5month.h5ad"
+      ],
+      "n_cells": 179,
+      "mean_profile_shift": 0.05612301826477051,
+      "pairwise_profile_shift": {
+        "23days__5month": 0.05612301826477051
+      }
+    },
+    {
+      "name": "sciplex_previous_run",
+      "files": [
+        "GSK_J1.h5ad",
+        "Ki8751.h5ad",
+        "Tranylcypromine_2-PCPA_HCl.h5ad",
+        "control.h5ad"
+      ],
+      "n_cells": 179,
+      "mean_profile_shift": 0.008196612199147543,
+      "pairwise_profile_shift": {
+        "GSK_J1__Ki8751": 0.007789134979248047,
+        "GSK_J1__Tranylcypromine_2-PCPA_HCl": 0.008409678936004639,
+        "GSK_J1__control": 0.008216261863708496,
+        "Ki8751__Tranylcypromine_2-PCPA_HCl": 0.008186876773834229,
+        "Ki8751__control": 0.008262932300567627,
+        "Tranylcypromine_2-PCPA_HCl__control": 0.008314788341522217
+      }
+    }
+  ],
+  "negative_prediction_entries": 0
+}

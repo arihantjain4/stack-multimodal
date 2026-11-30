@@ -1,0 +1,54 @@
+# Settings for the STACK benchmark. Dataset choice, window sizes and thresholds
+# live here. Cell lines, doses and compounds are chosen from the data.
+
+paths:
+  models: models
+  data: data
+  results: results
+
+stack:
+  repo_id: arcinstitute/Stack-Large-Aligned
+  checkpoint_name: bc_large_aligned.ckpt
+  genelist_name: basecount_1000per_15000max.pkl
+  # Fraction of the window that is prompt (seen, and blocked from the query).
+  prompt_ratio: 0.25
+  # ICL strength sweep. The last value is the headline setting.
+  context_ratios: [0.05, 0.2, 0.4]
+  batch_size: 1
+  num_workers: 0
+  random_seed: 0
+  # A second seed reorders the same context cells inside the window.
+  shuffle_seed: 1
+
+sciplex:
+  figshare_article_id: 24681285
+  h5ad_name: SrivatsanTrapnell2020_sciplex3.h5ad
+  gene_annotation_url: https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM4150nnn/GSM4150378/suppl/GSM4150378_sciPlex3_A549_MCF7_K562_screen_gene.annotations.txt.gz
+  gene_annotation_name: genes.txt.gz
+  columns:
+    cell_line: cell_line
+    time: time
+    dose: dose_value
+    perturbation: perturbation
+  # null picks the group from the data. Set one to hold the cohort to that value.
+  cell_line: null
+  time: null
+  dose: null
+  # Cap on how many perturbations to score, taken from the largest eligible group.
+  max_perturbations: 3
+
+metrics:
+  # Rhaister / State defaults.
+  fdr_threshold: 0.05
+  # null uses every significant gene, which is Rhaister's de_overlap default.
+  de_overlap_k: null
+  # Added to both means before log2 fold change so a zero mean stays finite.
+  pseudocount: 1.0
+
+# Earlier STACK generations already in the repo. Scored only when every file
+# in a directory is the same set of cells under a different context.
+existing_generations:
+  - name: cortical_organoid
+    directory: ../engram_inference/outputs/cortical_organoid
+  - name: sciplex_previous_run
+    directory: ../engram_inference/outputs/sciplex
