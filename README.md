@@ -1,4 +1,14 @@
 
+# This branch
+
+This branch asks whether the published STACK checkpoint can take bulk RNA-seq. `src/stack` is unchanged. Wrappers and small adapters live in [`bulk_stack`](bulk_stack/README.md).
+
+Out of the box, hidden-gene recovery on real bulk is poor: **0.293** on GENtoniK and **0.427** on MCF7/A549, against leave-one-out means of **0.954** and **0.823**. The input is `log1p` of raw counts, and the first layer has a strong sum-over-genes direction, so a bulk library (~2×10⁷ reads) lands about 80× further along that direction than the expression signal. Pseudobulks of 400 cells fail the same way; thinned back to ~2k reads they behave like single cells.
+
+Rescaling counts to the median single-cell library (~2.2k) lifts GENtoniK to **0.840** and leaves single cells alone. Decoding relative to the other samples in the window (`context_x1`) reaches **0.955** on GENtoniK and **0.872** on the cell lines. Adapters trained on 384 ARCHS4 samples from series disjoint from the eval sets beat a 64-PC ridge control on reconstruction. On GENtoniK drug-response fold changes that control still leads (r **0.43** vs **0.26** for the best STACK variant).
+
+---
+
 # Stack: In-context learning of single-cell biology
 
 Stack is a large-scale encoder-decoder foundation model trained on 150 million uniformly-preprocessed single cells. It introduces a novel tabular attention architecture that enables both intra- and inter-cellular information flow, setting cell-by-gene matrix chunks as the basic input data unit. Through in-context learning, Stack offers substantial performance improvements in generalizing biological effects and enables generation of unseen cell profiles in novel contexts.
