@@ -24,17 +24,23 @@ Two public sets stand in for a differentiation trajectory.
 
 **sci-Plex3** (A549, MCF7, K562) is the screen. A query of untreated cells is paired with context cells of one compound, and the score is the held-out treated cells. The metrics are the State / Rhaister perturbation set. A second check asks whether swapping, reordering, or removing those context cells moves the prediction. A 419k-parameter adapter, trained on CPU on compounds held out of the scored cohorts, is the attempt to make the draw follow the context.
 
+The scorer is [`stack_benchmark`](stack_benchmark/README.md), on `main`.
+
+```bash
+python -m stack_benchmark run
+python -m stack_benchmark compare
+```
+
 ## Where the experiments are
 
-The three experiments are on their own branches and are not merged here. [RESULTS.md](RESULTS.md) has the numbers.
+[RESULTS.md](RESULTS.md) has the numbers. The benchmark is on `main`. The bulk adapters and the CPU adapter are still on their own branches.
 
 | Branch | Pull request | What it adds |
 | --- | --- | --- |
 | `cursor/stack-bulk-adaptation-36fa` | [#2](https://github.com/arihantjain4/stack-multimodal/pull/2) | Depth rescaling, context decoding, and frozen-backbone adapters for bulk counts |
-| `cursor/stack-benchmark-afa0` | [#3](https://github.com/arihantjain4/stack-multimodal/pull/3) | sci-Plex perturbation and context-sensitivity benchmark |
 | `cursor/stack-cpu-training-84bb` | [#4](https://github.com/arihantjain4/stack-multimodal/pull/4) | Four readouts of the same window, and the CPU adapter |
 
-`main` carries the Stack source under `src/stack` and the organoid and sci-Plex generation under `engram_inference/`.
+`main` carries the Stack source under `src/stack`, the organoid and sci-Plex generation under `engram_inference/`, and the benchmark under `stack_benchmark/`.
 
 ## Stack
 
