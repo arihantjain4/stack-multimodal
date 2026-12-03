@@ -1,4 +1,12 @@
 
+# This branch
+
+This branch adds [`stack_benchmark`](stack_benchmark/README.md). It scores the published checkpoint (`arcinstitute/Stack-Large-Aligned`, `bc_large_aligned.ckpt`) on sci-Plex perturbation metrics and on whether the prediction depends on the cells in the window. `src/stack` is unchanged. There is no training.
+
+Headline, MCF7 at 24 h and 10 µM, the three HDAC inhibitors with the largest expression changes (Panobinostat, Pracinostat, Abexinostat), context ratio 0.4 (333 context cells, 179 query cells): Pearson of the expression change is **0.490**. The other-compound baseline is **0.970**, because those three profiles correlate at about 0.97. A larger context gains **+0.008** Pearson, and swapping, reordering, or removing the context moves the mean profile by about **0.007**. A second run the same afternoon matched these figures.
+
+---
+
 # Stack: In-context learning of single-cell biology
 
 Stack is a large-scale encoder-decoder foundation model trained on 150 million uniformly-preprocessed single cells. It introduces a novel tabular attention architecture that enables both intra- and inter-cellular information flow, setting cell-by-gene matrix chunks as the basic input data unit. Through in-context learning, Stack offers substantial performance improvements in generalizing biological effects and enables generation of unseen cell profiles in novel contexts.
