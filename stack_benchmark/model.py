@@ -141,3 +141,118 @@ def predict(model, context: np.ndarray, query: np.ndarray, genes: list[str], gen
     if dense.shape[0] != query.shape[0]:
         raise RuntimeError(f"Prediction has {dense.shape[0]} cells, query has {query.shape[0]}")
     return dense, negative
+
+
+def forward_window(model, context: np.ndarray, query: np.ndarray, stack_cfg: dict, seed: int, enable_grad: bool = False) -> dict:
+    """One window. Returns the query draw, the NB mean, and composition vectors for both blocks.
+
+    The mask, query-position embedding and dispersion median follow `get_prediction`.
+    A loaded context residual, if present, is added to the query logits before the softmax.
+    """
+    import torch
+
+    prompt = float(stack_cfg["prompt_ratio"])
+    ratio = float(stack_cfg["context_ratio"])
+    n_context, n_query = window_split(int(model.n_cells), prompt, ratio)
+    if context.shape[0] != n_context or query.shape[0] != n_query:
+        raise RuntimeError(
+            f"Window at context_ratio {ratio} expects {n_context} context and {n_query} query cells, "
+            f"got {context.shape[0]} and {query.shape[0]}"
+        )
+    device = next(model.parameters()).device
+    grad_mode = torch.enable_grad() if enable_grad else torch.no_grad()
+    with grad_mode:
+        return _forward_window(model, context, query, prompt, ratio, n_context, device, int(seed), enable_grad)
+
+
+def _attend(model, tokens, attention, enable_grad: bool):
+    """Run the stack of attention layers.
+
+    When a later layer is being trained, earlier frozen layers run without a graph
+    so a CPU backward does not store their activations.
+    """
+    import torch
+
+    layers = list(model.layers)
+    if not enable_grad:
+        return model._run_attention_layers(tokens, gene_attn_mask=attention)
+    first = next((index for index, layer in enumerate(layers) if any(parameter.requires_grad for parameter in layer.parameters())), len(layers))
+    hidden = tokens
+    if first:
+        with torch.no_grad():
+            for layer in layers[:first]:
+                hidden, _ = layer(hidden, model.gene_pos_embedding, attention, False)
+        hidden = hidden.detach()
+    for layer in layers[first:]:
+        hidden, _ = layer(hidden, model.gene_pos_embedding, attention, False)
+    return hidden
+
+
+def _forward_window(model, context, query, prompt, ratio, n_context, device, seed, enable_grad: bool) -> dict:
+    import torch
+    import torch.nn.functional as F
+    from scvi.distributions import NegativeBinomial
+
+    np.random.seed(seed)
+    torch.manual_seed(seed)
+    order = np.random.permutation(n_context)
+    mixed = np.concatenate([np.asarray(context, dtype=np.float32)[order], np.asarray(query, dtype=np.float32)], axis=0)
+    features = torch.from_numpy(np.ascontiguousarray(mixed)).unsqueeze(0).to(device)
+    library = features.sum(dim=-1, keepdim=True)
+    logged = torch.log1p(features)
+    if enable_grad and not any(parameter.requires_grad for parameter in model.gene_reduction.parameters()):
+        with torch.no_grad():
+            tokens = model._reduce_and_tokenize(logged)
+        tokens = tokens.detach()
+    else:
+        tokens = model._reduce_and_tokenize(logged)
+    n_cells = features.shape[1]
+    n_kept = int(prompt * n_cells)
+    n_prefix = int((prompt + ratio) * n_cells)
+    if getattr(model, "query_pos_embedding", None) is not None and n_kept < n_cells:
+        tokens = tokens.clone()
+        tokens[:, n_prefix:] = tokens[:, n_prefix:] + model.query_pos_embedding.unsqueeze(0).unsqueeze(0)
+    attention = None
+    if 0 < prompt < 1:
+        attention = torch.zeros(n_cells, n_cells, dtype=torch.bool, device=device)
+        attention[:n_kept, n_kept:] = True
+        attention = attention.unsqueeze(0).unsqueeze(0)
+    hidden = _attend(model, tokens, attention, enable_grad)
+    embedding = hidden.reshape(n_cells, -1)
+    flat = model.output_mlp(embedding).reshape(1, n_cells, -1, 2)
+    logits = flat[..., 0]
+    dispersion = F.softplus(flat[..., 1])
+    residual = getattr(model, "context_residual", None)
+    if residual is not None:
+        # n_prefix is the cell the checkpoint treats as the end of context for the
+        # query-position embedding. The scored query starts at n_context, which can
+        # be one cell later. The residual sees only the context side of that cut.
+        logits = logits.clone()
+        logits[:, n_context:] = residual(embedding[:n_prefix].mean(dim=0), logits[:, n_context:])
+    composition = torch.softmax(logits, dim=-1)
+    mean = composition * library
+    theta = dispersion[:, :n_prefix].median(dim=1).values.expand(1, n_cells, -1)
+    with torch.no_grad():
+        draw = NegativeBinomial(mu=mean.reshape(n_cells, -1), theta=theta.reshape(n_cells, -1)).sample()
+    draw = draw.reshape(1, n_cells, -1)
+    query_slice = slice(n_context, None)
+    context_slice = slice(0, n_context)
+
+    def _numpy(tensor, sl):
+        return tensor[0, sl].detach().cpu().numpy()
+
+    sample = _numpy(draw, query_slice)
+    negative = int((sample < 0).sum())
+    if negative:
+        sample = np.clip(sample, 0, None)
+    result = {
+        "sample": sample,
+        "mean": np.clip(_numpy(mean, query_slice), 0, None),
+        "px_query": _numpy(composition, query_slice),
+        "px_context": _numpy(composition, context_slice),
+        "negative_sample": negative,
+    }
+    if enable_grad:
+        result["mean_tensor"] = mean[0, query_slice]
+        result["theta_tensor"] = theta[0, query_slice]
+    return result

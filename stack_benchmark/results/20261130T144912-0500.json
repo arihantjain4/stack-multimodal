@@ -1,0 +1,2791 @@
+{
+  "created_at": "2026-11-30T14:49:12-05:00",
+  "suite": "Rhaister state_metrics.py (State paper Fig. 2, Adduri et al. 2025)",
+  "delta": "mean(log1p counts), treated minus the same control cells",
+  "readouts": [
+    "sample",
+    "mean",
+    "context",
+    "context_prior"
+  ],
+  "context_beta": 1.0,
+  "model": {
+    "repo_id": "arcinstitute/Stack-Large-Aligned",
+    "checkpoint": "bc_large_aligned.ckpt",
+    "adapter": null,
+    "n_cells": 512,
+    "n_genes": 15012,
+    "device": "cpu"
+  },
+  "window": {
+    "prompt_ratio": 0.25,
+    "splits": [
+      {
+        "context_ratio": 0.05,
+        "n_context": 154,
+        "n_query": 358
+      },
+      {
+        "context_ratio": 0.2,
+        "n_context": 231,
+        "n_query": 281
+      },
+      {
+        "context_ratio": 0.4,
+        "n_context": 333,
+        "n_query": 179
+      }
+    ],
+    "note": "A larger context_ratio uses more context cells and fewer query cells. The public window ties the two together."
+  },
+  "cohorts": [
+    {
+      "info": {
+        "cell_line": "MCF7",
+        "time": 24.0,
+        "dose": 10000.0,
+        "control": "control",
+        "control_dose": 0.0,
+        "perturbations": [
+          "Panobinostat (LBH589)",
+          "Pracinostat (SB939)",
+          "Abexinostat (PCI-24781)"
+        ],
+        "perturbation_cells": {
+          "Panobinostat (LBH589)": 561,
+          "Pracinostat (SB939)": 521,
+          "Abexinostat (PCI-24781)": 536
+        },
+        "screen_delta_norm": {
+          "Panobinostat (LBH589)": 11.788732528686523,
+          "Pracinostat (SB939)": 11.71153736114502,
+          "Abexinostat (PCI-24781)": 11.203638076782227
+        },
+        "selection": "strongest",
+        "pairwise_shift": 0.03892801205317179,
+        "null_delta_norm": 3.1029417514801025,
+        "control_cells": 7786,
+        "n_screened": 305,
+        "n_context": 333,
+        "n_query": 358,
+        "n_truth": 179,
+        "median_library": {
+          "query": 1458.0,
+          "control_context": 1168.0,
+          "perturbations": {
+            "Panobinostat (LBH589)": {
+              "context": 966.0,
+              "truth": 978.0
+            },
+            "Pracinostat (SB939)": {
+              "context": 982.0,
+              "truth": 910.0
+            },
+            "Abexinostat (PCI-24781)": {
+              "context": 984.0,
+              "truth": 914.0
+            }
+          }
+        },
+        "split_half_pearson": 0.9828330874443054
+      },
+      "readouts": {
+        "sample": {
+          "perturbation": {
+            "pearson_delta_mean": 0.49071088433265686,
+            "discrimination_mean": 0.6666666666666666,
+            "spearman_lfc_sig_mean": 0.7841869002304304,
+            "pr_auc_mean": 0.39823358633607847,
+            "de_overlap_mean": 0.4916699626003756,
+            "de_spearman_sig": -1.0,
+            "per_perturbation": [
+              {
+                "perturbation": "Panobinostat (LBH589)",
+                "pearson_delta": 0.4509681761264801,
+                "discrimination": 0.33333333333333337,
+                "spearman_lfc_sig": 0.7497327090914783,
+                "pr_auc": 0.37337976857672683,
+                "de_overlap": 0.46490218642117376,
+                "n_significant_real": 2607,
+                "n_significant_pred": 8160
+              },
+              {
+                "perturbation": "Pracinostat (SB939)",
+                "pearson_delta": 0.4842164218425751,
+                "discrimination": 0.6666666666666667,
+                "spearman_lfc_sig": 0.7925760508492323,
+                "pr_auc": 0.3940877016112113,
+                "de_overlap": 0.48938506588579794,
+                "n_significant_real": 2732,
+                "n_significant_pred": 8140
+              },
+              {
+                "perturbation": "Abexinostat (PCI-24781)",
+                "pearson_delta": 0.5369480848312378,
+                "discrimination": 1.0,
+                "spearman_lfc_sig": 0.8102519407505807,
+                "pr_auc": 0.4272332888202972,
+                "de_overlap": 0.5207226354941552,
+                "n_significant_real": 2823,
+                "n_significant_pred": 8122
+              }
+            ]
+          },
+          "icl": [
+            {
+              "pearson_delta_mean": 0.48129525780677795,
+              "discrimination_mean": 0.6666666666666666,
+              "spearman_lfc_sig_mean": 0.7756310094382969,
+              "pr_auc_mean": 0.4074256215669016,
+              "de_overlap_mean": 0.4857585946749776,
+              "de_spearman_sig": 0.5,
+              "context_ratio": 0.05,
+              "n_context": 154,
+              "n_query": 358,
+              "per_perturbation": [
+                {
+                  "perturbation": "Panobinostat (LBH589)",
+                  "pearson_delta": 0.4425162076950073,
+                  "discrimination": 0.33333333333333337,
+                  "spearman_lfc_sig": 0.741683471100198,
+                  "pr_auc": 0.3761443916837432,
+                  "de_overlap": 0.4626006904487917,
+                  "n_significant_real": 2607,
+                  "n_significant_pred": 8938
+                },
+                {
+                  "perturbation": "Pracinostat (SB939)",
+                  "pearson_delta": 0.4745595455169678,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": 0.7843729489556941,
+                  "pr_auc": 0.40402711874277203,
+                  "de_overlap": 0.48316251830161056,
+                  "n_significant_real": 2732,
+                  "n_significant_pred": 8929
+                },
+                {
+                  "perturbation": "Abexinostat (PCI-24781)",
+                  "pearson_delta": 0.5268101096153259,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.8008366082589984,
+                  "pr_auc": 0.4421053542741895,
+                  "de_overlap": 0.5115125752745306,
+                  "n_significant_real": 2823,
+                  "n_significant_pred": 8946
+                }
+              ]
+            },
+            {
+              "pearson_delta_mean": 0.4825618267059326,
+              "discrimination_mean": 0.6666666666666666,
+              "spearman_lfc_sig_mean": 0.7774786863045237,
+              "pr_auc_mean": 0.4067591850446246,
+              "de_overlap_mean": 0.48465273078347604,
+              "de_spearman_sig": 0.5,
+              "context_ratio": 0.2,
+              "n_context": 231,
+              "n_query": 281,
+              "per_perturbation": [
+                {
+                  "perturbation": "Panobinostat (LBH589)",
+                  "pearson_delta": 0.44257283210754395,
+                  "discrimination": 0.33333333333333337,
+                  "spearman_lfc_sig": 0.7422666775469943,
+                  "pr_auc": 0.37851030971790967,
+                  "de_overlap": 0.46183352512466436,
+                  "n_significant_real": 2607,
+                  "n_significant_pred": 8750
+                },
+                {
+                  "perturbation": "Pracinostat (SB939)",
+                  "pearson_delta": 0.47655555605888367,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": 0.7886937080840969,
+                  "pr_auc": 0.40126815501713076,
+                  "de_overlap": 0.48096632503660325,
+                  "n_significant_real": 2732,
+                  "n_significant_pred": 8864
+                },
+                {
+                  "perturbation": "Abexinostat (PCI-24781)",
+                  "pearson_delta": 0.5285570025444031,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.8014756732824797,
+                  "pr_auc": 0.4404990903988335,
+                  "de_overlap": 0.5111583421891605,
+                  "n_significant_real": 2823,
+                  "n_significant_pred": 8775
+                }
+              ]
+            },
+            {
+              "pearson_delta_mean": 0.49071088433265686,
+              "discrimination_mean": 0.6666666666666666,
+              "spearman_lfc_sig_mean": 0.7841869002304304,
+              "pr_auc_mean": 0.39823358633607847,
+              "de_overlap_mean": 0.4916699626003756,
+              "de_spearman_sig": -1.0,
+              "context_ratio": 0.4,
+              "n_context": 333,
+              "n_query": 179,
+              "per_perturbation": [
+                {
+                  "perturbation": "Panobinostat (LBH589)",
+                  "pearson_delta": 0.4509681761264801,
+                  "discrimination": 0.33333333333333337,
+                  "spearman_lfc_sig": 0.7497327090914783,
+                  "pr_auc": 0.37337976857672683,
+                  "de_overlap": 0.46490218642117376,
+                  "n_significant_real": 2607,
+                  "n_significant_pred": 8160
+                },
+                {
+                  "perturbation": "Pracinostat (SB939)",
+                  "pearson_delta": 0.4842164218425751,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": 0.7925760508492323,
+                  "pr_auc": 0.3940877016112113,
+                  "de_overlap": 0.48938506588579794,
+                  "n_significant_real": 2732,
+                  "n_significant_pred": 8140
+                },
+                {
+                  "perturbation": "Abexinostat (PCI-24781)",
+                  "pearson_delta": 0.5369480848312378,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.8102519407505807,
+                  "pr_auc": 0.4272332888202972,
+                  "de_overlap": 0.5207226354941552,
+                  "n_significant_real": 2823,
+                  "n_significant_pred": 8122
+                }
+              ]
+            }
+          ],
+          "icl_gain": 0.009415626525878906,
+          "dependence": {
+            "swapped": {
+              "pearson_delta_mean": 0.49071136116981506,
+              "discrimination_mean": 0.6666666666666666,
+              "spearman_lfc_sig_mean": 0.7837929158447476,
+              "pr_auc_mean": 0.39858203995095187,
+              "de_overlap_mean": 0.4927934757677513,
+              "de_spearman_sig": 0.5,
+              "per_perturbation": [
+                {
+                  "perturbation": "Panobinostat (LBH589)",
+                  "pearson_delta": 0.4509679973125458,
+                  "discrimination": 0.33333333333333337,
+                  "spearman_lfc_sig": 0.7492318314441232,
+                  "pr_auc": 0.3705899318731224,
+                  "de_overlap": 0.4660529344073648,
+                  "n_significant_real": 2607,
+                  "n_significant_pred": 8140,
+                  "profile_shift": 0.007265985012054443
+                },
+                {
+                  "perturbation": "Pracinostat (SB939)",
+                  "pearson_delta": 0.4845237135887146,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": 0.7924724863948432,
+                  "pr_auc": 0.39476200972241143,
+                  "de_overlap": 0.49231332357247437,
+                  "n_significant_real": 2732,
+                  "n_significant_pred": 8122,
+                  "profile_shift": 0.007165670394897461
+                },
+                {
+                  "perturbation": "Abexinostat (PCI-24781)",
+                  "pearson_delta": 0.5366424918174744,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.8096744296952765,
+                  "pr_auc": 0.43039417825732174,
+                  "de_overlap": 0.5200141693234148,
+                  "n_significant_real": 2823,
+                  "n_significant_pred": 8160,
+                  "profile_shift": 0.00709688663482666
+                }
+              ],
+              "profile_shift": 0.0071761806805928545
+            },
+            "shuffled": {
+              "pearson_delta_mean": 0.49190428853034973,
+              "discrimination_mean": 0.6666666666666666,
+              "spearman_lfc_sig_mean": 0.7821780482370682,
+              "pr_auc_mean": 0.39512558844427553,
+              "de_overlap_mean": 0.49076245787507994,
+              "de_spearman_sig": -0.5,
+              "per_perturbation": [
+                {
+                  "perturbation": "Panobinostat (LBH589)",
+                  "pearson_delta": 0.45237311720848083,
+                  "discrimination": 0.33333333333333337,
+                  "spearman_lfc_sig": 0.7493264327808626,
+                  "pr_auc": 0.3691039180934423,
+                  "de_overlap": 0.46682009973149213,
+                  "n_significant_real": 2607,
+                  "n_significant_pred": 8217,
+                  "profile_shift": 0.007182419300079346
+                },
+                {
+                  "perturbation": "Pracinostat (SB939)",
+                  "pearson_delta": 0.48502886295318604,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": 0.7891421049674282,
+                  "pr_auc": 0.3926302811729226,
+                  "de_overlap": 0.4882869692532943,
+                  "n_significant_real": 2732,
+                  "n_significant_pred": 8131,
+                  "profile_shift": 0.007438063621520996
+                },
+                {
+                  "perturbation": "Abexinostat (PCI-24781)",
+                  "pearson_delta": 0.5383108854293823,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.8080656069629137,
+                  "pr_auc": 0.4236425660664619,
+                  "de_overlap": 0.5171803046404534,
+                  "n_significant_real": 2823,
+                  "n_significant_pred": 8169,
+                  "profile_shift": 0.007057011127471924
+                }
+              ],
+              "profile_shift": 0.007225831349690755
+            },
+            "removed": {
+              "pearson_delta_mean": 0.49035611748695374,
+              "discrimination_mean": 0.6666666666666666,
+              "spearman_lfc_sig_mean": 0.7765741029995471,
+              "pr_auc_mean": 0.3914922536138265,
+              "de_overlap_mean": 0.4896546768749901,
+              "de_spearman_sig": null,
+              "per_perturbation": [
+                {
+                  "perturbation": "Panobinostat (LBH589)",
+                  "pearson_delta": 0.4507802426815033,
+                  "discrimination": 0.33333333333333337,
+                  "spearman_lfc_sig": 0.7436298129238883,
+                  "pr_auc": 0.36520838500867203,
+                  "de_overlap": 0.4656693517453011,
+                  "n_significant_real": 2607,
+                  "n_significant_pred": 8137,
+                  "profile_shift": 0.008146107196807861
+                },
+                {
+                  "perturbation": "Pracinostat (SB939)",
+                  "pearson_delta": 0.48400765657424927,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": 0.7850090150823584,
+                  "pr_auc": 0.38770121391480794,
+                  "de_overlap": 0.4868228404099561,
+                  "n_significant_real": 2732,
+                  "n_significant_pred": 8137,
+                  "profile_shift": 0.0072533488273620605
+                },
+                {
+                  "perturbation": "Abexinostat (PCI-24781)",
+                  "pearson_delta": 0.5362805128097534,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.8010834809923948,
+                  "pr_auc": 0.4215671619179996,
+                  "de_overlap": 0.5164718384697131,
+                  "n_significant_real": 2823,
+                  "n_significant_pred": 8137,
+                  "profile_shift": 0.00801616907119751
+                }
+              ],
+              "profile_shift": 0.0078052083651224775
+            }
+          },
+          "baseline_other_perturbations": {
+            "pearson_delta_mean": 0.970055341720581,
+            "discrimination_mean": 0.3333333333333333,
+            "per_perturbation": [
+              {
+                "pearson_delta": 0.9673396944999695,
+                "discrimination": 0.33333333333333337
+              },
+              {
+                "pearson_delta": 0.9840278625488281,
+                "discrimination": 0.33333333333333337
+              },
+              {
+                "pearson_delta": 0.958798348903656,
+                "discrimination": 0.33333333333333337
+              }
+            ]
+          }
+        },
+        "mean": {
+          "perturbation": {
+            "pearson_delta_mean": 0.4228605329990387,
+            "discrimination_mean": 0.6666666666666666,
+            "spearman_lfc_sig_mean": 0.7847669097035735,
+            "pr_auc_mean": 0.15595852879560299,
+            "de_overlap_mean": 0.4643529848446584,
+            "de_spearman_sig": null,
+            "per_perturbation": [
+              {
+                "perturbation": "Panobinostat (LBH589)",
+                "pearson_delta": 0.3886459171772003,
+                "discrimination": 0.33333333333333337,
+                "spearman_lfc_sig": 0.7501434201740009,
+                "pr_auc": 0.14984212272830638,
+                "de_overlap": 0.4376678174146529,
+                "n_significant_real": 2607,
+                "n_significant_pred": 14823
+              },
+              {
+                "perturbation": "Pracinostat (SB939)",
+                "pearson_delta": 0.4173031747341156,
+                "discrimination": 0.6666666666666667,
+                "spearman_lfc_sig": 0.7934466410671563,
+                "pr_auc": 0.15661508518945744,
+                "de_overlap": 0.462298682284041,
+                "n_significant_real": 2732,
+                "n_significant_pred": 14823
+              },
+              {
+                "perturbation": "Abexinostat (PCI-24781)",
+                "pearson_delta": 0.46263259649276733,
+                "discrimination": 1.0,
+                "spearman_lfc_sig": 0.8107106678695634,
+                "pr_auc": 0.16141837846904508,
+                "de_overlap": 0.49309245483528164,
+                "n_significant_real": 2823,
+                "n_significant_pred": 14823
+              }
+            ]
+          },
+          "icl": [
+            {
+              "pearson_delta_mean": 0.41260194778442383,
+              "discrimination_mean": 0.6666666666666666,
+              "spearman_lfc_sig_mean": 0.7788596620997096,
+              "pr_auc_mean": 0.16039670107610762,
+              "de_overlap_mean": 0.4595023990667828,
+              "de_spearman_sig": 0.0,
+              "context_ratio": 0.05,
+              "n_context": 154,
+              "n_query": 358,
+              "per_perturbation": [
+                {
+                  "perturbation": "Panobinostat (LBH589)",
+                  "pearson_delta": 0.37932488322257996,
+                  "discrimination": 0.33333333333333337,
+                  "spearman_lfc_sig": 0.7450609693309609,
+                  "pr_auc": 0.15424736482093745,
+                  "de_overlap": 0.43498273878020716,
+                  "n_significant_real": 2607,
+                  "n_significant_pred": 14850
+                },
+                {
+                  "perturbation": "Pracinostat (SB939)",
+                  "pearson_delta": 0.4073580801486969,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": 0.7873817815446911,
+                  "pr_auc": 0.16095688096281832,
+                  "de_overlap": 0.4568081991215227,
+                  "n_significant_real": 2732,
+                  "n_significant_pred": 14851
+                },
+                {
+                  "perturbation": "Abexinostat (PCI-24781)",
+                  "pearson_delta": 0.45112287998199463,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.8041362354234767,
+                  "pr_auc": 0.16598585744456706,
+                  "de_overlap": 0.4867162592986185,
+                  "n_significant_real": 2823,
+                  "n_significant_pred": 14850
+                }
+              ]
+            },
+            {
+              "pearson_delta_mean": 0.4130154550075531,
+              "discrimination_mean": 0.6666666666666666,
+              "spearman_lfc_sig_mean": 0.7792277093644704,
+              "pr_auc_mean": 0.15878131578678545,
+              "de_overlap_mean": 0.4608543003654073,
+              "de_spearman_sig": null,
+              "context_ratio": 0.2,
+              "n_context": 231,
+              "n_query": 281,
+              "per_perturbation": [
+                {
+                  "perturbation": "Panobinostat (LBH589)",
+                  "pearson_delta": 0.37956443428993225,
+                  "discrimination": 0.33333333333333337,
+                  "spearman_lfc_sig": 0.7451987120805161,
+                  "pr_auc": 0.1526404686277512,
+                  "de_overlap": 0.43536632144227083,
+                  "n_significant_real": 2607,
+                  "n_significant_pred": 14847
+                },
+                {
+                  "perturbation": "Pracinostat (SB939)",
+                  "pearson_delta": 0.4076521396636963,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": 0.788030879470589,
+                  "pr_auc": 0.15927658348175183,
+                  "de_overlap": 0.4608345534407028,
+                  "n_significant_real": 2732,
+                  "n_significant_pred": 14847
+                },
+                {
+                  "perturbation": "Abexinostat (PCI-24781)",
+                  "pearson_delta": 0.451829731464386,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.8044535365423059,
+                  "pr_auc": 0.1644268952508533,
+                  "de_overlap": 0.4863620262132483,
+                  "n_significant_real": 2823,
+                  "n_significant_pred": 14847
+                }
+              ]
+            },
+            {
+              "pearson_delta_mean": 0.4228605329990387,
+              "discrimination_mean": 0.6666666666666666,
+              "spearman_lfc_sig_mean": 0.7847669097035735,
+              "pr_auc_mean": 0.15595852879560299,
+              "de_overlap_mean": 0.4643529848446584,
+              "de_spearman_sig": null,
+              "context_ratio": 0.4,
+              "n_context": 333,
+              "n_query": 179,
+              "per_perturbation": [
+                {
+                  "perturbation": "Panobinostat (LBH589)",
+                  "pearson_delta": 0.3886459171772003,
+                  "discrimination": 0.33333333333333337,
+                  "spearman_lfc_sig": 0.7501434201740009,
+                  "pr_auc": 0.14984212272830638,
+                  "de_overlap": 0.4376678174146529,
+                  "n_significant_real": 2607,
+                  "n_significant_pred": 14823
+                },
+                {
+                  "perturbation": "Pracinostat (SB939)",
+                  "pearson_delta": 0.4173031747341156,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": 0.7934466410671563,
+                  "pr_auc": 0.15661508518945744,
+                  "de_overlap": 0.462298682284041,
+                  "n_significant_real": 2732,
+                  "n_significant_pred": 14823
+                },
+                {
+                  "perturbation": "Abexinostat (PCI-24781)",
+                  "pearson_delta": 0.46263259649276733,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.8107106678695634,
+                  "pr_auc": 0.16141837846904508,
+                  "de_overlap": 0.49309245483528164,
+                  "n_significant_real": 2823,
+                  "n_significant_pred": 14823
+                }
+              ]
+            }
+          ],
+          "icl_gain": 0.010258585214614868,
+          "dependence": {
+            "swapped": {
+              "pearson_delta_mean": 0.4228622019290924,
+              "discrimination_mean": 0.6666666666666666,
+              "spearman_lfc_sig_mean": 0.7847611922902481,
+              "pr_auc_mean": 0.1559586676844217,
+              "de_overlap_mean": 0.4640085349515195,
+              "de_spearman_sig": null,
+              "per_perturbation": [
+                {
+                  "perturbation": "Panobinostat (LBH589)",
+                  "pearson_delta": 0.3886500597000122,
+                  "discrimination": 0.33333333333333337,
+                  "spearman_lfc_sig": 0.7500821091038401,
+                  "pr_auc": 0.14989054334745144,
+                  "de_overlap": 0.43805140007671656,
+                  "n_significant_real": 2607,
+                  "n_significant_pred": 14823,
+                  "profile_shift": 9.125471115112305e-05
+                },
+                {
+                  "perturbation": "Pracinostat (SB939)",
+                  "pearson_delta": 0.41757139563560486,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": 0.7937636478906299,
+                  "pr_auc": 0.15656723932818334,
+                  "de_overlap": 0.462298682284041,
+                  "n_significant_real": 2732,
+                  "n_significant_pred": 14823,
+                  "profile_shift": 0.00014632940292358398
+                },
+                {
+                  "perturbation": "Abexinostat (PCI-24781)",
+                  "pearson_delta": 0.46236515045166016,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.8104378198762743,
+                  "pr_auc": 0.1614182203776304,
+                  "de_overlap": 0.4916755224938009,
+                  "n_significant_real": 2823,
+                  "n_significant_pred": 14823,
+                  "profile_shift": 0.0002339482307434082
+                }
+              ],
+              "profile_shift": 0.00015717744827270508
+            },
+            "shuffled": {
+              "pearson_delta_mean": 0.4228839874267578,
+              "discrimination_mean": 0.6666666666666666,
+              "spearman_lfc_sig_mean": 0.7847333578885617,
+              "pr_auc_mean": 0.15595852155794307,
+              "de_overlap_mean": 0.4641031132203591,
+              "de_spearman_sig": null,
+              "per_perturbation": [
+                {
+                  "perturbation": "Panobinostat (LBH589)",
+                  "pearson_delta": 0.388666033744812,
+                  "discrimination": 0.33333333333333337,
+                  "spearman_lfc_sig": 0.7502094991868745,
+                  "pr_auc": 0.14984207699674087,
+                  "de_overlap": 0.4372842347525892,
+                  "n_significant_real": 2607,
+                  "n_significant_pred": 14823,
+                  "profile_shift": 2.7000904083251953e-05
+                },
+                {
+                  "perturbation": "Pracinostat (SB939)",
+                  "pearson_delta": 0.41733577847480774,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": 0.7933305263124737,
+                  "pr_auc": 0.15661505963983735,
+                  "de_overlap": 0.46193265007320644,
+                  "n_significant_real": 2732,
+                  "n_significant_pred": 14823,
+                  "profile_shift": 2.0623207092285156e-05
+                },
+                {
+                  "perturbation": "Abexinostat (PCI-24781)",
+                  "pearson_delta": 0.4626501798629761,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.8106600481663371,
+                  "pr_auc": 0.16141842803725093,
+                  "de_overlap": 0.49309245483528164,
+                  "n_significant_real": 2823,
+                  "n_significant_pred": 14823,
+                  "profile_shift": 1.8596649169921875e-05
+                }
+              ],
+              "profile_shift": 2.207358678181966e-05
+            },
+            "removed": {
+              "pearson_delta_mean": 0.42403650283813477,
+              "discrimination_mean": 0.6666666666666666,
+              "spearman_lfc_sig_mean": 0.7841420199644028,
+              "pr_auc_mean": 0.15603797823180468,
+              "de_overlap_mean": 0.46289490380101994,
+              "de_spearman_sig": null,
+              "per_perturbation": [
+                {
+                  "perturbation": "Panobinostat (LBH589)",
+                  "pearson_delta": 0.3898896276950836,
+                  "discrimination": 0.33333333333333337,
+                  "spearman_lfc_sig": 0.7495190184557826,
+                  "pr_auc": 0.14993814669127056,
+                  "de_overlap": 0.43651706942846186,
+                  "n_significant_real": 2607,
+                  "n_significant_pred": 14823,
+                  "profile_shift": 0.0008460283279418945
+                },
+                {
+                  "perturbation": "Pracinostat (SB939)",
+                  "pearson_delta": 0.4185413122177124,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": 0.792971114897191,
+                  "pr_auc": 0.15666246542109763,
+                  "de_overlap": 0.4612005856515373,
+                  "n_significant_real": 2732,
+                  "n_significant_pred": 14823,
+                  "profile_shift": 0.0008180737495422363
+                },
+                {
+                  "perturbation": "Abexinostat (PCI-24781)",
+                  "pearson_delta": 0.4636785387992859,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.8099359265402352,
+                  "pr_auc": 0.1615133225830458,
+                  "de_overlap": 0.4909670563230606,
+                  "n_significant_real": 2823,
+                  "n_significant_pred": 14823,
+                  "profile_shift": 0.00048613548278808594
+                }
+              ],
+              "profile_shift": 0.0007167458534240723
+            }
+          },
+          "baseline_other_perturbations": {
+            "pearson_delta_mean": 0.970055341720581,
+            "discrimination_mean": 0.3333333333333333,
+            "per_perturbation": [
+              {
+                "pearson_delta": 0.9673396944999695,
+                "discrimination": 0.33333333333333337
+              },
+              {
+                "pearson_delta": 0.9840278625488281,
+                "discrimination": 0.33333333333333337
+              },
+              {
+                "pearson_delta": 0.958798348903656,
+                "discrimination": 0.33333333333333337
+              }
+            ]
+          }
+        },
+        "context": {
+          "perturbation": {
+            "pearson_delta_mean": 0.8218087553977966,
+            "discrimination_mean": 0.888888888888889,
+            "spearman_lfc_sig_mean": 0.9430273991285522,
+            "pr_auc_mean": 0.15535610732988583,
+            "de_overlap_mean": 0.510929784857387,
+            "de_spearman_sig": -0.5,
+            "per_perturbation": [
+              {
+                "perturbation": "Panobinostat (LBH589)",
+                "pearson_delta": 0.7865557074546814,
+                "discrimination": 1.0,
+                "spearman_lfc_sig": 0.9252586429870437,
+                "pr_auc": 0.14951451032606206,
+                "de_overlap": 0.5212888377445339,
+                "n_significant_real": 2607,
+                "n_significant_pred": 14830
+              },
+              {
+                "perturbation": "Pracinostat (SB939)",
+                "pearson_delta": 0.816339910030365,
+                "discrimination": 0.6666666666666667,
+                "spearman_lfc_sig": 0.9490373748485172,
+                "pr_auc": 0.1558867628325136,
+                "de_overlap": 0.510614934114202,
+                "n_significant_real": 2732,
+                "n_significant_pred": 14826
+              },
+              {
+                "perturbation": "Abexinostat (PCI-24781)",
+                "pearson_delta": 0.8625305891036987,
+                "discrimination": 1.0,
+                "spearman_lfc_sig": 0.9547861795500953,
+                "pr_auc": 0.16066704883108182,
+                "de_overlap": 0.5008855827134254,
+                "n_significant_real": 2823,
+                "n_significant_pred": 14827
+              }
+            ]
+          },
+          "icl": [
+            {
+              "pearson_delta_mean": 0.8370769619941711,
+              "discrimination_mean": 0.6666666666666666,
+              "spearman_lfc_sig_mean": 0.9509927531419522,
+              "pr_auc_mean": 0.15997737826551253,
+              "de_overlap_mean": 0.49100699321722924,
+              "de_spearman_sig": 0.5,
+              "context_ratio": 0.05,
+              "n_context": 154,
+              "n_query": 358,
+              "per_perturbation": [
+                {
+                  "perturbation": "Panobinostat (LBH589)",
+                  "pearson_delta": 0.8037617206573486,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.936503054978334,
+                  "pr_auc": 0.15357922744459443,
+                  "de_overlap": 0.5032604526275413,
+                  "n_significant_real": 2607,
+                  "n_significant_pred": 14862
+                },
+                {
+                  "perturbation": "Pracinostat (SB939)",
+                  "pearson_delta": 0.8321107625961304,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": 0.9562692567866015,
+                  "pr_auc": 0.16067903200333375,
+                  "de_overlap": 0.4904831625183016,
+                  "n_significant_real": 2732,
+                  "n_significant_pred": 14867
+                },
+                {
+                  "perturbation": "Abexinostat (PCI-24781)",
+                  "pearson_delta": 0.8753584027290344,
+                  "discrimination": 0.33333333333333337,
+                  "spearman_lfc_sig": 0.9602059476609212,
+                  "pr_auc": 0.16567387534860945,
+                  "de_overlap": 0.47927736450584485,
+                  "n_significant_real": 2823,
+                  "n_significant_pred": 14864
+                }
+              ]
+            },
+            {
+              "pearson_delta_mean": 0.8354559540748596,
+              "discrimination_mean": 0.6666666666666666,
+              "spearman_lfc_sig_mean": 0.9504667764132421,
+              "pr_auc_mean": 0.15837360766867303,
+              "de_overlap_mean": 0.49172839740902785,
+              "de_spearman_sig": -1.0,
+              "context_ratio": 0.2,
+              "n_context": 231,
+              "n_query": 281,
+              "per_perturbation": [
+                {
+                  "perturbation": "Panobinostat (LBH589)",
+                  "pearson_delta": 0.8024529218673706,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.9361914022063453,
+                  "pr_auc": 0.15220908652687265,
+                  "de_overlap": 0.5090141925584963,
+                  "n_significant_real": 2607,
+                  "n_significant_pred": 14856
+                },
+                {
+                  "perturbation": "Pracinostat (SB939)",
+                  "pearson_delta": 0.8304032683372498,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": 0.9551768146160342,
+                  "pr_auc": 0.1590350541269514,
+                  "de_overlap": 0.4890190336749634,
+                  "n_significant_real": 2732,
+                  "n_significant_pred": 14853
+                },
+                {
+                  "perturbation": "Abexinostat (PCI-24781)",
+                  "pearson_delta": 0.8735118508338928,
+                  "discrimination": 0.33333333333333337,
+                  "spearman_lfc_sig": 0.9600321124173467,
+                  "pr_auc": 0.16387668235219502,
+                  "de_overlap": 0.4771519659936238,
+                  "n_significant_real": 2823,
+                  "n_significant_pred": 14850
+                }
+              ]
+            },
+            {
+              "pearson_delta_mean": 0.8218087553977966,
+              "discrimination_mean": 0.888888888888889,
+              "spearman_lfc_sig_mean": 0.9430273991285522,
+              "pr_auc_mean": 0.15535610732988583,
+              "de_overlap_mean": 0.510929784857387,
+              "de_spearman_sig": -0.5,
+              "context_ratio": 0.4,
+              "n_context": 333,
+              "n_query": 179,
+              "per_perturbation": [
+                {
+                  "perturbation": "Panobinostat (LBH589)",
+                  "pearson_delta": 0.7865557074546814,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.9252586429870437,
+                  "pr_auc": 0.14951451032606206,
+                  "de_overlap": 0.5212888377445339,
+                  "n_significant_real": 2607,
+                  "n_significant_pred": 14830
+                },
+                {
+                  "perturbation": "Pracinostat (SB939)",
+                  "pearson_delta": 0.816339910030365,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": 0.9490373748485172,
+                  "pr_auc": 0.1558867628325136,
+                  "de_overlap": 0.510614934114202,
+                  "n_significant_real": 2732,
+                  "n_significant_pred": 14826
+                },
+                {
+                  "perturbation": "Abexinostat (PCI-24781)",
+                  "pearson_delta": 0.8625305891036987,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.9547861795500953,
+                  "pr_auc": 0.16066704883108182,
+                  "de_overlap": 0.5008855827134254,
+                  "n_significant_real": 2823,
+                  "n_significant_pred": 14827
+                }
+              ]
+            }
+          ],
+          "icl_gain": -0.015268206596374512,
+          "dependence": {
+            "swapped": {
+              "pearson_delta_mean": 0.8169719576835632,
+              "discrimination_mean": 0.6666666666666666,
+              "spearman_lfc_sig_mean": 0.9393519693998744,
+              "pr_auc_mean": 0.1553353854892833,
+              "de_overlap_mean": 0.5069127542231937,
+              "de_spearman_sig": 1.0,
+              "per_perturbation": [
+                {
+                  "perturbation": "Panobinostat (LBH589)",
+                  "pearson_delta": 0.777384340763092,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.9190815006036277,
+                  "pr_auc": 0.14921068831943077,
+                  "de_overlap": 0.5113156885308784,
+                  "n_significant_real": 2607,
+                  "n_significant_pred": 14826,
+                  "profile_shift": 0.001535177230834961
+                },
+                {
+                  "perturbation": "Pracinostat (SB939)",
+                  "pearson_delta": 0.8060515522956848,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": 0.9429814998408969,
+                  "pr_auc": 0.15581688489074316,
+                  "de_overlap": 0.5010980966325037,
+                  "n_significant_real": 2732,
+                  "n_significant_pred": 14827,
+                  "profile_shift": 0.0019019842147827148
+                },
+                {
+                  "perturbation": "Abexinostat (PCI-24781)",
+                  "pearson_delta": 0.8674798011779785,
+                  "discrimination": 0.33333333333333337,
+                  "spearman_lfc_sig": 0.9559929077550986,
+                  "pr_auc": 0.16097858325767603,
+                  "de_overlap": 0.508324477506199,
+                  "n_significant_real": 2823,
+                  "n_significant_pred": 14830,
+                  "profile_shift": 0.003618896007537842
+                }
+              ],
+              "profile_shift": 0.0023520191510518393
+            },
+            "shuffled": {
+              "pearson_delta_mean": 0.8218255639076233,
+              "discrimination_mean": 0.888888888888889,
+              "spearman_lfc_sig_mean": 0.943036142850509,
+              "pr_auc_mean": 0.15535616454920254,
+              "de_overlap_mean": 0.5107921407778014,
+              "de_spearman_sig": -0.5,
+              "per_perturbation": [
+                {
+                  "perturbation": "Panobinostat (LBH589)",
+                  "pearson_delta": 0.7864982485771179,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.9252064634753483,
+                  "pr_auc": 0.14951451905418559,
+                  "de_overlap": 0.5205216724204066,
+                  "n_significant_real": 2607,
+                  "n_significant_pred": 14829,
+                  "profile_shift": 4.947185516357422e-06
+                },
+                {
+                  "perturbation": "Pracinostat (SB939)",
+                  "pearson_delta": 0.8164122700691223,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": 0.9490731003377233,
+                  "pr_auc": 0.15588686505027866,
+                  "de_overlap": 0.510614934114202,
+                  "n_significant_real": 2732,
+                  "n_significant_pred": 14826,
+                  "profile_shift": 3.933906555175781e-06
+                },
+                {
+                  "perturbation": "Abexinostat (PCI-24781)",
+                  "pearson_delta": 0.8625661730766296,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.9548288647384553,
+                  "pr_auc": 0.16066710954314334,
+                  "de_overlap": 0.5012398157987956,
+                  "n_significant_real": 2823,
+                  "n_significant_pred": 14827,
+                  "profile_shift": 3.337860107421875e-06
+                }
+              ],
+              "profile_shift": 4.0729840596516924e-06
+            },
+            "removed": {
+              "pearson_delta_mean": 0.6965641379356384,
+              "discrimination_mean": 0.6666666666666666,
+              "spearman_lfc_sig_mean": 0.8811250151623674,
+              "pr_auc_mean": 0.15490196498706624,
+              "de_overlap_mean": 0.4094956909075758,
+              "de_spearman_sig": null,
+              "per_perturbation": [
+                {
+                  "perturbation": "Panobinostat (LBH589)",
+                  "pearson_delta": 0.6415247321128845,
+                  "discrimination": 0.33333333333333337,
+                  "spearman_lfc_sig": 0.8425308461118907,
+                  "pr_auc": 0.14867652249934735,
+                  "de_overlap": 0.4031453778289221,
+                  "n_significant_real": 2607,
+                  "n_significant_pred": 14826,
+                  "profile_shift": 0.026170849800109863
+                },
+                {
+                  "perturbation": "Pracinostat (SB939)",
+                  "pearson_delta": 0.6888937950134277,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": 0.8901572712295505,
+                  "pr_auc": 0.15553083703469445,
+                  "de_overlap": 0.4059297218155198,
+                  "n_significant_real": 2732,
+                  "n_significant_pred": 14826,
+                  "profile_shift": 0.022153377532958984
+                },
+                {
+                  "perturbation": "Abexinostat (PCI-24781)",
+                  "pearson_delta": 0.7592737078666687,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.9106869281456612,
+                  "pr_auc": 0.16049853542715695,
+                  "de_overlap": 0.41941197307828554,
+                  "n_significant_real": 2823,
+                  "n_significant_pred": 14826,
+                  "profile_shift": 0.018294811248779297
+                }
+              ],
+              "profile_shift": 0.022206346193949383
+            }
+          },
+          "baseline_other_perturbations": {
+            "pearson_delta_mean": 0.970055341720581,
+            "discrimination_mean": 0.3333333333333333,
+            "per_perturbation": [
+              {
+                "pearson_delta": 0.9673396944999695,
+                "discrimination": 0.33333333333333337
+              },
+              {
+                "pearson_delta": 0.9840278625488281,
+                "discrimination": 0.33333333333333337
+              },
+              {
+                "pearson_delta": 0.958798348903656,
+                "discrimination": 0.33333333333333337
+              }
+            ]
+          }
+        },
+        "context_prior": {
+          "perturbation": {
+            "pearson_delta_mean": 0.82243412733078,
+            "discrimination_mean": 0.888888888888889,
+            "spearman_lfc_sig_mean": 0.9432645735848658,
+            "pr_auc_mean": 0.1552873940799896,
+            "de_overlap_mean": 0.5191889682193853,
+            "de_spearman_sig": -1.0,
+            "per_perturbation": [
+              {
+                "perturbation": "Panobinostat (LBH589)",
+                "pearson_delta": 0.7872574329376221,
+                "discrimination": 1.0,
+                "spearman_lfc_sig": 0.9254167065147856,
+                "pr_auc": 0.14935450381813592,
+                "de_overlap": 0.5366321442270809,
+                "n_significant_real": 2607,
+                "n_significant_pred": 14830
+              },
+              {
+                "perturbation": "Pracinostat (SB939)",
+                "pearson_delta": 0.8169959783554077,
+                "discrimination": 0.6666666666666667,
+                "spearman_lfc_sig": 0.9490911252114429,
+                "pr_auc": 0.1558397634348906,
+                "de_overlap": 0.5175695461200586,
+                "n_significant_real": 2732,
+                "n_significant_pred": 14828
+              },
+              {
+                "perturbation": "Abexinostat (PCI-24781)",
+                "pearson_delta": 0.8630488514900208,
+                "discrimination": 1.0,
+                "spearman_lfc_sig": 0.955285889028369,
+                "pr_auc": 0.1606679149869423,
+                "de_overlap": 0.5033652143110167,
+                "n_significant_real": 2823,
+                "n_significant_pred": 14824
+              }
+            ]
+          },
+          "icl": [
+            {
+              "pearson_delta_mean": 0.8374421000480652,
+              "discrimination_mean": 0.6666666666666666,
+              "spearman_lfc_sig_mean": 0.9510789440106651,
+              "pr_auc_mean": 0.16000878007625338,
+              "de_overlap_mean": 0.4984813619792261,
+              "de_spearman_sig": 0.0,
+              "context_ratio": 0.05,
+              "n_context": 154,
+              "n_query": 358,
+              "per_perturbation": [
+                {
+                  "perturbation": "Panobinostat (LBH589)",
+                  "pearson_delta": 0.804132342338562,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.9365164461306992,
+                  "pr_auc": 0.1535933951026394,
+                  "de_overlap": 0.5159186804756425,
+                  "n_significant_real": 2607,
+                  "n_significant_pred": 14863
+                },
+                {
+                  "perturbation": "Pracinostat (SB939)",
+                  "pearson_delta": 0.8325179815292358,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": 0.9562034828111511,
+                  "pr_auc": 0.16071956125966116,
+                  "de_overlap": 0.49670571010248904,
+                  "n_significant_real": 2732,
+                  "n_significant_pred": 14865
+                },
+                {
+                  "perturbation": "Abexinostat (PCI-24781)",
+                  "pearson_delta": 0.8756757974624634,
+                  "discrimination": 0.33333333333333337,
+                  "spearman_lfc_sig": 0.9605169030901453,
+                  "pr_auc": 0.1657133838664596,
+                  "de_overlap": 0.4828196953595466,
+                  "n_significant_real": 2823,
+                  "n_significant_pred": 14863
+                }
+              ]
+            },
+            {
+              "pearson_delta_mean": 0.8360658288002014,
+              "discrimination_mean": 0.6666666666666666,
+              "spearman_lfc_sig_mean": 0.950666593027233,
+              "pr_auc_mean": 0.15840611151817055,
+              "de_overlap_mean": 0.49902215510533776,
+              "de_spearman_sig": -0.8660254037844387,
+              "context_ratio": 0.2,
+              "n_context": 231,
+              "n_query": 281,
+              "per_perturbation": [
+                {
+                  "perturbation": "Panobinostat (LBH589)",
+                  "pearson_delta": 0.8031888008117676,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.9363374993716573,
+                  "pr_auc": 0.1522181900717422,
+                  "de_overlap": 0.5186037591100883,
+                  "n_significant_real": 2607,
+                  "n_significant_pred": 14852
+                },
+                {
+                  "perturbation": "Pracinostat (SB939)",
+                  "pearson_delta": 0.8309778571128845,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": 0.9551967681419334,
+                  "pr_auc": 0.15908423499180305,
+                  "de_overlap": 0.49670571010248904,
+                  "n_significant_real": 2732,
+                  "n_significant_pred": 14852
+                },
+                {
+                  "perturbation": "Abexinostat (PCI-24781)",
+                  "pearson_delta": 0.8740308880805969,
+                  "discrimination": 0.33333333333333337,
+                  "spearman_lfc_sig": 0.960465511568108,
+                  "pr_auc": 0.1639159094909664,
+                  "de_overlap": 0.4817569961034361,
+                  "n_significant_real": 2823,
+                  "n_significant_pred": 14850
+                }
+              ]
+            },
+            {
+              "pearson_delta_mean": 0.82243412733078,
+              "discrimination_mean": 0.888888888888889,
+              "spearman_lfc_sig_mean": 0.9432645735848658,
+              "pr_auc_mean": 0.1552873940799896,
+              "de_overlap_mean": 0.5191889682193853,
+              "de_spearman_sig": -1.0,
+              "context_ratio": 0.4,
+              "n_context": 333,
+              "n_query": 179,
+              "per_perturbation": [
+                {
+                  "perturbation": "Panobinostat (LBH589)",
+                  "pearson_delta": 0.7872574329376221,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.9254167065147856,
+                  "pr_auc": 0.14935450381813592,
+                  "de_overlap": 0.5366321442270809,
+                  "n_significant_real": 2607,
+                  "n_significant_pred": 14830
+                },
+                {
+                  "perturbation": "Pracinostat (SB939)",
+                  "pearson_delta": 0.8169959783554077,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": 0.9490911252114429,
+                  "pr_auc": 0.1558397634348906,
+                  "de_overlap": 0.5175695461200586,
+                  "n_significant_real": 2732,
+                  "n_significant_pred": 14828
+                },
+                {
+                  "perturbation": "Abexinostat (PCI-24781)",
+                  "pearson_delta": 0.8630488514900208,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.955285889028369,
+                  "pr_auc": 0.1606679149869423,
+                  "de_overlap": 0.5033652143110167,
+                  "n_significant_real": 2823,
+                  "n_significant_pred": 14824
+                }
+              ]
+            }
+          ],
+          "icl_gain": -0.015007972717285156,
+          "dependence": {
+            "swapped": {
+              "pearson_delta_mean": 0.8175876140594482,
+              "discrimination_mean": 0.6666666666666666,
+              "spearman_lfc_sig_mean": 0.9396094670484274,
+              "pr_auc_mean": 0.1553044821457332,
+              "de_overlap_mean": 0.5140132246907131,
+              "de_spearman_sig": 0.5,
+              "per_perturbation": [
+                {
+                  "perturbation": "Panobinostat (LBH589)",
+                  "pearson_delta": 0.777988851070404,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.919095079758655,
+                  "pr_auc": 0.14916327038971516,
+                  "de_overlap": 0.5239739163789797,
+                  "n_significant_real": 2607,
+                  "n_significant_pred": 14828,
+                  "profile_shift": 0.0015317797660827637
+                },
+                {
+                  "perturbation": "Pracinostat (SB939)",
+                  "pearson_delta": 0.8065966367721558,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": 0.9431672017244275,
+                  "pr_auc": 0.1558174307110625,
+                  "de_overlap": 0.5054904831625183,
+                  "n_significant_real": 2732,
+                  "n_significant_pred": 14824,
+                  "profile_shift": 0.0018913745880126953
+                },
+                {
+                  "perturbation": "Abexinostat (PCI-24781)",
+                  "pearson_delta": 0.8681774735450745,
+                  "discrimination": 0.33333333333333337,
+                  "spearman_lfc_sig": 0.9565661196622,
+                  "pr_auc": 0.16093274533642185,
+                  "de_overlap": 0.5125752745306411,
+                  "n_significant_real": 2823,
+                  "n_significant_pred": 14830,
+                  "profile_shift": 0.003608524799346924
+                }
+              ],
+              "profile_shift": 0.002343893051147461
+            },
+            "shuffled": {
+              "pearson_delta_mean": 0.82243412733078,
+              "discrimination_mean": 0.888888888888889,
+              "spearman_lfc_sig_mean": 0.9432645735848658,
+              "pr_auc_mean": 0.1552873940799896,
+              "de_overlap_mean": 0.5191889682193853,
+              "de_spearman_sig": -1.0,
+              "per_perturbation": [
+                {
+                  "perturbation": "Panobinostat (LBH589)",
+                  "pearson_delta": 0.7872574329376221,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.9254167065147856,
+                  "pr_auc": 0.14935450381813592,
+                  "de_overlap": 0.5366321442270809,
+                  "n_significant_real": 2607,
+                  "n_significant_pred": 14830,
+                  "profile_shift": 0.0
+                },
+                {
+                  "perturbation": "Pracinostat (SB939)",
+                  "pearson_delta": 0.8169959783554077,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": 0.9490911252114429,
+                  "pr_auc": 0.1558397634348906,
+                  "de_overlap": 0.5175695461200586,
+                  "n_significant_real": 2732,
+                  "n_significant_pred": 14828,
+                  "profile_shift": 0.0
+                },
+                {
+                  "perturbation": "Abexinostat (PCI-24781)",
+                  "pearson_delta": 0.8630488514900208,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.955285889028369,
+                  "pr_auc": 0.1606679149869423,
+                  "de_overlap": 0.5033652143110167,
+                  "n_significant_real": 2823,
+                  "n_significant_pred": 14824,
+                  "profile_shift": 5.960464477539063e-08
+                }
+              ],
+              "profile_shift": 1.9868214925130207e-08
+            },
+            "removed": {
+              "pearson_delta_mean": 0.696607768535614,
+              "discrimination_mean": 0.6666666666666666,
+              "spearman_lfc_sig_mean": 0.8815260190545086,
+              "pr_auc_mean": 0.15498837142932154,
+              "de_overlap_mean": 0.41268129100361467,
+              "de_spearman_sig": null,
+              "per_perturbation": [
+                {
+                  "perturbation": "Panobinostat (LBH589)",
+                  "pearson_delta": 0.6415385007858276,
+                  "discrimination": 0.33333333333333337,
+                  "spearman_lfc_sig": 0.8428408815550145,
+                  "pr_auc": 0.1487640937510994,
+                  "de_overlap": 0.4065976217874952,
+                  "n_significant_real": 2607,
+                  "n_significant_pred": 14825,
+                  "profile_shift": 0.02612471580505371
+                },
+                {
+                  "perturbation": "Pracinostat (SB939)",
+                  "pearson_delta": 0.6889419555664062,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": 0.8905892686267075,
+                  "pr_auc": 0.1556169367716169,
+                  "de_overlap": 0.4084919472913616,
+                  "n_significant_real": 2732,
+                  "n_significant_pred": 14825,
+                  "profile_shift": 0.022104084491729736
+                },
+                {
+                  "perturbation": "Abexinostat (PCI-24781)",
+                  "pearson_delta": 0.7593426704406738,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.9111479069818034,
+                  "pr_auc": 0.16058408376524833,
+                  "de_overlap": 0.42295430393198724,
+                  "n_significant_real": 2823,
+                  "n_significant_pred": 14825,
+                  "profile_shift": 0.018288910388946533
+                }
+              ],
+              "profile_shift": 0.02217257022857666
+            }
+          },
+          "baseline_other_perturbations": {
+            "pearson_delta_mean": 0.970055341720581,
+            "discrimination_mean": 0.3333333333333333,
+            "per_perturbation": [
+              {
+                "pearson_delta": 0.9673396944999695,
+                "discrimination": 0.33333333333333337
+              },
+              {
+                "pearson_delta": 0.9840278625488281,
+                "discrimination": 0.33333333333333337
+              },
+              {
+                "pearson_delta": 0.958798348903656,
+                "discrimination": 0.33333333333333337
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "info": {
+        "cell_line": "A549",
+        "time": 72.0,
+        "dose": 100.0,
+        "control": "control",
+        "control_dose": 0.0,
+        "perturbations": [
+          "(+)-JQ1",
+          "Mocetinostat (MGCD0103)",
+          "Decitabine"
+        ],
+        "perturbation_cells": {
+          "(+)-JQ1": 513,
+          "Mocetinostat (MGCD0103)": 538,
+          "Decitabine": 534
+        },
+        "screen_delta_norm": {
+          "(+)-JQ1": 3.2764012813568115,
+          "Mocetinostat (MGCD0103)": 2.3798775672912598,
+          "Decitabine": 1.9440029859542847
+        },
+        "selection": "diverse",
+        "pairwise_shift": 1.0173767407735188,
+        "null_delta_norm": 1.6069079637527466,
+        "control_cells": 2084,
+        "n_screened": 305,
+        "n_context": 333,
+        "n_query": 358,
+        "n_truth": 179,
+        "median_library": {
+          "query": 637.5,
+          "control_context": 647.0,
+          "perturbations": {
+            "(+)-JQ1": {
+              "context": 532.0,
+              "truth": 509.0
+            },
+            "Mocetinostat (MGCD0103)": {
+              "context": 706.0,
+              "truth": 844.0
+            },
+            "Decitabine": {
+              "context": 663.0,
+              "truth": 592.0
+            }
+          }
+        },
+        "split_half_pearson": 0.7015633583068848
+      },
+      "readouts": {
+        "sample": {
+          "perturbation": {
+            "pearson_delta_mean": 0.0724315270781517,
+            "discrimination_mean": 0.6666666666666666,
+            "spearman_lfc_sig_mean": 0.8449980798771123,
+            "pr_auc_mean": 0.04043121885703414,
+            "de_overlap_mean": 0.010582010582010581,
+            "de_spearman_sig": null,
+            "per_perturbation": [
+              {
+                "perturbation": "(+)-JQ1",
+                "pearson_delta": 0.4779107868671417,
+                "discrimination": 1.0,
+                "spearman_lfc_sig": 0.8449980798771123,
+                "pr_auc": 0.04043121885703414,
+                "de_overlap": 0.031746031746031744,
+                "n_significant_real": 63,
+                "n_significant_pred": 6078
+              },
+              {
+                "perturbation": "Mocetinostat (MGCD0103)",
+                "pearson_delta": -0.3491450548171997,
+                "discrimination": 0.33333333333333337,
+                "spearman_lfc_sig": null,
+                "pr_auc": null,
+                "de_overlap": 0.0,
+                "n_significant_real": 0,
+                "n_significant_pred": 6058
+              },
+              {
+                "perturbation": "Decitabine",
+                "pearson_delta": 0.0885288342833519,
+                "discrimination": 0.6666666666666667,
+                "spearman_lfc_sig": null,
+                "pr_auc": null,
+                "de_overlap": 0.0,
+                "n_significant_real": 0,
+                "n_significant_pred": 6047
+              }
+            ]
+          },
+          "icl": [
+            {
+              "pearson_delta_mean": 0.07277736067771912,
+              "discrimination_mean": 0.6666666666666666,
+              "spearman_lfc_sig_mean": 0.8587269585253456,
+              "pr_auc_mean": 0.03168401782345711,
+              "de_overlap_mean": 0.010582010582010581,
+              "de_spearman_sig": null,
+              "context_ratio": 0.05,
+              "n_context": 154,
+              "n_query": 358,
+              "per_perturbation": [
+                {
+                  "perturbation": "(+)-JQ1",
+                  "pearson_delta": 0.48119455575942993,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.8587269585253456,
+                  "pr_auc": 0.03168401782345711,
+                  "de_overlap": 0.031746031746031744,
+                  "n_significant_real": 63,
+                  "n_significant_pred": 6706
+                },
+                {
+                  "perturbation": "Mocetinostat (MGCD0103)",
+                  "pearson_delta": -0.3518180549144745,
+                  "discrimination": 0.33333333333333337,
+                  "spearman_lfc_sig": null,
+                  "pr_auc": null,
+                  "de_overlap": 0.0,
+                  "n_significant_real": 0,
+                  "n_significant_pred": 6718
+                },
+                {
+                  "perturbation": "Decitabine",
+                  "pearson_delta": 0.0889555811882019,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": null,
+                  "pr_auc": null,
+                  "de_overlap": 0.0,
+                  "n_significant_real": 0,
+                  "n_significant_pred": 6687
+                }
+              ]
+            },
+            {
+              "pearson_delta_mean": 0.07351801544427872,
+              "discrimination_mean": 0.6666666666666666,
+              "spearman_lfc_sig_mean": 0.8444220430107526,
+              "pr_auc_mean": 0.035754309494867596,
+              "de_overlap_mean": 0.010582010582010581,
+              "de_spearman_sig": null,
+              "context_ratio": 0.2,
+              "n_context": 231,
+              "n_query": 281,
+              "per_perturbation": [
+                {
+                  "perturbation": "(+)-JQ1",
+                  "pearson_delta": 0.4830445647239685,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.8444220430107526,
+                  "pr_auc": 0.035754309494867596,
+                  "de_overlap": 0.031746031746031744,
+                  "n_significant_real": 63,
+                  "n_significant_pred": 6462
+                },
+                {
+                  "perturbation": "Mocetinostat (MGCD0103)",
+                  "pearson_delta": -0.35083940625190735,
+                  "discrimination": 0.33333333333333337,
+                  "spearman_lfc_sig": null,
+                  "pr_auc": null,
+                  "de_overlap": 0.0,
+                  "n_significant_real": 0,
+                  "n_significant_pred": 6461
+                },
+                {
+                  "perturbation": "Decitabine",
+                  "pearson_delta": 0.088348887860775,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": null,
+                  "pr_auc": null,
+                  "de_overlap": 0.0,
+                  "n_significant_real": 0,
+                  "n_significant_pred": 6420
+                }
+              ]
+            },
+            {
+              "pearson_delta_mean": 0.0724315270781517,
+              "discrimination_mean": 0.6666666666666666,
+              "spearman_lfc_sig_mean": 0.8449980798771123,
+              "pr_auc_mean": 0.04043121885703414,
+              "de_overlap_mean": 0.010582010582010581,
+              "de_spearman_sig": null,
+              "context_ratio": 0.4,
+              "n_context": 333,
+              "n_query": 179,
+              "per_perturbation": [
+                {
+                  "perturbation": "(+)-JQ1",
+                  "pearson_delta": 0.4779107868671417,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.8449980798771123,
+                  "pr_auc": 0.04043121885703414,
+                  "de_overlap": 0.031746031746031744,
+                  "n_significant_real": 63,
+                  "n_significant_pred": 6078
+                },
+                {
+                  "perturbation": "Mocetinostat (MGCD0103)",
+                  "pearson_delta": -0.3491450548171997,
+                  "discrimination": 0.33333333333333337,
+                  "spearman_lfc_sig": null,
+                  "pr_auc": null,
+                  "de_overlap": 0.0,
+                  "n_significant_real": 0,
+                  "n_significant_pred": 6058
+                },
+                {
+                  "perturbation": "Decitabine",
+                  "pearson_delta": 0.0885288342833519,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": null,
+                  "pr_auc": null,
+                  "de_overlap": 0.0,
+                  "n_significant_real": 0,
+                  "n_significant_pred": 6047
+                }
+              ]
+            }
+          ],
+          "icl_gain": -0.00034583359956741333,
+          "dependence": {
+            "swapped": {
+              "pearson_delta_mean": 0.07180377840995789,
+              "discrimination_mean": 0.6666666666666666,
+              "spearman_lfc_sig_mean": 0.8484164797135488,
+              "pr_auc_mean": 0.040922801909364356,
+              "de_overlap_mean": 0.010582010582010581,
+              "de_spearman_sig": null,
+              "per_perturbation": [
+                {
+                  "perturbation": "(+)-JQ1",
+                  "pearson_delta": 0.4743885099887848,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.8484164797135488,
+                  "pr_auc": 0.040922801909364356,
+                  "de_overlap": 0.031746031746031744,
+                  "n_significant_real": 63,
+                  "n_significant_pred": 6058,
+                  "profile_shift": 0.009857118129730225
+                },
+                {
+                  "perturbation": "Mocetinostat (MGCD0103)",
+                  "pearson_delta": -0.3482493758201599,
+                  "discrimination": 0.33333333333333337,
+                  "spearman_lfc_sig": null,
+                  "pr_auc": null,
+                  "de_overlap": 0.0,
+                  "n_significant_real": 0,
+                  "n_significant_pred": 6047,
+                  "profile_shift": 0.009776711463928223
+                },
+                {
+                  "perturbation": "Decitabine",
+                  "pearson_delta": 0.08927220106124878,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": null,
+                  "pr_auc": null,
+                  "de_overlap": 0.0,
+                  "n_significant_real": 0,
+                  "n_significant_pred": 6078,
+                  "profile_shift": 0.00956118106842041
+                }
+              ],
+              "profile_shift": 0.009731670220692953
+            },
+            "shuffled": {
+              "pearson_delta_mean": 0.07264939695596695,
+              "discrimination_mean": 0.6666666666666666,
+              "spearman_lfc_sig_mean": 0.8346294162826422,
+              "pr_auc_mean": 0.03974845801805074,
+              "de_overlap_mean": 0.010582010582010581,
+              "de_spearman_sig": null,
+              "per_perturbation": [
+                {
+                  "perturbation": "(+)-JQ1",
+                  "pearson_delta": 0.4763844609260559,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.8346294162826422,
+                  "pr_auc": 0.03974845801805074,
+                  "de_overlap": 0.031746031746031744,
+                  "n_significant_real": 63,
+                  "n_significant_pred": 6108,
+                  "profile_shift": 0.009073913097381592
+                },
+                {
+                  "perturbation": "Mocetinostat (MGCD0103)",
+                  "pearson_delta": -0.3471175730228424,
+                  "discrimination": 0.33333333333333337,
+                  "spearman_lfc_sig": null,
+                  "pr_auc": null,
+                  "de_overlap": 0.0,
+                  "n_significant_real": 0,
+                  "n_significant_pred": 6060,
+                  "profile_shift": 0.009374141693115234
+                },
+                {
+                  "perturbation": "Decitabine",
+                  "pearson_delta": 0.08868129551410675,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": null,
+                  "pr_auc": null,
+                  "de_overlap": 0.0,
+                  "n_significant_real": 0,
+                  "n_significant_pred": 6016,
+                  "profile_shift": 0.009591639041900635
+                }
+              ],
+              "profile_shift": 0.009346564610799154
+            },
+            "removed": {
+              "pearson_delta_mean": 0.0721365436911583,
+              "discrimination_mean": 0.6666666666666666,
+              "spearman_lfc_sig_mean": 0.8491263440860216,
+              "pr_auc_mean": 0.03938941364800562,
+              "de_overlap_mean": 0.010582010582010581,
+              "de_spearman_sig": null,
+              "per_perturbation": [
+                {
+                  "perturbation": "(+)-JQ1",
+                  "pearson_delta": 0.4782128930091858,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.8491263440860216,
+                  "pr_auc": 0.03938941364800562,
+                  "de_overlap": 0.031746031746031744,
+                  "n_significant_real": 63,
+                  "n_significant_pred": 6117,
+                  "profile_shift": 0.009550750255584717
+                },
+                {
+                  "perturbation": "Mocetinostat (MGCD0103)",
+                  "pearson_delta": -0.35006585717201233,
+                  "discrimination": 0.33333333333333337,
+                  "spearman_lfc_sig": null,
+                  "pr_auc": null,
+                  "de_overlap": 0.0,
+                  "n_significant_real": 0,
+                  "n_significant_pred": 6117,
+                  "profile_shift": 0.010155081748962402
+                },
+                {
+                  "perturbation": "Decitabine",
+                  "pearson_delta": 0.08826258033514023,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": null,
+                  "pr_auc": null,
+                  "de_overlap": 0.0,
+                  "n_significant_real": 0,
+                  "n_significant_pred": 6117,
+                  "profile_shift": 0.009732544422149658
+                }
+              ],
+              "profile_shift": 0.00981279214223226
+            }
+          },
+          "baseline_other_perturbations": {
+            "pearson_delta_mean": -0.007331907749176025,
+            "discrimination_mean": 0.3333333333333333,
+            "per_perturbation": [
+              {
+                "pearson_delta": -0.11448130756616592,
+                "discrimination": 0.33333333333333337
+              },
+              {
+                "pearson_delta": -0.15050791203975677,
+                "discrimination": 0.33333333333333337
+              },
+              {
+                "pearson_delta": 0.24299350380897522,
+                "discrimination": 0.33333333333333337
+              }
+            ]
+          }
+        },
+        "mean": {
+          "perturbation": {
+            "pearson_delta_mean": 0.061629120260477066,
+            "discrimination_mean": 0.6666666666666666,
+            "spearman_lfc_sig_mean": 0.8501824116743472,
+            "pr_auc_mean": 0.002825240915417475,
+            "de_overlap_mean": 0.010582010582010581,
+            "de_spearman_sig": null,
+            "per_perturbation": [
+              {
+                "perturbation": "(+)-JQ1",
+                "pearson_delta": 0.397064745426178,
+                "discrimination": 1.0,
+                "spearman_lfc_sig": 0.8501824116743472,
+                "pr_auc": 0.002825240915417475,
+                "de_overlap": 0.031746031746031744,
+                "n_significant_real": 63,
+                "n_significant_pred": 14958
+              },
+              {
+                "perturbation": "Mocetinostat (MGCD0103)",
+                "pearson_delta": -0.2869575619697571,
+                "discrimination": 0.33333333333333337,
+                "spearman_lfc_sig": null,
+                "pr_auc": null,
+                "de_overlap": 0.0,
+                "n_significant_real": 0,
+                "n_significant_pred": 14958
+              },
+              {
+                "perturbation": "Decitabine",
+                "pearson_delta": 0.0747801810503006,
+                "discrimination": 0.6666666666666667,
+                "spearman_lfc_sig": null,
+                "pr_auc": null,
+                "de_overlap": 0.0,
+                "n_significant_real": 0,
+                "n_significant_pred": 14958
+              }
+            ]
+          },
+          "icl": [
+            {
+              "pearson_delta_mean": 0.06241016462445259,
+              "discrimination_mean": 0.6666666666666666,
+              "spearman_lfc_sig_mean": 0.851094470046083,
+              "pr_auc_mean": 0.0029805835111581473,
+              "de_overlap_mean": 0.010582010582010581,
+              "de_spearman_sig": null,
+              "context_ratio": 0.05,
+              "n_context": 154,
+              "n_query": 358,
+              "per_perturbation": [
+                {
+                  "perturbation": "(+)-JQ1",
+                  "pearson_delta": 0.4024776816368103,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.851094470046083,
+                  "pr_auc": 0.0029805835111581473,
+                  "de_overlap": 0.031746031746031744,
+                  "n_significant_real": 63,
+                  "n_significant_pred": 14971
+                },
+                {
+                  "perturbation": "Mocetinostat (MGCD0103)",
+                  "pearson_delta": -0.29107755422592163,
+                  "discrimination": 0.33333333333333337,
+                  "spearman_lfc_sig": null,
+                  "pr_auc": null,
+                  "de_overlap": 0.0,
+                  "n_significant_real": 0,
+                  "n_significant_pred": 14971
+                },
+                {
+                  "perturbation": "Decitabine",
+                  "pearson_delta": 0.0758303701877594,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": null,
+                  "pr_auc": null,
+                  "de_overlap": 0.0,
+                  "n_significant_real": 0,
+                  "n_significant_pred": 14971
+                }
+              ]
+            },
+            {
+              "pearson_delta_mean": 0.06232355907559395,
+              "discrimination_mean": 0.6666666666666666,
+              "spearman_lfc_sig_mean": 0.851094470046083,
+              "pr_auc_mean": 0.0028996220565515613,
+              "de_overlap_mean": 0.010582010582010581,
+              "de_spearman_sig": null,
+              "context_ratio": 0.2,
+              "n_context": 231,
+              "n_query": 281,
+              "per_perturbation": [
+                {
+                  "perturbation": "(+)-JQ1",
+                  "pearson_delta": 0.4017260670661926,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.851094470046083,
+                  "pr_auc": 0.0028996220565515613,
+                  "de_overlap": 0.031746031746031744,
+                  "n_significant_real": 63,
+                  "n_significant_pred": 14966
+                },
+                {
+                  "perturbation": "Mocetinostat (MGCD0103)",
+                  "pearson_delta": -0.29026877880096436,
+                  "discrimination": 0.33333333333333337,
+                  "spearman_lfc_sig": null,
+                  "pr_auc": null,
+                  "de_overlap": 0.0,
+                  "n_significant_real": 0,
+                  "n_significant_pred": 14966
+                },
+                {
+                  "perturbation": "Decitabine",
+                  "pearson_delta": 0.07551338523626328,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": null,
+                  "pr_auc": null,
+                  "de_overlap": 0.0,
+                  "n_significant_real": 0,
+                  "n_significant_pred": 14966
+                }
+              ]
+            },
+            {
+              "pearson_delta_mean": 0.061629120260477066,
+              "discrimination_mean": 0.6666666666666666,
+              "spearman_lfc_sig_mean": 0.8501824116743472,
+              "pr_auc_mean": 0.002825240915417475,
+              "de_overlap_mean": 0.010582010582010581,
+              "de_spearman_sig": null,
+              "context_ratio": 0.4,
+              "n_context": 333,
+              "n_query": 179,
+              "per_perturbation": [
+                {
+                  "perturbation": "(+)-JQ1",
+                  "pearson_delta": 0.397064745426178,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.8501824116743472,
+                  "pr_auc": 0.002825240915417475,
+                  "de_overlap": 0.031746031746031744,
+                  "n_significant_real": 63,
+                  "n_significant_pred": 14958
+                },
+                {
+                  "perturbation": "Mocetinostat (MGCD0103)",
+                  "pearson_delta": -0.2869575619697571,
+                  "discrimination": 0.33333333333333337,
+                  "spearman_lfc_sig": null,
+                  "pr_auc": null,
+                  "de_overlap": 0.0,
+                  "n_significant_real": 0,
+                  "n_significant_pred": 14958
+                },
+                {
+                  "perturbation": "Decitabine",
+                  "pearson_delta": 0.0747801810503006,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": null,
+                  "pr_auc": null,
+                  "de_overlap": 0.0,
+                  "n_significant_real": 0,
+                  "n_significant_pred": 14958
+                }
+              ]
+            }
+          ],
+          "icl_gain": -0.0007810443639755249,
+          "dependence": {
+            "swapped": {
+              "pearson_delta_mean": 0.061471253633499146,
+              "discrimination_mean": 0.6666666666666666,
+              "spearman_lfc_sig_mean": 0.851094470046083,
+              "pr_auc_mean": 0.002825233801567354,
+              "de_overlap_mean": 0.010582010582010581,
+              "de_spearman_sig": null,
+              "per_perturbation": [
+                {
+                  "perturbation": "(+)-JQ1",
+                  "pearson_delta": 0.3965248763561249,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.851094470046083,
+                  "pr_auc": 0.002825233801567354,
+                  "de_overlap": 0.031746031746031744,
+                  "n_significant_real": 63,
+                  "n_significant_pred": 14958,
+                  "profile_shift": 0.00026810169219970703
+                },
+                {
+                  "perturbation": "Mocetinostat (MGCD0103)",
+                  "pearson_delta": -0.28693845868110657,
+                  "discrimination": 0.33333333333333337,
+                  "spearman_lfc_sig": null,
+                  "pr_auc": null,
+                  "de_overlap": 0.0,
+                  "n_significant_real": 0,
+                  "n_significant_pred": 14958,
+                  "profile_shift": 0.00025075674057006836
+                },
+                {
+                  "perturbation": "Decitabine",
+                  "pearson_delta": 0.07482733577489853,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": null,
+                  "pr_auc": null,
+                  "de_overlap": 0.0,
+                  "n_significant_real": 0,
+                  "n_significant_pred": 14958,
+                  "profile_shift": 0.0002270340919494629
+                }
+              ],
+              "profile_shift": 0.0002486308415730794
+            },
+            "shuffled": {
+              "pearson_delta_mean": 0.061567697674036026,
+              "discrimination_mean": 0.6666666666666666,
+              "spearman_lfc_sig_mean": 0.8500864055299541,
+              "pr_auc_mean": 0.002825244059379595,
+              "de_overlap_mean": 0.010582010582010581,
+              "de_spearman_sig": null,
+              "per_perturbation": [
+                {
+                  "perturbation": "(+)-JQ1",
+                  "pearson_delta": 0.3971070647239685,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.8500864055299541,
+                  "pr_auc": 0.002825244059379595,
+                  "de_overlap": 0.031746031746031744,
+                  "n_significant_real": 63,
+                  "n_significant_pred": 14958,
+                  "profile_shift": 5.930662155151367e-05
+                },
+                {
+                  "perturbation": "Mocetinostat (MGCD0103)",
+                  "pearson_delta": -0.28713276982307434,
+                  "discrimination": 0.33333333333333337,
+                  "spearman_lfc_sig": null,
+                  "pr_auc": null,
+                  "de_overlap": 0.0,
+                  "n_significant_real": 0,
+                  "n_significant_pred": 14958,
+                  "profile_shift": 5.2809715270996094e-05
+                },
+                {
+                  "perturbation": "Decitabine",
+                  "pearson_delta": 0.07472880184650421,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": null,
+                  "pr_auc": null,
+                  "de_overlap": 0.0,
+                  "n_significant_real": 0,
+                  "n_significant_pred": 14958,
+                  "profile_shift": 4.601478576660156e-05
+                }
+              ],
+              "profile_shift": 5.2710374196370445e-05
+            },
+            "removed": {
+              "pearson_delta_mean": 0.061605650931596756,
+              "discrimination_mean": 0.6666666666666666,
+              "spearman_lfc_sig_mean": 0.8501824116743472,
+              "pr_auc_mean": 0.0028252458263747595,
+              "de_overlap_mean": 0.010582010582010581,
+              "de_spearman_sig": null,
+              "per_perturbation": [
+                {
+                  "perturbation": "(+)-JQ1",
+                  "pearson_delta": 0.3974122405052185,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.8501824116743472,
+                  "pr_auc": 0.0028252458263747595,
+                  "de_overlap": 0.031746031746031744,
+                  "n_significant_real": 63,
+                  "n_significant_pred": 14958,
+                  "profile_shift": 0.0001589655876159668
+                },
+                {
+                  "perturbation": "Mocetinostat (MGCD0103)",
+                  "pearson_delta": -0.2875556945800781,
+                  "discrimination": 0.33333333333333337,
+                  "spearman_lfc_sig": null,
+                  "pr_auc": null,
+                  "de_overlap": 0.0,
+                  "n_significant_real": 0,
+                  "n_significant_pred": 14958,
+                  "profile_shift": 0.0002765655517578125
+                },
+                {
+                  "perturbation": "Decitabine",
+                  "pearson_delta": 0.07496040314435959,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": null,
+                  "pr_auc": null,
+                  "de_overlap": 0.0,
+                  "n_significant_real": 0,
+                  "n_significant_pred": 14958,
+                  "profile_shift": 0.0001621246337890625
+                }
+              ],
+              "profile_shift": 0.0001992185910542806
+            }
+          },
+          "baseline_other_perturbations": {
+            "pearson_delta_mean": -0.007331907749176025,
+            "discrimination_mean": 0.3333333333333333,
+            "per_perturbation": [
+              {
+                "pearson_delta": -0.11448130756616592,
+                "discrimination": 0.33333333333333337
+              },
+              {
+                "pearson_delta": -0.15050791203975677,
+                "discrimination": 0.33333333333333337
+              },
+              {
+                "pearson_delta": 0.24299350380897522,
+                "discrimination": 0.33333333333333337
+              }
+            ]
+          }
+        },
+        "context": {
+          "perturbation": {
+            "pearson_delta_mean": 0.12887704372406006,
+            "discrimination_mean": 0.6666666666666666,
+            "spearman_lfc_sig_mean": 0.9374519969278035,
+            "pr_auc_mean": 0.002824530137735464,
+            "de_overlap_mean": 0.08465608465608465,
+            "de_spearman_sig": null,
+            "per_perturbation": [
+              {
+                "perturbation": "(+)-JQ1",
+                "pearson_delta": 0.7692697048187256,
+                "discrimination": 1.0,
+                "spearman_lfc_sig": 0.9374519969278035,
+                "pr_auc": 0.002824530137735464,
+                "de_overlap": 0.25396825396825395,
+                "n_significant_real": 63,
+                "n_significant_pred": 14960
+              },
+              {
+                "perturbation": "Mocetinostat (MGCD0103)",
+                "pearson_delta": -0.5332393646240234,
+                "discrimination": 0.33333333333333337,
+                "spearman_lfc_sig": null,
+                "pr_auc": null,
+                "de_overlap": 0.0,
+                "n_significant_real": 0,
+                "n_significant_pred": 14962
+              },
+              {
+                "perturbation": "Decitabine",
+                "pearson_delta": 0.15060080587863922,
+                "discrimination": 0.6666666666666667,
+                "spearman_lfc_sig": null,
+                "pr_auc": null,
+                "de_overlap": 0.0,
+                "n_significant_real": 0,
+                "n_significant_pred": 14962
+              }
+            ]
+          },
+          "icl": [
+            {
+              "pearson_delta_mean": 0.12722772359848022,
+              "discrimination_mean": 0.6666666666666666,
+              "spearman_lfc_sig_mean": 0.9349558371735791,
+              "pr_auc_mean": 0.002938650722967763,
+              "de_overlap_mean": 0.06878306878306878,
+              "de_spearman_sig": null,
+              "context_ratio": 0.05,
+              "n_context": 154,
+              "n_query": 358,
+              "per_perturbation": [
+                {
+                  "perturbation": "(+)-JQ1",
+                  "pearson_delta": 0.7663880586624146,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.9349558371735791,
+                  "pr_auc": 0.002938650722967763,
+                  "de_overlap": 0.20634920634920634,
+                  "n_significant_real": 63,
+                  "n_significant_pred": 14973
+                },
+                {
+                  "perturbation": "Mocetinostat (MGCD0103)",
+                  "pearson_delta": -0.534522533416748,
+                  "discrimination": 0.33333333333333337,
+                  "spearman_lfc_sig": null,
+                  "pr_auc": null,
+                  "de_overlap": 0.0,
+                  "n_significant_real": 0,
+                  "n_significant_pred": 14974
+                },
+                {
+                  "perturbation": "Decitabine",
+                  "pearson_delta": 0.14981763064861298,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": null,
+                  "pr_auc": null,
+                  "de_overlap": 0.0,
+                  "n_significant_real": 0,
+                  "n_significant_pred": 14975
+                }
+              ]
+            },
+            {
+              "pearson_delta_mean": 0.12780947983264923,
+              "discrimination_mean": 0.6666666666666666,
+              "spearman_lfc_sig_mean": 0.9345718125960062,
+              "pr_auc_mean": 0.0028993331547995708,
+              "de_overlap_mean": 0.07407407407407407,
+              "de_spearman_sig": null,
+              "context_ratio": 0.2,
+              "n_context": 231,
+              "n_query": 281,
+              "per_perturbation": [
+                {
+                  "perturbation": "(+)-JQ1",
+                  "pearson_delta": 0.7670879364013672,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.9345718125960062,
+                  "pr_auc": 0.0028993331547995708,
+                  "de_overlap": 0.2222222222222222,
+                  "n_significant_real": 63,
+                  "n_significant_pred": 14972
+                },
+                {
+                  "perturbation": "Mocetinostat (MGCD0103)",
+                  "pearson_delta": -0.5339638590812683,
+                  "discrimination": 0.33333333333333337,
+                  "spearman_lfc_sig": null,
+                  "pr_auc": null,
+                  "de_overlap": 0.0,
+                  "n_significant_real": 0,
+                  "n_significant_pred": 14972
+                },
+                {
+                  "perturbation": "Decitabine",
+                  "pearson_delta": 0.15030436217784882,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": null,
+                  "pr_auc": null,
+                  "de_overlap": 0.0,
+                  "n_significant_real": 0,
+                  "n_significant_pred": 14973
+                }
+              ]
+            },
+            {
+              "pearson_delta_mean": 0.12887704372406006,
+              "discrimination_mean": 0.6666666666666666,
+              "spearman_lfc_sig_mean": 0.9374519969278035,
+              "pr_auc_mean": 0.002824530137735464,
+              "de_overlap_mean": 0.08465608465608465,
+              "de_spearman_sig": null,
+              "context_ratio": 0.4,
+              "n_context": 333,
+              "n_query": 179,
+              "per_perturbation": [
+                {
+                  "perturbation": "(+)-JQ1",
+                  "pearson_delta": 0.7692697048187256,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.9374519969278035,
+                  "pr_auc": 0.002824530137735464,
+                  "de_overlap": 0.25396825396825395,
+                  "n_significant_real": 63,
+                  "n_significant_pred": 14960
+                },
+                {
+                  "perturbation": "Mocetinostat (MGCD0103)",
+                  "pearson_delta": -0.5332393646240234,
+                  "discrimination": 0.33333333333333337,
+                  "spearman_lfc_sig": null,
+                  "pr_auc": null,
+                  "de_overlap": 0.0,
+                  "n_significant_real": 0,
+                  "n_significant_pred": 14962
+                },
+                {
+                  "perturbation": "Decitabine",
+                  "pearson_delta": 0.15060080587863922,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": null,
+                  "pr_auc": null,
+                  "de_overlap": 0.0,
+                  "n_significant_real": 0,
+                  "n_significant_pred": 14962
+                }
+              ]
+            }
+          ],
+          "icl_gain": 0.001649320125579834,
+          "dependence": {
+            "swapped": {
+              "pearson_delta_mean": 0.11698330193758011,
+              "discrimination_mean": 0.6666666666666666,
+              "spearman_lfc_sig_mean": 0.933083717357911,
+              "pr_auc_mean": 0.002750519254966957,
+              "de_overlap_mean": 0.06878306878306878,
+              "de_spearman_sig": null,
+              "per_perturbation": [
+                {
+                  "perturbation": "(+)-JQ1",
+                  "pearson_delta": 0.7544485926628113,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.933083717357911,
+                  "pr_auc": 0.002750519254966957,
+                  "de_overlap": 0.20634920634920634,
+                  "n_significant_real": 63,
+                  "n_significant_pred": 14962,
+                  "profile_shift": 0.0014591813087463379
+                },
+                {
+                  "perturbation": "Mocetinostat (MGCD0103)",
+                  "pearson_delta": -0.5377327799797058,
+                  "discrimination": 0.33333333333333337,
+                  "spearman_lfc_sig": null,
+                  "pr_auc": null,
+                  "de_overlap": 0.0,
+                  "n_significant_real": 0,
+                  "n_significant_pred": 14962,
+                  "profile_shift": 0.0009601116180419922
+                },
+                {
+                  "perturbation": "Decitabine",
+                  "pearson_delta": 0.13423410058021545,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": null,
+                  "pr_auc": null,
+                  "de_overlap": 0.0,
+                  "n_significant_real": 0,
+                  "n_significant_pred": 14960,
+                  "profile_shift": 0.0020251870155334473
+                }
+              ],
+              "profile_shift": 0.001481493314107259
+            },
+            "shuffled": {
+              "pearson_delta_mean": 0.1288711279630661,
+              "discrimination_mean": 0.6666666666666666,
+              "spearman_lfc_sig_mean": 0.9374519969278035,
+              "pr_auc_mean": 0.0028245351238232698,
+              "de_overlap_mean": 0.08465608465608465,
+              "de_spearman_sig": null,
+              "per_perturbation": [
+                {
+                  "perturbation": "(+)-JQ1",
+                  "pearson_delta": 0.7692513465881348,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.9374519969278035,
+                  "pr_auc": 0.0028245351238232698,
+                  "de_overlap": 0.25396825396825395,
+                  "n_significant_real": 63,
+                  "n_significant_pred": 14960,
+                  "profile_shift": 1.3709068298339844e-06
+                },
+                {
+                  "perturbation": "Mocetinostat (MGCD0103)",
+                  "pearson_delta": -0.5332337617874146,
+                  "discrimination": 0.33333333333333337,
+                  "spearman_lfc_sig": null,
+                  "pr_auc": null,
+                  "de_overlap": 0.0,
+                  "n_significant_real": 0,
+                  "n_significant_pred": 14962,
+                  "profile_shift": 2.205371856689453e-06
+                },
+                {
+                  "perturbation": "Decitabine",
+                  "pearson_delta": 0.15059581398963928,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": null,
+                  "pr_auc": null,
+                  "de_overlap": 0.0,
+                  "n_significant_real": 0,
+                  "n_significant_pred": 14962,
+                  "profile_shift": 3.4570693969726562e-06
+                }
+              ],
+              "profile_shift": 2.3444493611653647e-06
+            },
+            "removed": {
+              "pearson_delta_mean": 0.11885219812393188,
+              "discrimination_mean": 0.6666666666666666,
+              "spearman_lfc_sig_mean": 0.9307315668202765,
+              "pr_auc_mean": 0.0027507042807087614,
+              "de_overlap_mean": 0.07407407407407407,
+              "de_spearman_sig": null,
+              "per_perturbation": [
+                {
+                  "perturbation": "(+)-JQ1",
+                  "pearson_delta": 0.7539588212966919,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.9307315668202765,
+                  "pr_auc": 0.0027507042807087614,
+                  "de_overlap": 0.2222222222222222,
+                  "n_significant_real": 63,
+                  "n_significant_pred": 14960,
+                  "profile_shift": 0.0013431310653686523
+                },
+                {
+                  "perturbation": "Mocetinostat (MGCD0103)",
+                  "pearson_delta": -0.5369055867195129,
+                  "discrimination": 0.33333333333333337,
+                  "spearman_lfc_sig": null,
+                  "pr_auc": null,
+                  "de_overlap": 0.0,
+                  "n_significant_real": 0,
+                  "n_significant_pred": 14960,
+                  "profile_shift": 0.0007070302963256836
+                },
+                {
+                  "perturbation": "Decitabine",
+                  "pearson_delta": 0.1395033746957779,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": null,
+                  "pr_auc": null,
+                  "de_overlap": 0.0,
+                  "n_significant_real": 0,
+                  "n_significant_pred": 14960,
+                  "profile_shift": 0.0008852481842041016
+                }
+              ],
+              "profile_shift": 0.0009784698486328125
+            }
+          },
+          "baseline_other_perturbations": {
+            "pearson_delta_mean": -0.007331907749176025,
+            "discrimination_mean": 0.3333333333333333,
+            "per_perturbation": [
+              {
+                "pearson_delta": -0.11448130756616592,
+                "discrimination": 0.33333333333333337
+              },
+              {
+                "pearson_delta": -0.15050791203975677,
+                "discrimination": 0.33333333333333337
+              },
+              {
+                "pearson_delta": 0.24299350380897522,
+                "discrimination": 0.33333333333333337
+              }
+            ]
+          }
+        },
+        "context_prior": {
+          "perturbation": {
+            "pearson_delta_mean": 0.1288571059703827,
+            "discrimination_mean": 0.6666666666666666,
+            "spearman_lfc_sig_mean": 0.9373559907834103,
+            "pr_auc_mean": 0.0028245228316600844,
+            "de_overlap_mean": 0.08465608465608465,
+            "de_spearman_sig": null,
+            "per_perturbation": [
+              {
+                "perturbation": "(+)-JQ1",
+                "pearson_delta": 0.7695482969284058,
+                "discrimination": 1.0,
+                "spearman_lfc_sig": 0.9373559907834103,
+                "pr_auc": 0.0028245228316600844,
+                "de_overlap": 0.25396825396825395,
+                "n_significant_real": 63,
+                "n_significant_pred": 14960
+              },
+              {
+                "perturbation": "Mocetinostat (MGCD0103)",
+                "pearson_delta": -0.5333589315414429,
+                "discrimination": 0.33333333333333337,
+                "spearman_lfc_sig": null,
+                "pr_auc": null,
+                "de_overlap": 0.0,
+                "n_significant_real": 0,
+                "n_significant_pred": 14962
+              },
+              {
+                "perturbation": "Decitabine",
+                "pearson_delta": 0.15038195252418518,
+                "discrimination": 0.6666666666666667,
+                "spearman_lfc_sig": null,
+                "pr_auc": null,
+                "de_overlap": 0.0,
+                "n_significant_real": 0,
+                "n_significant_pred": 14962
+              }
+            ]
+          },
+          "icl": [
+            {
+              "pearson_delta_mean": 0.1271999329328537,
+              "discrimination_mean": 0.6666666666666666,
+              "spearman_lfc_sig_mean": 0.9353878648233488,
+              "pr_auc_mean": 0.002938634618657182,
+              "de_overlap_mean": 0.06878306878306878,
+              "de_spearman_sig": null,
+              "context_ratio": 0.05,
+              "n_context": 154,
+              "n_query": 358,
+              "per_perturbation": [
+                {
+                  "perturbation": "(+)-JQ1",
+                  "pearson_delta": 0.7666118741035461,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.9353878648233488,
+                  "pr_auc": 0.002938634618657182,
+                  "de_overlap": 0.20634920634920634,
+                  "n_significant_real": 63,
+                  "n_significant_pred": 14973
+                },
+                {
+                  "perturbation": "Mocetinostat (MGCD0103)",
+                  "pearson_delta": -0.5346817374229431,
+                  "discrimination": 0.33333333333333337,
+                  "spearman_lfc_sig": null,
+                  "pr_auc": null,
+                  "de_overlap": 0.0,
+                  "n_significant_real": 0,
+                  "n_significant_pred": 14974
+                },
+                {
+                  "perturbation": "Decitabine",
+                  "pearson_delta": 0.14966963231563568,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": null,
+                  "pr_auc": null,
+                  "de_overlap": 0.0,
+                  "n_significant_real": 0,
+                  "n_significant_pred": 14975
+                }
+              ]
+            },
+            {
+              "pearson_delta_mean": 0.12776470184326172,
+              "discrimination_mean": 0.6666666666666666,
+              "spearman_lfc_sig_mean": 0.935627880184332,
+              "pr_auc_mean": 0.002899343199974163,
+              "de_overlap_mean": 0.07407407407407407,
+              "de_spearman_sig": null,
+              "context_ratio": 0.2,
+              "n_context": 231,
+              "n_query": 281,
+              "per_perturbation": [
+                {
+                  "perturbation": "(+)-JQ1",
+                  "pearson_delta": 0.767329216003418,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.935627880184332,
+                  "pr_auc": 0.002899343199974163,
+                  "de_overlap": 0.2222222222222222,
+                  "n_significant_real": 63,
+                  "n_significant_pred": 14972
+                },
+                {
+                  "perturbation": "Mocetinostat (MGCD0103)",
+                  "pearson_delta": -0.5341276526451111,
+                  "discrimination": 0.33333333333333337,
+                  "spearman_lfc_sig": null,
+                  "pr_auc": null,
+                  "de_overlap": 0.0,
+                  "n_significant_real": 0,
+                  "n_significant_pred": 14972
+                },
+                {
+                  "perturbation": "Decitabine",
+                  "pearson_delta": 0.15009252727031708,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": null,
+                  "pr_auc": null,
+                  "de_overlap": 0.0,
+                  "n_significant_real": 0,
+                  "n_significant_pred": 14973
+                }
+              ]
+            },
+            {
+              "pearson_delta_mean": 0.1288571059703827,
+              "discrimination_mean": 0.6666666666666666,
+              "spearman_lfc_sig_mean": 0.9373559907834103,
+              "pr_auc_mean": 0.0028245228316600844,
+              "de_overlap_mean": 0.08465608465608465,
+              "de_spearman_sig": null,
+              "context_ratio": 0.4,
+              "n_context": 333,
+              "n_query": 179,
+              "per_perturbation": [
+                {
+                  "perturbation": "(+)-JQ1",
+                  "pearson_delta": 0.7695482969284058,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.9373559907834103,
+                  "pr_auc": 0.0028245228316600844,
+                  "de_overlap": 0.25396825396825395,
+                  "n_significant_real": 63,
+                  "n_significant_pred": 14960
+                },
+                {
+                  "perturbation": "Mocetinostat (MGCD0103)",
+                  "pearson_delta": -0.5333589315414429,
+                  "discrimination": 0.33333333333333337,
+                  "spearman_lfc_sig": null,
+                  "pr_auc": null,
+                  "de_overlap": 0.0,
+                  "n_significant_real": 0,
+                  "n_significant_pred": 14962
+                },
+                {
+                  "perturbation": "Decitabine",
+                  "pearson_delta": 0.15038195252418518,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": null,
+                  "pr_auc": null,
+                  "de_overlap": 0.0,
+                  "n_significant_real": 0,
+                  "n_significant_pred": 14962
+                }
+              ]
+            }
+          ],
+          "icl_gain": 0.0016571730375289917,
+          "dependence": {
+            "swapped": {
+              "pearson_delta_mean": 0.11690923571586609,
+              "discrimination_mean": 0.6666666666666666,
+              "spearman_lfc_sig_mean": 0.9328917050691243,
+              "pr_auc_mean": 0.0027505256349460673,
+              "de_overlap_mean": 0.06878306878306878,
+              "de_spearman_sig": null,
+              "per_perturbation": [
+                {
+                  "perturbation": "(+)-JQ1",
+                  "pearson_delta": 0.7546025514602661,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.9328917050691243,
+                  "pr_auc": 0.0027505256349460673,
+                  "de_overlap": 0.20634920634920634,
+                  "n_significant_real": 63,
+                  "n_significant_pred": 14962,
+                  "profile_shift": 0.0014315247535705566
+                },
+                {
+                  "perturbation": "Mocetinostat (MGCD0103)",
+                  "pearson_delta": -0.5379388928413391,
+                  "discrimination": 0.33333333333333337,
+                  "spearman_lfc_sig": null,
+                  "pr_auc": null,
+                  "de_overlap": 0.0,
+                  "n_significant_real": 0,
+                  "n_significant_pred": 14962,
+                  "profile_shift": 0.0009098052978515625
+                },
+                {
+                  "perturbation": "Decitabine",
+                  "pearson_delta": 0.13406404852867126,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": null,
+                  "pr_auc": null,
+                  "de_overlap": 0.0,
+                  "n_significant_real": 0,
+                  "n_significant_pred": 14960,
+                  "profile_shift": 0.002011537551879883
+                }
+              ],
+              "profile_shift": 0.001450955867767334
+            },
+            "shuffled": {
+              "pearson_delta_mean": 0.1288571059703827,
+              "discrimination_mean": 0.6666666666666666,
+              "spearman_lfc_sig_mean": 0.9373559907834103,
+              "pr_auc_mean": 0.0028245228316600844,
+              "de_overlap_mean": 0.08465608465608465,
+              "de_spearman_sig": null,
+              "per_perturbation": [
+                {
+                  "perturbation": "(+)-JQ1",
+                  "pearson_delta": 0.7695482969284058,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.9373559907834103,
+                  "pr_auc": 0.0028245228316600844,
+                  "de_overlap": 0.25396825396825395,
+                  "n_significant_real": 63,
+                  "n_significant_pred": 14960,
+                  "profile_shift": 0.0
+                },
+                {
+                  "perturbation": "Mocetinostat (MGCD0103)",
+                  "pearson_delta": -0.5333589315414429,
+                  "discrimination": 0.33333333333333337,
+                  "spearman_lfc_sig": null,
+                  "pr_auc": null,
+                  "de_overlap": 0.0,
+                  "n_significant_real": 0,
+                  "n_significant_pred": 14962,
+                  "profile_shift": 5.960464477539063e-08
+                },
+                {
+                  "perturbation": "Decitabine",
+                  "pearson_delta": 0.15038195252418518,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": null,
+                  "pr_auc": null,
+                  "de_overlap": 0.0,
+                  "n_significant_real": 0,
+                  "n_significant_pred": 14962,
+                  "profile_shift": 0.0
+                }
+              ],
+              "profile_shift": 1.9868214925130207e-08
+            },
+            "removed": {
+              "pearson_delta_mean": 0.11881961673498154,
+              "discrimination_mean": 0.6666666666666666,
+              "spearman_lfc_sig_mean": 0.9315956221198157,
+              "pr_auc_mean": 0.002787130289053013,
+              "de_overlap_mean": 0.07407407407407407,
+              "de_spearman_sig": null,
+              "per_perturbation": [
+                {
+                  "perturbation": "(+)-JQ1",
+                  "pearson_delta": 0.7541935443878174,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.9315956221198157,
+                  "pr_auc": 0.002787130289053013,
+                  "de_overlap": 0.2222222222222222,
+                  "n_significant_real": 63,
+                  "n_significant_pred": 14960,
+                  "profile_shift": 0.001340329647064209
+                },
+                {
+                  "perturbation": "Mocetinostat (MGCD0103)",
+                  "pearson_delta": -0.5370922684669495,
+                  "discrimination": 0.33333333333333337,
+                  "spearman_lfc_sig": null,
+                  "pr_auc": null,
+                  "de_overlap": 0.0,
+                  "n_significant_real": 0,
+                  "n_significant_pred": 14960,
+                  "profile_shift": 0.0006774067878723145
+                },
+                {
+                  "perturbation": "Decitabine",
+                  "pearson_delta": 0.1393575519323349,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": null,
+                  "pr_auc": null,
+                  "de_overlap": 0.0,
+                  "n_significant_real": 0,
+                  "n_significant_pred": 14960,
+                  "profile_shift": 0.0008670687675476074
+                }
+              ],
+              "profile_shift": 0.000961601734161377
+            }
+          },
+          "baseline_other_perturbations": {
+            "pearson_delta_mean": -0.007331907749176025,
+            "discrimination_mean": 0.3333333333333333,
+            "per_perturbation": [
+              {
+                "pearson_delta": -0.11448130756616592,
+                "discrimination": 0.33333333333333337
+              },
+              {
+                "pearson_delta": -0.15050791203975677,
+                "discrimination": 0.33333333333333337
+              },
+              {
+                "pearson_delta": 0.24299350380897522,
+                "discrimination": 0.33333333333333337
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "existing_generations": [
+    {
+      "name": "cortical_organoid",
+      "files": [
+        "23days.h5ad",
+        "5month.h5ad"
+      ],
+      "n_cells": 179,
+      "mean_profile_shift": 0.05612301826477051,
+      "pairwise_profile_shift": {
+        "23days__5month": 0.05612301826477051
+      }
+    },
+    {
+      "name": "sciplex_previous_run",
+      "files": [
+        "GSK_J1.h5ad",
+        "Ki8751.h5ad",
+        "Tranylcypromine_2-PCPA_HCl.h5ad",
+        "control.h5ad"
+      ],
+      "n_cells": 179,
+      "mean_profile_shift": 0.008196612199147543,
+      "pairwise_profile_shift": {
+        "GSK_J1__Ki8751": 0.007789134979248047,
+        "GSK_J1__Tranylcypromine_2-PCPA_HCl": 0.008409678936004639,
+        "GSK_J1__control": 0.008216261863708496,
+        "Ki8751__Tranylcypromine_2-PCPA_HCl": 0.008186876773834229,
+        "Ki8751__control": 0.008262932300567627,
+        "Tranylcypromine_2-PCPA_HCl__control": 0.008314788341522217
+      }
+    }
+  ],
+  "negative_prediction_entries": 0
+}

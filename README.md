@@ -22,18 +22,21 @@ Two public sets stand in for a differentiation trajectory.
 
 ## Chemical perturbation
 
-**sci-Plex3** (A549, MCF7, K562) is the screen. A query of untreated cells is paired with context cells of one compound, and the score is the held-out treated cells. The metrics are the State / Rhaister perturbation set. A second check asks whether swapping, reordering, or removing those context cells moves the prediction. A 419k-parameter adapter, trained on CPU on compounds held out of the scored cohorts, is the attempt to make the draw follow the context.
+**sci-Plex3** (A549, MCF7, K562) is the screen. A query of untreated cells is paired with context cells of one compound, and the score is the held-out treated cells. The metrics are the State / Rhaister perturbation set. A second check asks whether swapping, reordering, or removing those context cells moves the prediction.
 
-The scorer is [`stack_benchmark`](stack_benchmark/README.md), on `main`.
+On the published checkpoint the seeded draw scores Pearson 0.491 on three HDAC inhibitors (other-drug baseline 0.970) and 0.437 on Panobinostat, Tacedinaline, and NVP-BSK805 (baseline 0.560). Reading the context cells themselves scores 0.978 and 0.883. A 419,408-parameter adapter, trained for 200 CPU steps on compounds held out of those cohorts, lifts the draw to 0.608 and 0.574. Removing the context still moves that draw by only about 0.024.
+
+The scorer is [`stack_benchmark`](stack_benchmark/README.md).
 
 ```bash
 python -m stack_benchmark run
 python -m stack_benchmark compare
+python -m stack_benchmark train --steps 200
 ```
 
 ## Where the experiments are
 
-[RESULTS.md](RESULTS.md) has the numbers. The benchmark is on `main`. The bulk adapters and the CPU adapter are still on their own branches.
+[RESULTS.md](RESULTS.md) has the numbers. The baseline benchmark is on `main`. This branch adds the four readouts of one window and the 200-step CPU adapter. The bulk adapters are still on their own branch.
 
 | Branch | Pull request | What it adds |
 | --- | --- | --- |
