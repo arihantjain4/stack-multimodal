@@ -1,201 +1,58 @@
+Numbers from the benchmark, bulk RNA-seq, and CPU-adapter branches are in [RESULTS.md](RESULTS.md).
 
-# This branch
+# BulkStack
 
-This branch keeps the sci-Plex benchmark, scores four readouts of the same window, and trains a small CPU adapter on the frozen checkpoint. `src/stack` is unchanged. Notes: [`stack_benchmark/README.md`](stack_benchmark/README.md).
+BulkStack uses the published [Stack](https://www.biorxiv.org/content/10.64898/2026.01.09.698608v1) checkpoint (`arcinstitute/Stack-Large-Aligned`) on profiles that checkpoint was not trained to read. The backbone stays frozen. The work is the input handling, the small adapters, and the tests that say whether a prediction actually followed the biology in the window.
 
-The published draw has Pearson **0.491** on three HDAC inhibitors (other-drug baseline **0.970**) and **0.437** on Panobinostat / Tacedinaline / NVP-BSK805 (baseline **0.560**). Reading the context cells directly scores **0.978** and **0.883**. After 200 steps the adapter (419,408 trainable parameters, the rest frozen) lifts the draw to **0.608** and **0.574**. On the diverse cohort that is just above the other-drug baseline. Removing the context still moves the draw by only about **0.024**, against **0.16** and **0.08** when the readout is the context cells themselves.
+Stack was trained on single cells. A bulk library is about four orders of magnitude deeper, and a differentiation time course or a drug treatment is a shift between two profiles of the same cells. BulkStack is aimed at those two gaps.
 
----
+## Bulk RNA-seq
 
-# Stack: In-context learning of single-cell biology
+Stack takes `log1p` of raw counts and has no library-size normalization. The first layer carries a strong sum-over-genes direction, so a sample at ~2×10⁷ reads lands far from any cell the model saw, and samples from different tissues pile up together. Pseudobulks of hundreds of real cells fail the same way. The same profiles thinned back to a single-cell library do not.
 
-Stack is a large-scale encoder-decoder foundation model trained on 150 million uniformly-preprocessed single cells. It introduces a novel tabular attention architecture that enables both intra- and inter-cellular information flow, setting cell-by-gene matrix chunks as the basic input data unit. Through in-context learning, Stack offers substantial performance improvements in generalizing biological effects and enables generation of unseen cell profiles in novel contexts.
+The target is a bulk count matrix over the Stack gene panel: hidden-gene imputation, an embedding that still separates samples, and a bulk profile that lands next to the matching single cells. The tests use GENtoniK, MCF7/A549 bulk from ARCHS4, and pseudobulks of the organoid and sci-Plex cells. Training, where it happens, uses other ARCHS4 series and does not touch the eval samples.
 
-## System requirements
+## Neural stem-cell differentiation
 
-Stack is primarily developed and tested on Linux systems.
+Two public sets stand in for a differentiation trajectory.
 
-- **Operating system**: Tested on Ubuntu 22.04.5 LTS with Linux kernel 5.15.0-164-generic on x86_64
-- **Hardware**: NVIDIA GPU recommended for model training and large-scale inference; tested on NVIDIA H100 80GB HBM3
-- **Python**: Tested with Python 3.10.18
-- **PyTorch**: Tested with PyTorch 2.5.1+cu121
-- **CUDA**: Tested with a PyTorch CUDA 12.1 build
-- **NVIDIA driver**: Tested with version 535.230.02
-- **cuDNN**: Tested with version 91100
-- **Compiler**: Tested with GCC/G++ 11.4.0 with C++17 support
+**GENtoniK** ([GSE172544](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE172544)) is bulk RNA-seq of hPSC- and iPSC-derived neurons, four lines, a differentiation cocktail against DMSO. The question is the treatment effect: after the depth problem is handled, do cocktail-versus-DMSO fold changes on held-out genes match the measured ones.
 
-Software dependencies are specified in `setup.cfg`.
+**Cortical organoids** ([SCP1756](https://singlecell.broadinstitute.org/single_cell/study/SCP1756)) are the Levin atlas, scored from 23 days to 5 months. Generation is asked to rewrite one cell class in the context of another age. The intermediate-progenitor profiles and the age-to-age shift are in `engram_inference/`. That run is on `main`.
 
-## Installation
+## Chemical perturbation
 
-Typical installation time is less than 1 minute on a standard desktop or workstation with a compatible PyTorch environment.
+**sci-Plex3** (A549, MCF7, K562) is the screen. A query of untreated cells is paired with context cells of one compound, and the score is the held-out treated cells. The metrics are the State / Rhaister perturbation set. A second check asks whether swapping, reordering, or removing those context cells moves the prediction.
 
-### Using pip
-```bash
-# Install from PyPI
-pip install arc-stack
+On the published checkpoint the seeded draw scores Pearson 0.491 on three HDAC inhibitors (other-drug baseline 0.970) and 0.437 on Panobinostat, Tacedinaline, and NVP-BSK805 (baseline 0.560). Reading the context cells themselves scores 0.978 and 0.883. A 419,408-parameter adapter, trained for 200 CPU steps on compounds held out of those cohorts, lifts the draw to 0.608 and 0.574. Removing the context still moves that draw by only about 0.024.
 
-# Or install from source for development
-git clone https://github.com/ArcInstitute/stack.git
-cd stack
-pip install -e .
-```
-
-### Using uv
-```bash
-# Install from PyPI
-uv pip install arc-stack
-
-# Or install from source for development
-git clone https://github.com/ArcInstitute/stack.git
-cd stack
-uv pip install -e .
-```
-
-
-## Quick Start
-
-The demo tutorials use small example datasets, with download instructions provided in the notebooks. They are expected to run in several minutes on a standard desktop or workstation with a GPU, and may take longer on CPU-only systems.
-
-- Use Stack to embed your single-cell data: [Notebook](notebooks/tutorial-embed.ipynb)
-- Use Stack to zero-shot predict unseen perturbation/observation profiles: [Notebook](notebooks/tutorial-predict.ipynb)
-
-### Training Stack from Scratch
+The scorer is [`stack_benchmark`](stack_benchmark/README.md).
 
 ```bash
-# Once installed, the console entry point becomes available
-stack-train \
-    --dataset_configs "/path/to/data:false:gene_symbols" \
-    --genelist_path "hvg_genes.pkl" \
-    --save_dir "./checkpoints" \
-    --sample_size 256 \
-    --batch_size 32 \
-    --n_hidden 100 \
-    --token_dim 16 \
-    --n_layers 9 \
-    --max_epochs 10
-
-# Alternatively, invoke the module directly when working from a cloned repo
-python -m stack.cli.launch_training [args...]
+python -m stack_benchmark run
+python -m stack_benchmark compare
+python -m stack_benchmark train --steps 200
 ```
 
-### Fine-tuning Stack with Frozen Teacher
+## Where the experiments are
 
-```bash
-stack-finetune \
-    --checkpoint_path "./checkpoints/pretrained.ckpt" \
-    --dataset_configs "human:/path/to/data:donor_id:cell_type:false" \
-    --genelist_path "hvg_genes.pkl" \
-    --save_dir "./finetuned_checkpoints" \
-    --sample_size 512 \
-    --batch_size 8 \
-    --replacement_ratio 0.75 \
-    --max_epochs 8
+[RESULTS.md](RESULTS.md) has the numbers. The baseline benchmark is on `main`. This branch adds the four readouts of one window and the 200-step CPU adapter. The bulk adapters are still on their own branch.
 
-# Or use uv run
-uv run stack-finetune [args...]
+| Branch | Pull request | What it adds |
+| --- | --- | --- |
+| `cursor/stack-bulk-adaptation-36fa` | [#2](https://github.com/arihantjain4/stack-multimodal/pull/2) | Depth rescaling, context decoding, and frozen-backbone adapters for bulk counts |
+| `cursor/stack-cpu-training-84bb` | [#4](https://github.com/arihantjain4/stack-multimodal/pull/4) | Four readouts of the same window, and the CPU adapter |
 
-# Repository wrapper remains available for local development
-python -m stack.cli.launch_finetuning [args...]
-```
+`main` carries the Stack source under `src/stack`, the organoid and sci-Plex generation under `engram_inference/`, and the benchmark under `stack_benchmark/`.
 
-### Running Stack with configuration files
+## Stack
 
-Both `launch_training.py` and `launch_finetuning.py` accept a `--config` flag that points to a YAML or JSON file. Any command line
-arguments omitted after `--config` inherit their values from the file, while flags provided on the command line override the
-configuration. Example configs mirroring the provided Slurm scripts live under `configs/`:
+Install the package in this checkout with `pip install -e .`. The checkpoint is downloaded from Hugging Face when a run needs it. Training and generation entry points (`stack-train`, `stack-finetune`, `stack-embedding`, `stack-generation`) are the published ones.
 
-```bash
-# Train with the preset configuration
-stack-train --config configs/training/bc_large.yaml
-
-# Override a single hyperparameter without editing the file
-stack-train --config configs/training/bc_large.yaml --learning_rate 5e-5
-
-# Fine-tune using a config file
-stack-finetune --config configs/finetuning/ft_parsecg.yaml
-
-# Direct module invocation is still supported if you prefer python -m
-python -m stack.cli.launch_training --config configs/training/bc_large.yaml
-```
-
-> **Note:** YAML configs require [`pyyaml`](https://pyyaml.org/). Install it with `pip install pyyaml` or use a JSON config file.
-
-### Extracting Stack Embeddings
-
-```bash
-stack-embedding \
-    --checkpoint "./checkpoints/pretrained.ckpt" \
-    --adata "data.h5ad" \
-    --genelist "hvg_genes.pkl" \
-    --output "embeddings.h5ad" \
-    --batch-size 32
-
-# Or use uv run
-uv run stack-embedding \
-    --checkpoint "./checkpoints/pretrained.ckpt" \
-    --adata "data.h5ad" \
-    --genelist "hvg_genes.pkl" \
-    --output "embeddings.h5ad" \
-    --batch-size 32
-```
-
-### In-Context Generation with Stack
-
-```bash
-stack-generation \
-    --checkpoint "./checkpoints/pretrained.ckpt" \
-    --base-adata "base_data.h5ad" \
-    --test-adata "test_data.h5ad" \
-    --genelist "hvg_genes.pkl" \
-    --output-dir "./generations" \
-    --split-column "donor_id"
-
-# Or use uv run
-uv run stack-generation \
-    --checkpoint "./checkpoints/pretrained.ckpt" \
-    --base-adata "base_data.h5ad" \
-    --test-adata "test_data.h5ad" \
-    --genelist "hvg_genes.pkl" \
-    --output-dir "./generations" \
-    --split-column "donor_id"
-```
-
-## Model Architecture
-
-- **Tabular Attention**: Alternating cell-wise and gene-wise attention layers
-- **Token Dimension**: Configurable token embedding dimension (default: 16)
-- **Hidden Dimension**: Gene dimension reduction (default: 100)
-- **Masking Strategy**: Rectangular masking with variable rates (0.1-0.8)
-
-## Data Preparation
-
-### Computing Highly Variable Genes (HVGs)
-```python
-from stack.data.datasets import DatasetConfig, compute_hvg_union
-
-configs = [DatasetConfig(path="/data/path", filter_organism=True)]
-hvg_genes = compute_hvg_union(configs, n_top_genes=1000, output_path="hvg.pkl")
-```
-
-### Dataset Configuration Format
-- **Human datasets**: `human:/path:donor_col:cell_type_col[:filter_organism[:gene_col]]`
-- **Drug datasets**: `drug:/path:condition_col:cell_line_col:control_condition[:filter_organism[:gene_col]]`
-
-## Key Features
-
-- **In-Context Learning**: Zero-shot generalization to new biological contexts
-- **Multi-Dataset Training**: Simultaneous training on multiple single-cell datasets
-- **Frozen Teacher Fine-tuning**: Novel fine-tuning procedure with stable teacher targets
-- **Efficient Data Loading**: Optimized HDF5 loading with sparse matrix support
-
-> **Note:** `scShiftAttentionModel` remains available as an alias for backward compatibility.
-
-## Citation
-
-If you use Stack in your research, please cite the Stack [paper](https://www.biorxiv.org/content/10.64898/2026.01.09.698608v1).
+If you use the Stack model, cite the Stack [paper](https://www.biorxiv.org/content/10.64898/2026.01.09.698608v1).
 
 ## Licenses
-Stack code is [licensed](LICENSE) under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0 (CC BY-NC-SA 4.0).
 
-The model weights and output are licensed under the [Arc Research Institute Stack Model Non-Commercial License](MODEL_LICENSE.md) and subject to the [Arc Research Institute Stack Model Acceptable Use Policy](MODEL_ACCEPTABLE_USE_POLICY.md).
+Stack code is [licensed](LICENSE) under CC BY-NC-SA 4.0.
+
+The model weights and their outputs are under the [Arc Research Institute Stack Model Non-Commercial License](MODEL_LICENSE.md) and the [Acceptable Use Policy](MODEL_ACCEPTABLE_USE_POLICY.md).

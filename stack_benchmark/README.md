@@ -1,6 +1,6 @@
 # STACK benchmark
 
-Scores a STACK checkpoint, lines saved runs up, and can train a small CPU adapter on the frozen weights. `src/stack` is unchanged.
+Scores a STACK checkpoint, lines saved runs up, and can train a small CPU adapter on the frozen weights. `src/stack` is unchanged. The baseline run on `main` scores one seeded draw and does not train. This branch adds three more readouts of the same window, a second cohort, and the 200-step adapter.
 
 The perturbation numbers are the six metrics in Tahoe's [Rhaister](https://huggingface.co/tahoebio/Rhaister) `rhaister/state_metrics.py`, the State paper set (Adduri et al. 2025, Figure 2). The context numbers ask whether the prediction depends on the cells in the window.
 
@@ -15,11 +15,11 @@ Run these from the repo root. `run` reads `stack_benchmark/config.yaml` and writ
 
 ## What a run does
 
-sci-Plex is scored within one cell line. The query is untreated cells, the context is cells of one compound, and the truth is held-out cells of that compound. Compounds and doses come from the screen.
+sci-Plex is scored within one cell line. The query is untreated cells, the context is cells of one compound, and the truth is held-out cells of that compound. Compounds and doses come from the screen. A compound with many cells and no expression change is skipped. `max_perturbations`, `cell_line`, `time`, and `dose` in the config hold the cohort still.
 
 `selections` keeps two cohorts. `strongest` is the dose whose largest expression changes are biggest: MCF7, 24 h, 10 µM, the HDAC inhibitors Panobinostat, Pracinostat, and Abexinostat. Their real deltas correlate about 0.97, pairwise shift 0.039, so the leave-one-out baseline is 0.970 and the split-half ceiling is 0.983. `diverse` keeps compounds whose change is at least `diverse_null_multiple` (1.5) times the control-vs-control noise and that point different ways: Panobinostat, Tacedinaline, and NVP-BSK805, pairwise shift 0.46, baseline 0.560, split-half 0.924.
 
-`context_ratios` is the in-context sweep. The last ratio is the headline. A larger ratio uses more context cells and fewer query cells, because the public window ties the two together. Headline ratio 0.4 is 333 context cells and 179 query cells.
+`context_ratios` is the in-context sweep. The last ratio is the headline. A larger ratio uses more context cells and fewer query cells, because the public window ties the two together. Headline ratio 0.4 is 333 context cells and 179 query cells. The result records both counts. Reordering matters because the leading part of the window is the prompt and cannot attend to the cells after it.
 
 Each window is scored four ways:
 
@@ -30,9 +30,28 @@ Each window is scored four ways:
 
 The same headline query is also predicted with the context swapped, reordered (`shuffle_seed`), and replaced by untreated cells.
 
-## Frozen checkpoint
+Deltas are mean log1p(count), treated minus those same untreated cells. Log2 fold changes add `pseudocount` to both means.
 
-`results/20261130T145951-0500.json`. The 1:39 PM file is the original single-cohort sample protocol (Pearson 0.490). Sample on the three HDACs matches it (0.491).
+## Baseline draw
+
+`results/20261130T133917-0500.json`. `results/20261130T140727-0500.json` reproduces it. One cohort, one seeded draw, headline ratio 0.4.
+
+| | STACK | other-compound baseline |
+| --- | ---: | ---: |
+| Pearson delta | 0.490 | 0.970 |
+| Discrimination | 0.667 | 0.333 |
+| Spearman log fold change, significant genes | 0.782 | |
+| PR-AUC | 0.396 | |
+| DE overlap | 0.493 | |
+| DE-count Spearman | 0.500 | |
+
+In-context gain from the smallest context (154 cells) to the largest is +0.008 Pearson. Swapping the compound, reordering the same cells, or replacing the context with untreated cells each moves the mean profile by about 0.007 (`1 - cosine`). Pearson stays at 0.49 in all three cases. The draw calls about 8,150 genes significant, against about 2,600–2,800 in the data.
+
+Two generation folders already in the repo, scored only as a context shift (same query cells, different context): cortical organoid age shift 0.056, previous sci-Plex generation shift 0.008. The organoid files are not a perturbation screen.
+
+## Frozen checkpoint, four readouts
+
+`results/20261130T145951-0500.json`. Sample on the three HDACs matches the baseline draw (0.491 against 0.490), so the comparison is the same cells.
 
 | Cohort | Readout | Pearson delta | Baseline | Split-half | PR-AUC | DE overlap | Removed shift |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -44,6 +63,19 @@ The same headline query is also predicted with the context swapped, reordered (`
 On the HDACs, copying the context cells beats the other-drug baseline and sits on the split-half ceiling. Significant genes fall from about 8,100 on the draw to about 2,500–2,800, against about 2,600–2,800 real. `context` and `context_prior` match to three decimals, so the pretrained composition ratio is not moving the answer. The gain is reading the cells the benchmark already puts in the window.
 
 The draw does not use that context. Swapping or removing it moves the profile by about 0.008, and the in-context gain stays about +0.009. On the diverse cohort the other-drug baseline is 0.560, the draw scores 0.437 and still calls about 8,200 genes, and the context-cell readout scores 0.883 with a swap shift of 0.139. `mean` is below the draw on both cohorts (Pearson 0.423 and 0.376) because the dense mean makes almost all 15,012 genes look significant.
+
+## How to read a row
+
+Closer to 1 is better for the six perturbation metrics.
+
+- `pearson_delta_mean` — predicted and real expression change, gene by gene.
+- `discrimination_mean` — prediction closer to the right compound than to the others in the run. With three compounds this is a coarse rank.
+- `spearman_lfc_sig_mean` — fold changes agree on genes the data calls significant (FDR below `fdr_threshold`).
+- `pr_auc_mean` — those genes rank at the top by predicted FDR.
+- `de_overlap_mean` — significant-gene lists match, ordered by absolute fold change. `de_overlap_k: null` uses the whole list.
+- `de_spearman_sig` — compounds that move many genes in the data also move many in the prediction.
+
+`icl_gain` is headline Pearson minus Pearson at the first context ratio. `swapped_shift`, `shuffled_shift`, and `removed_shift` are `1 - cosine` of the mean log1p profiles. `baseline_pearson_delta` is the Pearson from guessing each compound's change from the other compounds' real changes. A blank cell in `compare` is an undefined correlation.
 
 ## Architecture
 
