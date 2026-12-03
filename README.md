@@ -1,4 +1,12 @@
 
+# This branch
+
+This branch keeps the sci-Plex benchmark, scores four readouts of the same window, and trains a small CPU adapter on the frozen checkpoint. `src/stack` is unchanged. Notes: [`stack_benchmark/README.md`](stack_benchmark/README.md).
+
+The published draw has Pearson **0.491** on three HDAC inhibitors (other-drug baseline **0.970**) and **0.437** on Panobinostat / Tacedinaline / NVP-BSK805 (baseline **0.560**). Reading the context cells directly scores **0.978** and **0.883**. After 200 steps the adapter (419,408 trainable parameters, the rest frozen) lifts the draw to **0.608** and **0.574**. On the diverse cohort that is just above the other-drug baseline. Removing the context still moves the draw by only about **0.024**, against **0.16** and **0.08** when the readout is the context cells themselves.
+
+---
+
 # Stack: In-context learning of single-cell biology
 
 Stack is a large-scale encoder-decoder foundation model trained on 150 million uniformly-preprocessed single cells. It introduces a novel tabular attention architecture that enables both intra- and inter-cellular information flow, setting cell-by-gene matrix chunks as the basic input data unit. Through in-context learning, Stack offers substantial performance improvements in generalizing biological effects and enables generation of unseen cell profiles in novel contexts.

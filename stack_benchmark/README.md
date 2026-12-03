@@ -1,6 +1,6 @@
 # STACK benchmark
 
-One command scores a STACK checkpoint. A second lines the saved runs up. A third installs a small CPU adapter and, only if you pass a step count, trains it.
+Scores a STACK checkpoint, lines saved runs up, and can train a small CPU adapter on the frozen weights. `src/stack` is unchanged.
 
 The perturbation numbers are the six metrics in Tahoe's [Rhaister](https://huggingface.co/tahoebio/Rhaister) `rhaister/state_metrics.py`, the State paper set (Adduri et al. 2025, Figure 2). The context numbers ask whether the prediction depends on the cells in the window.
 
@@ -11,28 +11,28 @@ python -m stack_benchmark train            # freeze split only, no step
 python -m stack_benchmark train --steps 200
 ```
 
-Run these from the repo root, with this repo's environment. `run` reads `stack_benchmark/config.yaml` and writes `stack_benchmark/results/<timestamp>.json`. `compare` prints one row per cohort and readout, oldest first.
+Run these from the repo root. `run` reads `stack_benchmark/config.yaml` and writes `stack_benchmark/results/<timestamp>.json`. `compare` prints one row per cohort and readout, oldest first.
 
 ## What a run does
 
-sci-Plex is scored within one cell line. The query is untreated cells, the context is cells of one compound, and the truth is held-out cells of that compound. Compounds and doses come from the screen, not from a fixed list.
+sci-Plex is scored within one cell line. The query is untreated cells, the context is cells of one compound, and the truth is held-out cells of that compound. Compounds and doses come from the screen.
 
-`selections` keeps two cohorts. `strongest` is the dose whose largest expression changes are biggest. On this file that is MCF7, 24 h, 10 µM, the HDAC inhibitors Panobinostat, Pracinostat, and Abexinostat. Their real deltas correlate about 0.97, so the leave-one-out baseline is 0.970 and is an easy bar. `diverse` keeps compounds whose change is at least `diverse_null_multiple` (1.5) times the control-vs-control noise, chosen to point different ways. That cohort is Panobinostat, Tacedinaline, and NVP-BSK805, pairwise shift 0.46, and the same baseline falls to 0.560.
+`selections` keeps two cohorts. `strongest` is the dose whose largest expression changes are biggest: MCF7, 24 h, 10 µM, the HDAC inhibitors Panobinostat, Pracinostat, and Abexinostat. Their real deltas correlate about 0.97, pairwise shift 0.039, so the leave-one-out baseline is 0.970 and the split-half ceiling is 0.983. `diverse` keeps compounds whose change is at least `diverse_null_multiple` (1.5) times the control-vs-control noise and that point different ways: Panobinostat, Tacedinaline, and NVP-BSK805, pairwise shift 0.46, baseline 0.560, split-half 0.924.
 
-`context_ratios` is the in-context sweep. The last ratio is the headline. A larger ratio uses more context cells and fewer query cells, because the public window ties the two together.
+`context_ratios` is the in-context sweep. The last ratio is the headline. A larger ratio uses more context cells and fewer query cells, because the public window ties the two together. Headline ratio 0.4 is 333 context cells and 179 query cells.
 
 Each window is scored four ways:
 
 - `sample` — one seeded draw from the negative binomial `mode=predict` returns.
 - `mean` — that distribution's mean. It is dense, so a cell-level rank test calls almost every gene.
-- `context_prior` — the observed context cells, wrapped to the query length. Zeros stay zeros.
+- `context_prior` — the observed context cells, wrapped to the query length.
 - `context` — those cells tilted by the model's query-versus-context composition ratio (`context_beta`).
 
 The same headline query is also predicted with the context swapped, reordered (`shuffle_seed`), and replaced by untreated cells.
 
-## Results
+## Frozen checkpoint
 
-Headline ratio 0.4 (333 context cells, 179 query cells). The 1:39 PM ET file is the original sample protocol. The 2:59 PM ET file is the four readouts on both cohorts. Sample on the three HDACs matches the earlier run (0.491 against 0.490), so the comparison is the same cells.
+`results/20261130T145951-0500.json`. The 1:39 PM file is the original single-cohort sample protocol (Pearson 0.490). Sample on the three HDACs matches it (0.491).
 
 | Cohort | Readout | Pearson delta | Baseline | Split-half | PR-AUC | DE overlap | Removed shift |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -41,18 +41,31 @@ Headline ratio 0.4 (333 context cells, 179 query cells). The 1:39 PM ET file is 
 | Panobinostat / Tacedinaline / NVP-BSK805 | sample | 0.437 | 0.560 | 0.924 | 0.184 | 0.248 | 0.008 |
 | Panobinostat / Tacedinaline / NVP-BSK805 | context_prior | 0.883 | 0.560 | 0.924 | 0.577 | 0.487 | 0.083 |
 
-On the HDACs the context-cell readout beats the other-drug baseline and sits on the split-half ceiling. Significant genes fall from about 8,100 on the draw to about 2,500–2,800, against about 2,600–2,800 real. `context` and `context_prior` match to three decimals, so the pretrained composition ratio is not adding anything. The gain is reading the cells the benchmark already puts in the window.
+On the HDACs, copying the context cells beats the other-drug baseline and sits on the split-half ceiling. Significant genes fall from about 8,100 on the draw to about 2,500–2,800, against about 2,600–2,800 real. `context` and `context_prior` match to three decimals, so the pretrained composition ratio is not moving the answer. The gain is reading the cells the benchmark already puts in the window.
 
-The draw does not. Swapping or removing context still moves it by about 0.008, and ICL gain stays about +0.009. That is the frozen checkpoint. The diverse cohort is the one where this matters: the other-drug baseline is only 0.560, the draw scores 0.437 and still calls about 8,200 genes, and the context-cell readout scores 0.883 with a swap shift of 0.139. `mean` is worse than the draw on both cohorts (Pearson 0.423 and 0.376) because the dense mean makes almost all 15,012 genes look significant.
+The draw does not use that context. Swapping or removing it moves the profile by about 0.008, and the in-context gain stays about +0.009. On the diverse cohort the other-drug baseline is 0.560, the draw scores 0.437 and still calls about 8,200 genes, and the context-cell readout scores 0.883 with a swap shift of 0.139. `mean` is below the draw on both cohorts (Pearson 0.423 and 0.376) because the dense mean makes almost all 15,012 genes look significant.
+
+## Architecture
+
+LoRA on the last two cross-cell attentions (`gene_attn` in layers 7 and 8: qkv and proj, rank 8, alpha 16), plus a residual from the mean context embedding onto the query logits. The residual is rank 16 with a zero-initialized up-projection, so an untrained adapter reproduces the checkpoint. Everything else stays frozen: 217,806,513 frozen, 419,408 trainable.
+
+The loss is a negative-binomial likelihood on held-out treated cells, a log1p-delta cosine, and a margin (`swap_margin` 0.2) that a swapped context must score worse. Weights are 1.0 each. Learning rate 1e-4, weight decay 0.01, gradient clip 1.0, seed 0. Compounds that appear in either cohort above are held out of training.
 
 ## Training
 
-The adapter is LoRA on the last two cross-cell attentions plus a zero-initialized residual from the mean context embedding to the query logits. Everything else stays frozen: 217,806,513 frozen, 419,408 trainable. The loss is a negative-binomial likelihood on held-out treated cells, a log1p-delta cosine, and a margin that a swapped context must match worse. Compounds that appear in either cohort above are held out.
+`python -m stack_benchmark train --steps 200` ran to completion. The loss is noisy. Step 1 was 1.484 (IOX2), the lowest step was 0.681, the last ten steps average about 0.83, and step 200 was 0.914 (EED226). Checkpoints overwrite `stack_benchmark/models/cpu_adapter.pt` every 50 steps, so the file is the step-200 weights: 1.6 MB, 11 tensors, all finite. The LoRA B matrices and the residual's last layer started at zero and are nonzero. The five benchmark compounds do not appear in any training step. The published checkpoint stays downloaded under `models/` and is not committed. The adapter is.
 
-```bash
-python -m stack_benchmark train --steps 200
-```
+## Adapter results
 
-That writes `stack_benchmark/models/cpu_adapter.pt`. Set `stack.adapter` to `models/cpu_adapter.pt` and run `python -m stack_benchmark run` again. `compare` will add the new rows. The `sample` row is the one that says whether the weights learned the context. A forward is 1.3–1.7 s on the machine that produced the table, so 200 steps (two windows each, plus a short backward through the unfrozen layers) is on the order of half an hour. That run has not been started.
+`results/20261130T165320-0500.json`, with `stack.adapter` set to that file. `context_prior` is unchanged, which is the check that the comparison is the same cells.
 
-`python -m stack_benchmark train` with no `--steps` prints the freeze split and exits.
+| Cohort | Readout | Frozen Pearson | Adapter Pearson | Baseline | Removed shift |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 3 HDACs | sample | 0.491 | 0.608 | 0.970 | 0.008 → 0.024 |
+| 3 HDACs | mean | 0.423 | 0.509 | 0.970 | ~0 |
+| 3 HDACs | context_prior | 0.978 | 0.978 | 0.970 | 0.161 |
+| Panobinostat / Tacedinaline / NVP-BSK805 | sample | 0.437 | 0.574 | 0.560 | 0.008 → 0.023 |
+| Panobinostat / Tacedinaline / NVP-BSK805 | mean | 0.376 | 0.510 | 0.560 | ~0 |
+| Panobinostat / Tacedinaline / NVP-BSK805 | context_prior | 0.883 | 0.883 | 0.560 | 0.083 |
+
+The draw moves toward the real expression change on both cohorts, and swapping or removing context moves it about three times as far. On the diverse cohort the draw, 0.574, is just above the other-drug baseline of 0.560. On the HDACs it is still under that baseline (0.970) and under the split-half ceiling (0.983). Discrimination of the draw stays 0.667. Significant genes on the draw fall from about 8,150 to about 6,900, still well above the 2,600–2,800 real genes on the HDACs. The tilted `context` readout drops slightly (0.978 → 0.948 on the HDACs, 0.883 → 0.819 on the diverse cohort). A forward is 1.3–1.7 s on the machine that produced the table.
