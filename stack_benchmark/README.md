@@ -101,3 +101,16 @@ The loss is a negative-binomial likelihood on held-out treated cells, a log1p-de
 | Panobinostat / Tacedinaline / NVP-BSK805 | context_prior | 0.883 | 0.883 | 0.560 | 0.083 |
 
 The draw moves toward the real expression change on both cohorts, and swapping or removing context moves it about three times as far. That is not a pass on the hard cohort. On the HDACs the draw goes 0.491 → 0.608, still well under the other-drug baseline of 0.970 and under the split-half ceiling of 0.983. On the diverse cohort 0.437 → 0.574 is only just above the baseline of 0.560. Discrimination of the draw stays 0.667. `icl_gain` on the sample readout stays small and gets smaller: about +0.009 → +0.005 on the HDACs, and +0.008 → +0.002 on the diverse cohort. Removing context still only shifts the mean profile by about 0.024. Significant genes on the draw fall from about 8,150 to about 6,900 (6,888 / 6,903 / 7,001 on the three HDACs), against 2,607 / 2,732 / 2,823 real. The tilted `context` readout is worse than leaving the cells alone: 0.978 → 0.948 on the HDACs and 0.883 → 0.819 on the diverse cohort, while `context_prior` stays at 0.978 and 0.883. A forward is 1.3–1.7 s on the machine that produced the table.
+
+`python -m stack_benchmark train --steps 200` was run again and overwrote `models/cpu_adapter.pt`. `results/20261215T200522-0500.json` scores that file. `context_prior` is again 0.978 and 0.883.
+
+| Cohort | Readout | Pearson delta | Baseline | Removed shift |
+| --- | --- | ---: | ---: | ---: |
+| 3 HDACs | sample | 0.607 | 0.970 | 0.008 → 0.025 |
+| 3 HDACs | mean | 0.495 | 0.970 | ~0 |
+| 3 HDACs | context_prior | 0.978 | 0.970 | 0.161 |
+| Panobinostat / Tacedinaline / NVP-BSK805 | sample | 0.572 | 0.560 | 0.008 → 0.024 |
+| Panobinostat / Tacedinaline / NVP-BSK805 | mean | 0.494 | 0.560 | ~0 |
+| Panobinostat / Tacedinaline / NVP-BSK805 | context_prior | 0.883 | 0.560 | 0.083 |
+
+Step 1 loss was 1.4836 (IOX2), the lowest step was 0.6823, the last ten steps average 0.823, and step 200 was 0.9282 (EED226). On the HDACs the draw is 0.607, removing context shifts it by 0.025, and the draw calls 7,083 / 7,078 / 7,073 genes significant against 2,607 / 2,732 / 2,823 real. Discrimination stays 0.667. On the diverse cohort the draw is 0.572, just above the baseline of 0.560, and removing context shifts it by 0.024. The tilted `context` readout is 0.952 on the HDACs and 0.819 on the diverse cohort. Sample `icl_gain` is +0.009 on the HDACs and +0.006 on the diverse cohort.
