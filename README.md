@@ -12,6 +12,8 @@ Stack takes `log1p` of raw counts and has no library-size normalization. The fir
 
 The target is a bulk count matrix over the Stack gene panel: hidden-gene imputation, an embedding that still separates samples, and a bulk profile that lands next to the matching single cells. The tests use GENtoniK, MCF7/A549 bulk from ARCHS4, and pseudobulks of the organoid and sci-Plex cells. Training, where it happens, uses other ARCHS4 series and does not touch the eval samples.
 
+The wrappers are in [`bulk_stack`](bulk_stack/README.md). `src/stack` is unchanged. Hidden-gene recovery on real bulk starts at **0.293** on GENtoniK and **0.427** on MCF7/A549, against leave-one-out means of **0.954** and **0.823**. Rescaling counts to the median single-cell library (~2.2k) lifts GENtoniK to **0.840** and leaves single cells alone. Decoding relative to the other samples in the window (`context_x1`) reaches **0.955** on GENtoniK and **0.872** on the cell lines. On GENtoniK drug-response fold changes a 64-PC ridge control still leads (r **0.43** vs **0.26** for the best STACK variant).
+
 ## Neural stem-cell differentiation
 
 Two public sets stand in for a differentiation trajectory.
@@ -33,7 +35,7 @@ python -m stack_benchmark compare
 
 ## Where the experiments are
 
-[RESULTS.md](RESULTS.md) has the numbers. The benchmark is on `main`. The bulk adapters and the CPU adapter are still on their own branches.
+[RESULTS.md](RESULTS.md) has the numbers. The benchmark is on `main`, in [`stack_benchmark`](stack_benchmark/README.md). The bulk adapters are in [`bulk_stack`](bulk_stack/README.md) on this branch. The CPU adapter is still on its own branch.
 
 | Branch | Pull request | What it adds |
 | --- | --- | --- |

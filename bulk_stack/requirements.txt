@@ -1,0 +1,8 @@
+# Extra packages for bulk_stack, on top of the STACK package itself (pip install -e ..).
+huggingface_hub>=2.4.0
+fsspec>=2026.9.0
+aiohttp>=3.14.5
+h5py>=3.16.0
+PyYAML>=6.0.3
+matplotlib>=3.11.2
+scikit-learn>=1.9.1
