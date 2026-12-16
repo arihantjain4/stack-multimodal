@@ -67,3 +67,16 @@ Frozen checkpoint, then the same cells with the step-200 adapter. `context_prior
 | Panobinostat / Tacedinaline / NVP-BSK805 | context_prior | 0.883 | 0.883 | 0.560 | 0.083 |
 
 On the frozen checkpoint, `context` and `context_prior` match to three decimals (0.978 and 0.883). The draw calls about 8,150 genes significant. After the adapter that falls to about 6,900, against about 2,600–2,800 real genes on the HDACs. Discrimination of the draw stays 0.667. The tilted `context` readout moves from 0.978 to 0.948 on the HDACs and from 0.883 to 0.819 on the diverse cohort. On that diverse cohort the adapter draw, 0.574, is just above the other-drug baseline of 0.560.
+
+A second 200-step run overwrote the adapter. `stack_benchmark/results/20261215T200522-0500.json`.
+
+| Cohort | Readout | Pearson delta | Other-drug baseline | Removed shift |
+| --- | --- | ---: | ---: | ---: |
+| 3 HDACs | sample | 0.607 | 0.970 | 0.025 |
+| 3 HDACs | mean | 0.495 | 0.970 | ~0 |
+| 3 HDACs | context_prior | 0.978 | 0.970 | 0.161 |
+| Panobinostat / Tacedinaline / NVP-BSK805 | sample | 0.572 | 0.560 | 0.024 |
+| Panobinostat / Tacedinaline / NVP-BSK805 | mean | 0.494 | 0.560 | ~0 |
+| Panobinostat / Tacedinaline / NVP-BSK805 | context_prior | 0.883 | 0.560 | 0.083 |
+
+On the HDACs the draw is 0.607 and calls 7,083 / 7,078 / 7,073 genes significant. On the diverse cohort the draw is 0.572. Discrimination stays 0.667. The tilted `context` readout is 0.952 on the HDACs and 0.819 on the diverse cohort.

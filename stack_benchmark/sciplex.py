@@ -188,6 +188,49 @@ def _eligible(obs: pd.DataFrame, cfg: dict, n_context: int, n_truth: int, n_quer
     return control, control_dose, control_rows, records
 
 
+def _spread(chosen: list[dict], distance) -> float:
+    gaps = [
+        distance(left["delta"], right["delta"])
+        for index, left in enumerate(chosen)
+        for right in chosen[index + 1 :]
+    ]
+    return float(np.mean(gaps)) if gaps else 0.0
+
+
+def _greedy_diverse(pool: list[dict], cap: int, distance) -> list[dict]:
+    ranked = sorted(pool, key=lambda item: (-item["norm"], str(item["name"])))
+    chosen = [ranked[0]]
+    rest = ranked[1:]
+    while len(chosen) < cap and rest:
+        rest.sort(key=lambda item: (-min(distance(item["delta"], other["delta"]) for other in chosen), -item["norm"], str(item["name"])))
+        chosen.append(rest.pop(0))
+    return chosen
+
+
+def _pick(groups: dict, cap: int, mode: str, null_norm: dict, distance, multiple: float = 1.0):
+    best = None
+    for key, items in groups.items():
+        if mode == "strongest":
+            if len(items) < cap:
+                continue
+            chosen = sorted(items, key=lambda item: (-item["norm"], -item["n_cells"], str(item["name"])))[:cap]
+            rank = (sum(item["norm"] for item in chosen), sum(item["n_cells"] for item in chosen))
+        elif mode == "diverse":
+            floor = float(null_norm[(key[0], key[1])]) * float(multiple)
+            pool = [item for item in items if item["norm"] > floor]
+            if len(pool) < cap:
+                continue
+            chosen = _greedy_diverse(pool, cap, distance)
+            rank = (_spread(chosen, distance), min(item["norm"] for item in chosen))
+        else:
+            raise ValueError(f"Unknown selection {mode!r}")
+        if best is None or rank > best[0]:
+            best = (rank, key, chosen, _spread(chosen, distance))
+    if best is None:
+        return None
+    return best[1], best[2], best[3]
+
+
 def load_cohort(cfg: dict, model_genes: list[str], n_context: int, n_query: int, n_truth: int, generator: np.random.Generator) -> dict:
     """Pick the dose whose strongest compounds move expression the most, then load those cells.
 
@@ -196,6 +239,8 @@ def load_cohort(cfg: dict, model_genes: list[str], n_context: int, n_query: int,
     window-sized compound by its held-out expression change and keeps the strongest.
     """
     from .de import expression_delta
+    from .metrics import profile_shift
+    from .metrics import profile_shift
 
     h5ad, annotation = ensure_inputs(cfg)
     backed = ad.read_h5ad(h5ad, backed="r")
@@ -234,7 +279,9 @@ def load_cohort(cfg: dict, model_genes: list[str], n_context: int, n_query: int,
             truth = reader.read(truth_rows)
             record = dict(record)
             record["truth_rows"] = truth_rows
-            record["norm"] = float(np.linalg.norm(expression_delta(truth, queries[key])))
+            delta = expression_delta(truth, queries[key])
+            record["norm"] = float(np.linalg.norm(delta))
+            record["delta"] = np.asarray(delta, dtype=np.float32)
             scored.append(record)
             if index == 1 or index % 25 == 0 or index == len(ordered):
                 print(f"screened {index}/{len(ordered)}", flush=True)
@@ -242,50 +289,86 @@ def load_cohort(cfg: dict, model_genes: list[str], n_context: int, n_query: int,
         groups: dict[tuple, list] = {}
         for record in scored:
             groups.setdefault((record["line"], record["time"], record["dose"]), []).append(record)
-        best = None
-        for key, items in groups.items():
-            if len(items) < cap:
-                continue
-            ranked = sorted(items, key=lambda item: (-item["norm"], -item["n_cells"], str(item["name"])))
-            chosen = ranked[:cap]
-            rank = (sum(item["norm"] for item in chosen), sum(item["n_cells"] for item in chosen))
-            if best is None or rank > best[0]:
-                best = (rank, key, chosen)
-        if best is None:
-            largest = max((len(items) for items in groups.values()), default=0)
-            raise RuntimeError(f"No dose has {cap} perturbations with enough cells (largest group has {largest})")
+        null_norm = {}
+        for key, rows in context_rows.items():
+            null_norm[key] = float(np.linalg.norm(expression_delta(reader.read(rows[:n_truth]), queries[key])))
+            print(f"null delta {key[0]} t={key[1]} {null_norm[key]:.2f}", flush=True)
 
-        _rank, (line, time, dose), chosen = best
-        perturbations = {}
-        for record in chosen:
-            remaining = np.setdiff1d(record["rows"], record["truth_rows"], assume_unique=False)
-            context = generator.choice(remaining, size=n_context, replace=False)
-            name = str(record["name"])
-            perturbations[name] = {
-                "context": reader.read(context),
-                "truth": reader.read(record["truth_rows"]),
+        selections = [str(name) for name in cfg["sciplex"].get("selections") or ["strongest"]]
+        multiple = float(cfg["sciplex"].get("diverse_null_multiple", 1.0))
+        drawn: dict[tuple, np.ndarray] = {}
+
+        def context_for(record):
+            key = (str(record["line"]), str(record["time"]), float(record["dose"]), str(record["name"]))
+            if key not in drawn:
+                remaining = np.setdiff1d(record["rows"], record["truth_rows"], assume_unique=False)
+                drawn[key] = generator.choice(remaining, size=n_context, replace=False)
+            return drawn[key]
+
+        cohorts = []
+        for mode in selections:
+            picked = _pick(groups, cap, mode, null_norm, profile_shift, multiple)
+            if picked is None:
+                largest = max((len(items) for items in groups.values()), default=0)
+                raise RuntimeError(f"Selection {mode!r} found no dose with {cap} usable perturbations (largest group has {largest})")
+            (line, time, dose), chosen, spread = picked
+            perturbations = {}
+            for record in chosen:
+                name = str(record["name"])
+                perturbations[name] = {
+                    "context": reader.read(context_for(record)),
+                    "truth": reader.read(record["truth_rows"]),
+                }
+                print(f"loaded {mode} {name} delta_norm={record['norm']:.2f}", flush=True)
+            info = {
+                "cell_line": str(line),
+                "time": float(time) if pd.api.types.is_number(time) else str(time),
+                "dose": float(dose),
+                "control": control,
+                "control_dose": float(control_dose),
+                "perturbations": list(perturbations),
+                "perturbation_cells": {str(record["name"]): record["n_cells"] for record in chosen},
+                "screen_delta_norm": {str(record["name"]): record["norm"] for record in chosen},
+                "selection": mode,
+                "diverse_null_multiple": multiple,
+                "pairwise_shift": spread,
+                "null_delta_norm": null_norm[(line, time)],
+                "control_cells": int(control_rows[(line, time)].size),
+                "n_screened": len(scored),
+                "n_context": n_context,
+                "n_query": n_query,
+                "n_truth": n_truth,
             }
-            print(f"loaded {name} delta_norm={record['norm']:.2f}", flush=True)
-        query = queries[(line, time)]
-        control_context = reader.read(context_rows[(line, time)])
+            print("sci-Plex cohort", json.dumps(info), flush=True)
+            cohorts.append({
+                "info": info,
+                "query": queries[(line, time)],
+                "control_context": reader.read(context_rows[(line, time)]),
+                "perturbations": perturbations,
+            })
+        compounds = [
+            {
+                "name": str(record["name"]),
+                "line": record["line"],
+                "time": record["time"],
+                "dose": float(record["dose"]),
+                "n_cells": record["n_cells"],
+                "norm": record["norm"],
+                "rows": record["rows"],
+                "truth_rows": record["truth_rows"],
+            }
+            for record in scored
+        ]
     finally:
         reader.close()
 
-    info = {
-        "cell_line": str(line),
-        "time": float(time) if pd.api.types.is_number(time) else str(time),
-        "dose": float(dose),
+    return {
+        "cohorts": cohorts,
+        "compounds": compounds,
+        "queries": queries,
+        "control_context_rows": context_rows,
         "control": control,
-        "control_dose": float(control_dose),
-        "perturbations": list(perturbations),
-        "perturbation_cells": {str(record["name"]): record["n_cells"] for record in chosen},
-        "screen_delta_norm": {str(record["name"]): record["norm"] for record in chosen},
-        "selection": "strongest expression changes among groups that fill the window",
-        "control_cells": int(control_rows[(line, time)].size),
-        "n_screened": len(scored),
-        "n_context": n_context,
-        "n_query": n_query,
-        "n_truth": n_truth,
+        "h5ad": h5ad,
+        "columns": columns,
+        "n_vars": n_vars,
     }
-    print("sci-Plex cohort", json.dumps(info), flush=True)
-    return {"info": info, "query": query, "control_context": control_context, "perturbations": perturbations}

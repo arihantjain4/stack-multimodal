@@ -1,0 +1,2793 @@
+{
+  "created_at": "2026-11-30T14:59:51-05:00",
+  "suite": "Rhaister state_metrics.py (State paper Fig. 2, Adduri et al. 2025)",
+  "delta": "mean(log1p counts), treated minus the same control cells",
+  "readouts": [
+    "sample",
+    "mean",
+    "context",
+    "context_prior"
+  ],
+  "context_beta": 1.0,
+  "model": {
+    "repo_id": "arcinstitute/Stack-Large-Aligned",
+    "checkpoint": "bc_large_aligned.ckpt",
+    "adapter": null,
+    "n_cells": 512,
+    "n_genes": 15012,
+    "device": "cpu"
+  },
+  "window": {
+    "prompt_ratio": 0.25,
+    "splits": [
+      {
+        "context_ratio": 0.05,
+        "n_context": 154,
+        "n_query": 358
+      },
+      {
+        "context_ratio": 0.2,
+        "n_context": 231,
+        "n_query": 281
+      },
+      {
+        "context_ratio": 0.4,
+        "n_context": 333,
+        "n_query": 179
+      }
+    ],
+    "note": "A larger context_ratio uses more context cells and fewer query cells. The public window ties the two together."
+  },
+  "cohorts": [
+    {
+      "info": {
+        "cell_line": "MCF7",
+        "time": 24.0,
+        "dose": 10000.0,
+        "control": "control",
+        "control_dose": 0.0,
+        "perturbations": [
+          "Panobinostat (LBH589)",
+          "Pracinostat (SB939)",
+          "Abexinostat (PCI-24781)"
+        ],
+        "perturbation_cells": {
+          "Panobinostat (LBH589)": 561,
+          "Pracinostat (SB939)": 521,
+          "Abexinostat (PCI-24781)": 536
+        },
+        "screen_delta_norm": {
+          "Panobinostat (LBH589)": 11.788732528686523,
+          "Pracinostat (SB939)": 11.71153736114502,
+          "Abexinostat (PCI-24781)": 11.203638076782227
+        },
+        "selection": "strongest",
+        "diverse_null_multiple": 1.5,
+        "pairwise_shift": 0.03892801205317179,
+        "null_delta_norm": 3.1029417514801025,
+        "control_cells": 7786,
+        "n_screened": 305,
+        "n_context": 333,
+        "n_query": 358,
+        "n_truth": 179,
+        "median_library": {
+          "query": 1458.0,
+          "control_context": 1168.0,
+          "perturbations": {
+            "Panobinostat (LBH589)": {
+              "context": 966.0,
+              "truth": 978.0
+            },
+            "Pracinostat (SB939)": {
+              "context": 982.0,
+              "truth": 910.0
+            },
+            "Abexinostat (PCI-24781)": {
+              "context": 984.0,
+              "truth": 914.0
+            }
+          }
+        },
+        "split_half_pearson": 0.9828330874443054
+      },
+      "readouts": {
+        "sample": {
+          "perturbation": {
+            "pearson_delta_mean": 0.49071088433265686,
+            "discrimination_mean": 0.6666666666666666,
+            "spearman_lfc_sig_mean": 0.7841869002304304,
+            "pr_auc_mean": 0.39823358633607847,
+            "de_overlap_mean": 0.4916699626003756,
+            "de_spearman_sig": -1.0,
+            "per_perturbation": [
+              {
+                "perturbation": "Panobinostat (LBH589)",
+                "pearson_delta": 0.4509681761264801,
+                "discrimination": 0.33333333333333337,
+                "spearman_lfc_sig": 0.7497327090914783,
+                "pr_auc": 0.37337976857672683,
+                "de_overlap": 0.46490218642117376,
+                "n_significant_real": 2607,
+                "n_significant_pred": 8160
+              },
+              {
+                "perturbation": "Pracinostat (SB939)",
+                "pearson_delta": 0.4842164218425751,
+                "discrimination": 0.6666666666666667,
+                "spearman_lfc_sig": 0.7925760508492323,
+                "pr_auc": 0.3940877016112113,
+                "de_overlap": 0.48938506588579794,
+                "n_significant_real": 2732,
+                "n_significant_pred": 8140
+              },
+              {
+                "perturbation": "Abexinostat (PCI-24781)",
+                "pearson_delta": 0.5369480848312378,
+                "discrimination": 1.0,
+                "spearman_lfc_sig": 0.8102519407505807,
+                "pr_auc": 0.4272332888202972,
+                "de_overlap": 0.5207226354941552,
+                "n_significant_real": 2823,
+                "n_significant_pred": 8122
+              }
+            ]
+          },
+          "icl": [
+            {
+              "pearson_delta_mean": 0.48129525780677795,
+              "discrimination_mean": 0.6666666666666666,
+              "spearman_lfc_sig_mean": 0.7756310094382969,
+              "pr_auc_mean": 0.4074256215669016,
+              "de_overlap_mean": 0.4857585946749776,
+              "de_spearman_sig": 0.5,
+              "context_ratio": 0.05,
+              "n_context": 154,
+              "n_query": 358,
+              "per_perturbation": [
+                {
+                  "perturbation": "Panobinostat (LBH589)",
+                  "pearson_delta": 0.4425162076950073,
+                  "discrimination": 0.33333333333333337,
+                  "spearman_lfc_sig": 0.741683471100198,
+                  "pr_auc": 0.3761443916837432,
+                  "de_overlap": 0.4626006904487917,
+                  "n_significant_real": 2607,
+                  "n_significant_pred": 8938
+                },
+                {
+                  "perturbation": "Pracinostat (SB939)",
+                  "pearson_delta": 0.4745595455169678,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": 0.7843729489556941,
+                  "pr_auc": 0.40402711874277203,
+                  "de_overlap": 0.48316251830161056,
+                  "n_significant_real": 2732,
+                  "n_significant_pred": 8929
+                },
+                {
+                  "perturbation": "Abexinostat (PCI-24781)",
+                  "pearson_delta": 0.5268101096153259,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.8008366082589984,
+                  "pr_auc": 0.4421053542741895,
+                  "de_overlap": 0.5115125752745306,
+                  "n_significant_real": 2823,
+                  "n_significant_pred": 8946
+                }
+              ]
+            },
+            {
+              "pearson_delta_mean": 0.4825618267059326,
+              "discrimination_mean": 0.6666666666666666,
+              "spearman_lfc_sig_mean": 0.7774786863045237,
+              "pr_auc_mean": 0.4067591850446246,
+              "de_overlap_mean": 0.48465273078347604,
+              "de_spearman_sig": 0.5,
+              "context_ratio": 0.2,
+              "n_context": 231,
+              "n_query": 281,
+              "per_perturbation": [
+                {
+                  "perturbation": "Panobinostat (LBH589)",
+                  "pearson_delta": 0.44257283210754395,
+                  "discrimination": 0.33333333333333337,
+                  "spearman_lfc_sig": 0.7422666775469943,
+                  "pr_auc": 0.37851030971790967,
+                  "de_overlap": 0.46183352512466436,
+                  "n_significant_real": 2607,
+                  "n_significant_pred": 8750
+                },
+                {
+                  "perturbation": "Pracinostat (SB939)",
+                  "pearson_delta": 0.47655555605888367,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": 0.7886937080840969,
+                  "pr_auc": 0.40126815501713076,
+                  "de_overlap": 0.48096632503660325,
+                  "n_significant_real": 2732,
+                  "n_significant_pred": 8864
+                },
+                {
+                  "perturbation": "Abexinostat (PCI-24781)",
+                  "pearson_delta": 0.5285570025444031,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.8014756732824797,
+                  "pr_auc": 0.4404990903988335,
+                  "de_overlap": 0.5111583421891605,
+                  "n_significant_real": 2823,
+                  "n_significant_pred": 8775
+                }
+              ]
+            },
+            {
+              "pearson_delta_mean": 0.49071088433265686,
+              "discrimination_mean": 0.6666666666666666,
+              "spearman_lfc_sig_mean": 0.7841869002304304,
+              "pr_auc_mean": 0.39823358633607847,
+              "de_overlap_mean": 0.4916699626003756,
+              "de_spearman_sig": -1.0,
+              "context_ratio": 0.4,
+              "n_context": 333,
+              "n_query": 179,
+              "per_perturbation": [
+                {
+                  "perturbation": "Panobinostat (LBH589)",
+                  "pearson_delta": 0.4509681761264801,
+                  "discrimination": 0.33333333333333337,
+                  "spearman_lfc_sig": 0.7497327090914783,
+                  "pr_auc": 0.37337976857672683,
+                  "de_overlap": 0.46490218642117376,
+                  "n_significant_real": 2607,
+                  "n_significant_pred": 8160
+                },
+                {
+                  "perturbation": "Pracinostat (SB939)",
+                  "pearson_delta": 0.4842164218425751,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": 0.7925760508492323,
+                  "pr_auc": 0.3940877016112113,
+                  "de_overlap": 0.48938506588579794,
+                  "n_significant_real": 2732,
+                  "n_significant_pred": 8140
+                },
+                {
+                  "perturbation": "Abexinostat (PCI-24781)",
+                  "pearson_delta": 0.5369480848312378,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.8102519407505807,
+                  "pr_auc": 0.4272332888202972,
+                  "de_overlap": 0.5207226354941552,
+                  "n_significant_real": 2823,
+                  "n_significant_pred": 8122
+                }
+              ]
+            }
+          ],
+          "icl_gain": 0.009415626525878906,
+          "dependence": {
+            "swapped": {
+              "pearson_delta_mean": 0.49071136116981506,
+              "discrimination_mean": 0.6666666666666666,
+              "spearman_lfc_sig_mean": 0.7837929158447476,
+              "pr_auc_mean": 0.39858203995095187,
+              "de_overlap_mean": 0.4927934757677513,
+              "de_spearman_sig": 0.5,
+              "per_perturbation": [
+                {
+                  "perturbation": "Panobinostat (LBH589)",
+                  "pearson_delta": 0.4509679973125458,
+                  "discrimination": 0.33333333333333337,
+                  "spearman_lfc_sig": 0.7492318314441232,
+                  "pr_auc": 0.3705899318731224,
+                  "de_overlap": 0.4660529344073648,
+                  "n_significant_real": 2607,
+                  "n_significant_pred": 8140,
+                  "profile_shift": 0.007265985012054443
+                },
+                {
+                  "perturbation": "Pracinostat (SB939)",
+                  "pearson_delta": 0.4845237135887146,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": 0.7924724863948432,
+                  "pr_auc": 0.39476200972241143,
+                  "de_overlap": 0.49231332357247437,
+                  "n_significant_real": 2732,
+                  "n_significant_pred": 8122,
+                  "profile_shift": 0.007165670394897461
+                },
+                {
+                  "perturbation": "Abexinostat (PCI-24781)",
+                  "pearson_delta": 0.5366424918174744,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.8096744296952765,
+                  "pr_auc": 0.43039417825732174,
+                  "de_overlap": 0.5200141693234148,
+                  "n_significant_real": 2823,
+                  "n_significant_pred": 8160,
+                  "profile_shift": 0.00709688663482666
+                }
+              ],
+              "profile_shift": 0.0071761806805928545
+            },
+            "shuffled": {
+              "pearson_delta_mean": 0.49190428853034973,
+              "discrimination_mean": 0.6666666666666666,
+              "spearman_lfc_sig_mean": 0.7821780482370682,
+              "pr_auc_mean": 0.39512558844427553,
+              "de_overlap_mean": 0.49076245787507994,
+              "de_spearman_sig": -0.5,
+              "per_perturbation": [
+                {
+                  "perturbation": "Panobinostat (LBH589)",
+                  "pearson_delta": 0.45237311720848083,
+                  "discrimination": 0.33333333333333337,
+                  "spearman_lfc_sig": 0.7493264327808626,
+                  "pr_auc": 0.3691039180934423,
+                  "de_overlap": 0.46682009973149213,
+                  "n_significant_real": 2607,
+                  "n_significant_pred": 8217,
+                  "profile_shift": 0.007182419300079346
+                },
+                {
+                  "perturbation": "Pracinostat (SB939)",
+                  "pearson_delta": 0.48502886295318604,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": 0.7891421049674282,
+                  "pr_auc": 0.3926302811729226,
+                  "de_overlap": 0.4882869692532943,
+                  "n_significant_real": 2732,
+                  "n_significant_pred": 8131,
+                  "profile_shift": 0.007438063621520996
+                },
+                {
+                  "perturbation": "Abexinostat (PCI-24781)",
+                  "pearson_delta": 0.5383108854293823,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.8080656069629137,
+                  "pr_auc": 0.4236425660664619,
+                  "de_overlap": 0.5171803046404534,
+                  "n_significant_real": 2823,
+                  "n_significant_pred": 8169,
+                  "profile_shift": 0.007057011127471924
+                }
+              ],
+              "profile_shift": 0.007225831349690755
+            },
+            "removed": {
+              "pearson_delta_mean": 0.49035611748695374,
+              "discrimination_mean": 0.6666666666666666,
+              "spearman_lfc_sig_mean": 0.7765741029995471,
+              "pr_auc_mean": 0.3914922536138265,
+              "de_overlap_mean": 0.4896546768749901,
+              "de_spearman_sig": null,
+              "per_perturbation": [
+                {
+                  "perturbation": "Panobinostat (LBH589)",
+                  "pearson_delta": 0.4507802426815033,
+                  "discrimination": 0.33333333333333337,
+                  "spearman_lfc_sig": 0.7436298129238883,
+                  "pr_auc": 0.36520838500867203,
+                  "de_overlap": 0.4656693517453011,
+                  "n_significant_real": 2607,
+                  "n_significant_pred": 8137,
+                  "profile_shift": 0.008146107196807861
+                },
+                {
+                  "perturbation": "Pracinostat (SB939)",
+                  "pearson_delta": 0.48400765657424927,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": 0.7850090150823584,
+                  "pr_auc": 0.38770121391480794,
+                  "de_overlap": 0.4868228404099561,
+                  "n_significant_real": 2732,
+                  "n_significant_pred": 8137,
+                  "profile_shift": 0.0072533488273620605
+                },
+                {
+                  "perturbation": "Abexinostat (PCI-24781)",
+                  "pearson_delta": 0.5362805128097534,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.8010834809923948,
+                  "pr_auc": 0.4215671619179996,
+                  "de_overlap": 0.5164718384697131,
+                  "n_significant_real": 2823,
+                  "n_significant_pred": 8137,
+                  "profile_shift": 0.00801616907119751
+                }
+              ],
+              "profile_shift": 0.0078052083651224775
+            }
+          },
+          "baseline_other_perturbations": {
+            "pearson_delta_mean": 0.970055341720581,
+            "discrimination_mean": 0.3333333333333333,
+            "per_perturbation": [
+              {
+                "pearson_delta": 0.9673396944999695,
+                "discrimination": 0.33333333333333337
+              },
+              {
+                "pearson_delta": 0.9840278625488281,
+                "discrimination": 0.33333333333333337
+              },
+              {
+                "pearson_delta": 0.958798348903656,
+                "discrimination": 0.33333333333333337
+              }
+            ]
+          }
+        },
+        "mean": {
+          "perturbation": {
+            "pearson_delta_mean": 0.4228605329990387,
+            "discrimination_mean": 0.6666666666666666,
+            "spearman_lfc_sig_mean": 0.7847669097035735,
+            "pr_auc_mean": 0.15595852879560299,
+            "de_overlap_mean": 0.4643529848446584,
+            "de_spearman_sig": null,
+            "per_perturbation": [
+              {
+                "perturbation": "Panobinostat (LBH589)",
+                "pearson_delta": 0.3886459171772003,
+                "discrimination": 0.33333333333333337,
+                "spearman_lfc_sig": 0.7501434201740009,
+                "pr_auc": 0.14984212272830638,
+                "de_overlap": 0.4376678174146529,
+                "n_significant_real": 2607,
+                "n_significant_pred": 14823
+              },
+              {
+                "perturbation": "Pracinostat (SB939)",
+                "pearson_delta": 0.4173031747341156,
+                "discrimination": 0.6666666666666667,
+                "spearman_lfc_sig": 0.7934466410671563,
+                "pr_auc": 0.15661508518945744,
+                "de_overlap": 0.462298682284041,
+                "n_significant_real": 2732,
+                "n_significant_pred": 14823
+              },
+              {
+                "perturbation": "Abexinostat (PCI-24781)",
+                "pearson_delta": 0.46263259649276733,
+                "discrimination": 1.0,
+                "spearman_lfc_sig": 0.8107106678695634,
+                "pr_auc": 0.16141837846904508,
+                "de_overlap": 0.49309245483528164,
+                "n_significant_real": 2823,
+                "n_significant_pred": 14823
+              }
+            ]
+          },
+          "icl": [
+            {
+              "pearson_delta_mean": 0.41260194778442383,
+              "discrimination_mean": 0.6666666666666666,
+              "spearman_lfc_sig_mean": 0.7788596620997096,
+              "pr_auc_mean": 0.16039670107610762,
+              "de_overlap_mean": 0.4595023990667828,
+              "de_spearman_sig": 0.0,
+              "context_ratio": 0.05,
+              "n_context": 154,
+              "n_query": 358,
+              "per_perturbation": [
+                {
+                  "perturbation": "Panobinostat (LBH589)",
+                  "pearson_delta": 0.37932488322257996,
+                  "discrimination": 0.33333333333333337,
+                  "spearman_lfc_sig": 0.7450609693309609,
+                  "pr_auc": 0.15424736482093745,
+                  "de_overlap": 0.43498273878020716,
+                  "n_significant_real": 2607,
+                  "n_significant_pred": 14850
+                },
+                {
+                  "perturbation": "Pracinostat (SB939)",
+                  "pearson_delta": 0.4073580801486969,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": 0.7873817815446911,
+                  "pr_auc": 0.16095688096281832,
+                  "de_overlap": 0.4568081991215227,
+                  "n_significant_real": 2732,
+                  "n_significant_pred": 14851
+                },
+                {
+                  "perturbation": "Abexinostat (PCI-24781)",
+                  "pearson_delta": 0.45112287998199463,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.8041362354234767,
+                  "pr_auc": 0.16598585744456706,
+                  "de_overlap": 0.4867162592986185,
+                  "n_significant_real": 2823,
+                  "n_significant_pred": 14850
+                }
+              ]
+            },
+            {
+              "pearson_delta_mean": 0.4130154550075531,
+              "discrimination_mean": 0.6666666666666666,
+              "spearman_lfc_sig_mean": 0.7792277093644704,
+              "pr_auc_mean": 0.15878131578678545,
+              "de_overlap_mean": 0.4608543003654073,
+              "de_spearman_sig": null,
+              "context_ratio": 0.2,
+              "n_context": 231,
+              "n_query": 281,
+              "per_perturbation": [
+                {
+                  "perturbation": "Panobinostat (LBH589)",
+                  "pearson_delta": 0.37956443428993225,
+                  "discrimination": 0.33333333333333337,
+                  "spearman_lfc_sig": 0.7451987120805161,
+                  "pr_auc": 0.1526404686277512,
+                  "de_overlap": 0.43536632144227083,
+                  "n_significant_real": 2607,
+                  "n_significant_pred": 14847
+                },
+                {
+                  "perturbation": "Pracinostat (SB939)",
+                  "pearson_delta": 0.4076521396636963,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": 0.788030879470589,
+                  "pr_auc": 0.15927658348175183,
+                  "de_overlap": 0.4608345534407028,
+                  "n_significant_real": 2732,
+                  "n_significant_pred": 14847
+                },
+                {
+                  "perturbation": "Abexinostat (PCI-24781)",
+                  "pearson_delta": 0.451829731464386,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.8044535365423059,
+                  "pr_auc": 0.1644268952508533,
+                  "de_overlap": 0.4863620262132483,
+                  "n_significant_real": 2823,
+                  "n_significant_pred": 14847
+                }
+              ]
+            },
+            {
+              "pearson_delta_mean": 0.4228605329990387,
+              "discrimination_mean": 0.6666666666666666,
+              "spearman_lfc_sig_mean": 0.7847669097035735,
+              "pr_auc_mean": 0.15595852879560299,
+              "de_overlap_mean": 0.4643529848446584,
+              "de_spearman_sig": null,
+              "context_ratio": 0.4,
+              "n_context": 333,
+              "n_query": 179,
+              "per_perturbation": [
+                {
+                  "perturbation": "Panobinostat (LBH589)",
+                  "pearson_delta": 0.3886459171772003,
+                  "discrimination": 0.33333333333333337,
+                  "spearman_lfc_sig": 0.7501434201740009,
+                  "pr_auc": 0.14984212272830638,
+                  "de_overlap": 0.4376678174146529,
+                  "n_significant_real": 2607,
+                  "n_significant_pred": 14823
+                },
+                {
+                  "perturbation": "Pracinostat (SB939)",
+                  "pearson_delta": 0.4173031747341156,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": 0.7934466410671563,
+                  "pr_auc": 0.15661508518945744,
+                  "de_overlap": 0.462298682284041,
+                  "n_significant_real": 2732,
+                  "n_significant_pred": 14823
+                },
+                {
+                  "perturbation": "Abexinostat (PCI-24781)",
+                  "pearson_delta": 0.46263259649276733,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.8107106678695634,
+                  "pr_auc": 0.16141837846904508,
+                  "de_overlap": 0.49309245483528164,
+                  "n_significant_real": 2823,
+                  "n_significant_pred": 14823
+                }
+              ]
+            }
+          ],
+          "icl_gain": 0.010258585214614868,
+          "dependence": {
+            "swapped": {
+              "pearson_delta_mean": 0.4228622019290924,
+              "discrimination_mean": 0.6666666666666666,
+              "spearman_lfc_sig_mean": 0.7847611922902481,
+              "pr_auc_mean": 0.1559586676844217,
+              "de_overlap_mean": 0.4640085349515195,
+              "de_spearman_sig": null,
+              "per_perturbation": [
+                {
+                  "perturbation": "Panobinostat (LBH589)",
+                  "pearson_delta": 0.3886500597000122,
+                  "discrimination": 0.33333333333333337,
+                  "spearman_lfc_sig": 0.7500821091038401,
+                  "pr_auc": 0.14989054334745144,
+                  "de_overlap": 0.43805140007671656,
+                  "n_significant_real": 2607,
+                  "n_significant_pred": 14823,
+                  "profile_shift": 9.125471115112305e-05
+                },
+                {
+                  "perturbation": "Pracinostat (SB939)",
+                  "pearson_delta": 0.41757139563560486,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": 0.7937636478906299,
+                  "pr_auc": 0.15656723932818334,
+                  "de_overlap": 0.462298682284041,
+                  "n_significant_real": 2732,
+                  "n_significant_pred": 14823,
+                  "profile_shift": 0.00014632940292358398
+                },
+                {
+                  "perturbation": "Abexinostat (PCI-24781)",
+                  "pearson_delta": 0.46236515045166016,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.8104378198762743,
+                  "pr_auc": 0.1614182203776304,
+                  "de_overlap": 0.4916755224938009,
+                  "n_significant_real": 2823,
+                  "n_significant_pred": 14823,
+                  "profile_shift": 0.0002339482307434082
+                }
+              ],
+              "profile_shift": 0.00015717744827270508
+            },
+            "shuffled": {
+              "pearson_delta_mean": 0.4228839874267578,
+              "discrimination_mean": 0.6666666666666666,
+              "spearman_lfc_sig_mean": 0.7847333578885617,
+              "pr_auc_mean": 0.15595852155794307,
+              "de_overlap_mean": 0.4641031132203591,
+              "de_spearman_sig": null,
+              "per_perturbation": [
+                {
+                  "perturbation": "Panobinostat (LBH589)",
+                  "pearson_delta": 0.388666033744812,
+                  "discrimination": 0.33333333333333337,
+                  "spearman_lfc_sig": 0.7502094991868745,
+                  "pr_auc": 0.14984207699674087,
+                  "de_overlap": 0.4372842347525892,
+                  "n_significant_real": 2607,
+                  "n_significant_pred": 14823,
+                  "profile_shift": 2.7000904083251953e-05
+                },
+                {
+                  "perturbation": "Pracinostat (SB939)",
+                  "pearson_delta": 0.41733577847480774,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": 0.7933305263124737,
+                  "pr_auc": 0.15661505963983735,
+                  "de_overlap": 0.46193265007320644,
+                  "n_significant_real": 2732,
+                  "n_significant_pred": 14823,
+                  "profile_shift": 2.0623207092285156e-05
+                },
+                {
+                  "perturbation": "Abexinostat (PCI-24781)",
+                  "pearson_delta": 0.4626501798629761,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.8106600481663371,
+                  "pr_auc": 0.16141842803725093,
+                  "de_overlap": 0.49309245483528164,
+                  "n_significant_real": 2823,
+                  "n_significant_pred": 14823,
+                  "profile_shift": 1.8596649169921875e-05
+                }
+              ],
+              "profile_shift": 2.207358678181966e-05
+            },
+            "removed": {
+              "pearson_delta_mean": 0.42403650283813477,
+              "discrimination_mean": 0.6666666666666666,
+              "spearman_lfc_sig_mean": 0.7841420199644028,
+              "pr_auc_mean": 0.15603797823180468,
+              "de_overlap_mean": 0.46289490380101994,
+              "de_spearman_sig": null,
+              "per_perturbation": [
+                {
+                  "perturbation": "Panobinostat (LBH589)",
+                  "pearson_delta": 0.3898896276950836,
+                  "discrimination": 0.33333333333333337,
+                  "spearman_lfc_sig": 0.7495190184557826,
+                  "pr_auc": 0.14993814669127056,
+                  "de_overlap": 0.43651706942846186,
+                  "n_significant_real": 2607,
+                  "n_significant_pred": 14823,
+                  "profile_shift": 0.0008460283279418945
+                },
+                {
+                  "perturbation": "Pracinostat (SB939)",
+                  "pearson_delta": 0.4185413122177124,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": 0.792971114897191,
+                  "pr_auc": 0.15666246542109763,
+                  "de_overlap": 0.4612005856515373,
+                  "n_significant_real": 2732,
+                  "n_significant_pred": 14823,
+                  "profile_shift": 0.0008180737495422363
+                },
+                {
+                  "perturbation": "Abexinostat (PCI-24781)",
+                  "pearson_delta": 0.4636785387992859,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.8099359265402352,
+                  "pr_auc": 0.1615133225830458,
+                  "de_overlap": 0.4909670563230606,
+                  "n_significant_real": 2823,
+                  "n_significant_pred": 14823,
+                  "profile_shift": 0.00048613548278808594
+                }
+              ],
+              "profile_shift": 0.0007167458534240723
+            }
+          },
+          "baseline_other_perturbations": {
+            "pearson_delta_mean": 0.970055341720581,
+            "discrimination_mean": 0.3333333333333333,
+            "per_perturbation": [
+              {
+                "pearson_delta": 0.9673396944999695,
+                "discrimination": 0.33333333333333337
+              },
+              {
+                "pearson_delta": 0.9840278625488281,
+                "discrimination": 0.33333333333333337
+              },
+              {
+                "pearson_delta": 0.958798348903656,
+                "discrimination": 0.33333333333333337
+              }
+            ]
+          }
+        },
+        "context": {
+          "perturbation": {
+            "pearson_delta_mean": 0.9783640306835389,
+            "discrimination_mean": 1.0,
+            "spearman_lfc_sig_mean": 0.9709873209436318,
+            "pr_auc_mean": 0.8702103688327228,
+            "de_overlap_mean": 0.7654923458344932,
+            "de_spearman_sig": -0.5,
+            "per_perturbation": [
+              {
+                "perturbation": "Panobinostat (LBH589)",
+                "pearson_delta": 0.9821372035132783,
+                "discrimination": 1.0,
+                "spearman_lfc_sig": 0.9826504336523331,
+                "pr_auc": 0.869984091993,
+                "de_overlap": 0.7679324894514767,
+                "n_significant_real": 2607,
+                "n_significant_pred": 2892
+              },
+              {
+                "perturbation": "Pracinostat (SB939)",
+                "pearson_delta": 0.9829259569348959,
+                "discrimination": 1.0,
+                "spearman_lfc_sig": 0.9783068512567283,
+                "pr_auc": 0.8778712547748023,
+                "de_overlap": 0.781112737920937,
+                "n_significant_real": 2732,
+                "n_significant_pred": 2931
+              },
+              {
+                "perturbation": "Abexinostat (PCI-24781)",
+                "pearson_delta": 0.970028931602443,
+                "discrimination": 1.0,
+                "spearman_lfc_sig": 0.9520046779218342,
+                "pr_auc": 0.8627757597303662,
+                "de_overlap": 0.7474318101310662,
+                "n_significant_real": 2823,
+                "n_significant_pred": 2576
+              }
+            ]
+          },
+          "icl": [
+            {
+              "pearson_delta_mean": 0.9758927835432546,
+              "discrimination_mean": 1.0,
+              "spearman_lfc_sig_mean": 0.9665209960594628,
+              "pr_auc_mean": 0.8570686670516836,
+              "de_overlap_mean": 0.7611934431413543,
+              "de_spearman_sig": -1.0,
+              "context_ratio": 0.05,
+              "n_context": 154,
+              "n_query": 358,
+              "per_perturbation": [
+                {
+                  "perturbation": "Panobinostat (LBH589)",
+                  "pearson_delta": 0.9803528930329748,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.9802866271036235,
+                  "pr_auc": 0.8491352336323394,
+                  "de_overlap": 0.7345607978519371,
+                  "n_significant_real": 2607,
+                  "n_significant_pred": 4095
+                },
+                {
+                  "perturbation": "Pracinostat (SB939)",
+                  "pearson_delta": 0.9813993231353284,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.9746092436954584,
+                  "pr_auc": 0.8660153310645831,
+                  "de_overlap": 0.7679355783308931,
+                  "n_significant_real": 2732,
+                  "n_significant_pred": 3972
+                },
+                {
+                  "perturbation": "Abexinostat (PCI-24781)",
+                  "pearson_delta": 0.9659261344614605,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.9446671173793064,
+                  "pr_auc": 0.8560554364581284,
+                  "de_overlap": 0.7810839532412327,
+                  "n_significant_real": 2823,
+                  "n_significant_pred": 3756
+                }
+              ]
+            },
+            {
+              "pearson_delta_mean": 0.977813830290189,
+              "discrimination_mean": 1.0,
+              "spearman_lfc_sig_mean": 0.9697158996238859,
+              "pr_auc_mean": 0.8733936419613112,
+              "de_overlap_mean": 0.7672159639245367,
+              "de_spearman_sig": -0.5,
+              "context_ratio": 0.2,
+              "n_context": 231,
+              "n_query": 281,
+              "per_perturbation": [
+                {
+                  "perturbation": "Panobinostat (LBH589)",
+                  "pearson_delta": 0.9828521474152585,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.983714653943685,
+                  "pr_auc": 0.8702080593943309,
+                  "de_overlap": 0.744150364403529,
+                  "n_significant_real": 2607,
+                  "n_significant_pred": 3712
+                },
+                {
+                  "perturbation": "Pracinostat (SB939)",
+                  "pearson_delta": 0.9837849814696075,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.9788909859710812,
+                  "pr_auc": 0.8814216326772111,
+                  "de_overlap": 0.767203513909224,
+                  "n_significant_real": 2732,
+                  "n_significant_pred": 3747
+                },
+                {
+                  "perturbation": "Abexinostat (PCI-24781)",
+                  "pearson_delta": 0.9668043619857013,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.9465420589568919,
+                  "pr_auc": 0.8685512338123914,
+                  "de_overlap": 0.7902940134608573,
+                  "n_significant_real": 2823,
+                  "n_significant_pred": 3224
+                }
+              ]
+            },
+            {
+              "pearson_delta_mean": 0.9783640306835389,
+              "discrimination_mean": 1.0,
+              "spearman_lfc_sig_mean": 0.9709873209436318,
+              "pr_auc_mean": 0.8702103688327228,
+              "de_overlap_mean": 0.7654923458344932,
+              "de_spearman_sig": -0.5,
+              "context_ratio": 0.4,
+              "n_context": 333,
+              "n_query": 179,
+              "per_perturbation": [
+                {
+                  "perturbation": "Panobinostat (LBH589)",
+                  "pearson_delta": 0.9821372035132783,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.9826504336523331,
+                  "pr_auc": 0.869984091993,
+                  "de_overlap": 0.7679324894514767,
+                  "n_significant_real": 2607,
+                  "n_significant_pred": 2892
+                },
+                {
+                  "perturbation": "Pracinostat (SB939)",
+                  "pearson_delta": 0.9829259569348959,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.9783068512567283,
+                  "pr_auc": 0.8778712547748023,
+                  "de_overlap": 0.781112737920937,
+                  "n_significant_real": 2732,
+                  "n_significant_pred": 2931
+                },
+                {
+                  "perturbation": "Abexinostat (PCI-24781)",
+                  "pearson_delta": 0.970028931602443,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.9520046779218342,
+                  "pr_auc": 0.8627757597303662,
+                  "de_overlap": 0.7474318101310662,
+                  "n_significant_real": 2823,
+                  "n_significant_pred": 2576
+                }
+              ]
+            }
+          ],
+          "icl_gain": 0.0024712471402843494,
+          "dependence": {
+            "swapped": {
+              "pearson_delta_mean": 0.9634973005770252,
+              "discrimination_mean": 0.4444444444444445,
+              "spearman_lfc_sig_mean": 0.9617417589884064,
+              "pr_auc_mean": 0.8423573490445704,
+              "de_overlap_mean": 0.7490451320093668,
+              "de_spearman_sig": -0.5,
+              "per_perturbation": [
+                {
+                  "perturbation": "Panobinostat (LBH589)",
+                  "pearson_delta": 0.9708324008704307,
+                  "discrimination": 0.33333333333333337,
+                  "spearman_lfc_sig": 0.9805842237769941,
+                  "pr_auc": 0.8410903833018327,
+                  "de_overlap": 0.7364787111622555,
+                  "n_significant_real": 2607,
+                  "n_significant_pred": 2931,
+                  "profile_shift": 0.014160381013244128
+                },
+                {
+                  "perturbation": "Pracinostat (SB939)",
+                  "pearson_delta": 0.9681377457948042,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": 0.9595003855730732,
+                  "pr_auc": 0.8479265175019207,
+                  "de_overlap": 0.7426793557833089,
+                  "n_significant_real": 2732,
+                  "n_significant_pred": 2576,
+                  "profile_shift": 0.016776739912557015
+                },
+                {
+                  "perturbation": "Abexinostat (PCI-24781)",
+                  "pearson_delta": 0.9515217550658405,
+                  "discrimination": 0.33333333333333337,
+                  "spearman_lfc_sig": 0.9451406676151521,
+                  "pr_auc": 0.8380551463299578,
+                  "de_overlap": 0.7679773290825364,
+                  "n_significant_real": 2823,
+                  "n_significant_pred": 2892,
+                  "profile_shift": 0.028822947189259263
+                }
+              ],
+              "profile_shift": 0.019920022705020135
+            },
+            "shuffled": {
+              "pearson_delta_mean": 0.9783626543361094,
+              "discrimination_mean": 1.0,
+              "spearman_lfc_sig_mean": 0.9709984408188719,
+              "pr_auc_mean": 0.8679918839599013,
+              "de_overlap_mean": 0.7589133763507433,
+              "de_spearman_sig": -0.5,
+              "per_perturbation": [
+                {
+                  "perturbation": "Panobinostat (LBH589)",
+                  "pearson_delta": 0.9821350020722914,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.982657598095842,
+                  "pr_auc": 0.8702587930375376,
+                  "de_overlap": 0.7683160721135405,
+                  "n_significant_real": 2607,
+                  "n_significant_pred": 2900,
+                  "profile_shift": 4.6895979799455034e-07
+                },
+                {
+                  "perturbation": "Pracinostat (SB939)",
+                  "pearson_delta": 0.9829295328882641,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.9783221702515327,
+                  "pr_auc": 0.8772126453488877,
+                  "de_overlap": 0.7833089311859444,
+                  "n_significant_real": 2732,
+                  "n_significant_pred": 2950,
+                  "profile_shift": 6.185393534030581e-07
+                },
+                {
+                  "perturbation": "Abexinostat (PCI-24781)",
+                  "pearson_delta": 0.9700234280477723,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.9520155541092412,
+                  "pr_auc": 0.856504213493279,
+                  "de_overlap": 0.7251151257527453,
+                  "n_significant_real": 2823,
+                  "n_significant_pred": 2500,
+                  "profile_shift": 4.5959958350216823e-07
+                }
+              ],
+              "profile_shift": 5.156995782999255e-07
+            },
+            "removed": {
+              "pearson_delta_mean": 0.5384651375436112,
+              "discrimination_mean": 0.6666666666666666,
+              "spearman_lfc_sig_mean": 0.4706517296473692,
+              "pr_auc_mean": 0.3640102582421891,
+              "de_overlap_mean": 0.009690610150525913,
+              "de_spearman_sig": null,
+              "per_perturbation": [
+                {
+                  "perturbation": "Panobinostat (LBH589)",
+                  "pearson_delta": 0.5021542322305258,
+                  "discrimination": 0.33333333333333337,
+                  "spearman_lfc_sig": 0.4723064512872741,
+                  "pr_auc": 0.3465695637552165,
+                  "de_overlap": 0.010356731875719217,
+                  "n_significant_real": 2607,
+                  "n_significant_pred": 31,
+                  "profile_shift": 0.1868605477654981
+                },
+                {
+                  "perturbation": "Pracinostat (SB939)",
+                  "pearson_delta": 0.5335913788805775,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": 0.4702584636109863,
+                  "pr_auc": 0.35858719677244877,
+                  "de_overlap": 0.009150805270863836,
+                  "n_significant_real": 2732,
+                  "n_significant_pred": 31,
+                  "profile_shift": 0.16069566696072424
+                },
+                {
+                  "perturbation": "Abexinostat (PCI-24781)",
+                  "pearson_delta": 0.5796498015197303,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.4693902740438471,
+                  "pr_auc": 0.386874014198902,
+                  "de_overlap": 0.009564293304994687,
+                  "n_significant_real": 2823,
+                  "n_significant_pred": 31,
+                  "profile_shift": 0.13531677087110983
+                }
+              ],
+              "profile_shift": 0.1609576618657774
+            }
+          },
+          "baseline_other_perturbations": {
+            "pearson_delta_mean": 0.970055341720581,
+            "discrimination_mean": 0.3333333333333333,
+            "per_perturbation": [
+              {
+                "pearson_delta": 0.9673396944999695,
+                "discrimination": 0.33333333333333337
+              },
+              {
+                "pearson_delta": 0.9840278625488281,
+                "discrimination": 0.33333333333333337
+              },
+              {
+                "pearson_delta": 0.958798348903656,
+                "discrimination": 0.33333333333333337
+              }
+            ]
+          }
+        },
+        "context_prior": {
+          "perturbation": {
+            "pearson_delta_mean": 0.9783817212975268,
+            "discrimination_mean": 1.0,
+            "spearman_lfc_sig_mean": 0.970957466793379,
+            "pr_auc_mean": 0.8793561624958001,
+            "de_overlap_mean": 0.7710429412881125,
+            "de_spearman_sig": -0.8660254037844387,
+            "per_perturbation": [
+              {
+                "perturbation": "Panobinostat (LBH589)",
+                "pearson_delta": 0.9821754197383831,
+                "discrimination": 1.0,
+                "spearman_lfc_sig": 0.9826404856369096,
+                "pr_auc": 0.8859765647904445,
+                "de_overlap": 0.7871116225546605,
+                "n_significant_real": 2607,
+                "n_significant_pred": 2777
+              },
+              {
+                "perturbation": "Pracinostat (SB939)",
+                "pearson_delta": 0.982950049065163,
+                "discrimination": 1.0,
+                "spearman_lfc_sig": 0.9784308193500416,
+                "pr_auc": 0.8883476370975617,
+                "de_overlap": 0.801610541727672,
+                "n_significant_real": 2732,
+                "n_significant_pred": 2777
+              },
+              {
+                "perturbation": "Abexinostat (PCI-24781)",
+                "pearson_delta": 0.9700196950890341,
+                "discrimination": 1.0,
+                "spearman_lfc_sig": 0.9518010953931857,
+                "pr_auc": 0.8637442855993938,
+                "de_overlap": 0.724406659582005,
+                "n_significant_real": 2823,
+                "n_significant_pred": 2450
+              }
+            ]
+          },
+          "icl": [
+            {
+              "pearson_delta_mean": 0.9758807372103325,
+              "discrimination_mean": 1.0,
+              "spearman_lfc_sig_mean": 0.9664724546694784,
+              "pr_auc_mean": 0.8649202870231337,
+              "de_overlap_mean": 0.7695335873627845,
+              "de_spearman_sig": -1.0,
+              "context_ratio": 0.05,
+              "n_context": 154,
+              "n_query": 358,
+              "per_perturbation": [
+                {
+                  "perturbation": "Panobinostat (LBH589)",
+                  "pearson_delta": 0.9803625487984247,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.980249236911567,
+                  "pr_auc": 0.8647364874842621,
+                  "de_overlap": 0.7479861910241657,
+                  "n_significant_real": 2607,
+                  "n_significant_pred": 3918
+                },
+                {
+                  "perturbation": "Pracinostat (SB939)",
+                  "pearson_delta": 0.9814138603336301,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.9746480221836492,
+                  "pr_auc": 0.8751630039574099,
+                  "de_overlap": 0.7759882869692533,
+                  "n_significant_real": 2732,
+                  "n_significant_pred": 3896
+                },
+                {
+                  "perturbation": "Abexinostat (PCI-24781)",
+                  "pearson_delta": 0.9658658024989429,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.9445201049132188,
+                  "pr_auc": 0.8548613696277291,
+                  "de_overlap": 0.7846262840949345,
+                  "n_significant_real": 2823,
+                  "n_significant_pred": 3664
+                }
+              ]
+            },
+            {
+              "pearson_delta_mean": 0.9778243947805998,
+              "discrimination_mean": 1.0,
+              "spearman_lfc_sig_mean": 0.969732945608397,
+              "pr_auc_mean": 0.8831207318435043,
+              "de_overlap_mean": 0.7811518940158599,
+              "de_spearman_sig": -0.5,
+              "context_ratio": 0.2,
+              "n_context": 231,
+              "n_query": 281,
+              "per_perturbation": [
+                {
+                  "perturbation": "Panobinostat (LBH589)",
+                  "pearson_delta": 0.9828779148567793,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.9837337314940086,
+                  "pr_auc": 0.8860607262417844,
+                  "de_overlap": 0.7644802454929037,
+                  "n_significant_real": 2607,
+                  "n_significant_pred": 3516
+                },
+                {
+                  "perturbation": "Pracinostat (SB939)",
+                  "pearson_delta": 0.9838098765064884,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.9789757824740188,
+                  "pr_auc": 0.895040173988246,
+                  "de_overlap": 0.7851390922401171,
+                  "n_significant_real": 2732,
+                  "n_significant_pred": 3550
+                },
+                {
+                  "perturbation": "Abexinostat (PCI-24781)",
+                  "pearson_delta": 0.9667853929785318,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.9464893228571633,
+                  "pr_auc": 0.8682612953004823,
+                  "de_overlap": 0.793836344314559,
+                  "n_significant_real": 2823,
+                  "n_significant_pred": 3111
+                }
+              ]
+            },
+            {
+              "pearson_delta_mean": 0.9783817212975268,
+              "discrimination_mean": 1.0,
+              "spearman_lfc_sig_mean": 0.970957466793379,
+              "pr_auc_mean": 0.8793561624958001,
+              "de_overlap_mean": 0.7710429412881125,
+              "de_spearman_sig": -0.8660254037844387,
+              "context_ratio": 0.4,
+              "n_context": 333,
+              "n_query": 179,
+              "per_perturbation": [
+                {
+                  "perturbation": "Panobinostat (LBH589)",
+                  "pearson_delta": 0.9821754197383831,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.9826404856369096,
+                  "pr_auc": 0.8859765647904445,
+                  "de_overlap": 0.7871116225546605,
+                  "n_significant_real": 2607,
+                  "n_significant_pred": 2777
+                },
+                {
+                  "perturbation": "Pracinostat (SB939)",
+                  "pearson_delta": 0.982950049065163,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.9784308193500416,
+                  "pr_auc": 0.8883476370975617,
+                  "de_overlap": 0.801610541727672,
+                  "n_significant_real": 2732,
+                  "n_significant_pred": 2777
+                },
+                {
+                  "perturbation": "Abexinostat (PCI-24781)",
+                  "pearson_delta": 0.9700196950890341,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.9518010953931857,
+                  "pr_auc": 0.8637442855993938,
+                  "de_overlap": 0.724406659582005,
+                  "n_significant_real": 2823,
+                  "n_significant_pred": 2450
+                }
+              ]
+            }
+          ],
+          "icl_gain": 0.0025009840871942357,
+          "dependence": {
+            "swapped": {
+              "pearson_delta_mean": 0.963516439880104,
+              "discrimination_mean": 0.4444444444444445,
+              "spearman_lfc_sig_mean": 0.9618134519428824,
+              "pr_auc_mean": 0.848071025262246,
+              "de_overlap_mean": 0.7467806960248811,
+              "de_spearman_sig": 0.0,
+              "per_perturbation": [
+                {
+                  "perturbation": "Panobinostat (LBH589)",
+                  "pearson_delta": 0.9708241815033704,
+                  "discrimination": 0.33333333333333337,
+                  "spearman_lfc_sig": 0.9806718335724753,
+                  "pr_auc": 0.8550279649997035,
+                  "de_overlap": 0.7591100882240123,
+                  "n_significant_real": 2607,
+                  "n_significant_pred": 2777,
+                  "profile_shift": 0.014167359333601914
+                },
+                {
+                  "perturbation": "Pracinostat (SB939)",
+                  "pearson_delta": 0.9681670435952845,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": 0.959482072458088,
+                  "pr_auc": 0.8553496196424558,
+                  "de_overlap": 0.7309663250366032,
+                  "n_significant_real": 2732,
+                  "n_significant_pred": 2450,
+                  "profile_shift": 0.016769414202074562
+                },
+                {
+                  "perturbation": "Abexinostat (PCI-24781)",
+                  "pearson_delta": 0.9515580945416571,
+                  "discrimination": 0.33333333333333337,
+                  "spearman_lfc_sig": 0.9452864497980835,
+                  "pr_auc": 0.8338354911445782,
+                  "de_overlap": 0.7502656748140276,
+                  "n_significant_real": 2823,
+                  "n_significant_pred": 2777,
+                  "profile_shift": 0.02881637189291686
+                }
+              ],
+              "profile_shift": 0.019917715142864445
+            },
+            "shuffled": {
+              "pearson_delta_mean": 0.9783817212975268,
+              "discrimination_mean": 1.0,
+              "spearman_lfc_sig_mean": 0.970957466793379,
+              "pr_auc_mean": 0.8793561624958001,
+              "de_overlap_mean": 0.7710429412881125,
+              "de_spearman_sig": -0.8660254037844387,
+              "per_perturbation": [
+                {
+                  "perturbation": "Panobinostat (LBH589)",
+                  "pearson_delta": 0.9821754197383831,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.9826404856369096,
+                  "pr_auc": 0.8859765647904445,
+                  "de_overlap": 0.7871116225546605,
+                  "n_significant_real": 2607,
+                  "n_significant_pred": 2777,
+                  "profile_shift": 1.1102230246251565e-16
+                },
+                {
+                  "perturbation": "Pracinostat (SB939)",
+                  "pearson_delta": 0.982950049065163,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.9784308193500416,
+                  "pr_auc": 0.8883476370975617,
+                  "de_overlap": 0.801610541727672,
+                  "n_significant_real": 2732,
+                  "n_significant_pred": 2777,
+                  "profile_shift": 1.1102230246251565e-16
+                },
+                {
+                  "perturbation": "Abexinostat (PCI-24781)",
+                  "pearson_delta": 0.9700196950890341,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.9518010953931857,
+                  "pr_auc": 0.8637442855993938,
+                  "de_overlap": 0.724406659582005,
+                  "n_significant_real": 2823,
+                  "n_significant_pred": 2450,
+                  "profile_shift": 1.1102230246251565e-16
+                }
+              ],
+              "profile_shift": 1.1102230246251565e-16
+            },
+            "removed": {
+              "pearson_delta_mean": 0.5384730604905781,
+              "discrimination_mean": 0.6666666666666666,
+              "spearman_lfc_sig_mean": 0.4707138983441723,
+              "pr_auc_mean": 0.18123279154454217,
+              "de_overlap_mean": 0.0,
+              "de_spearman_sig": null,
+              "per_perturbation": [
+                {
+                  "perturbation": "Panobinostat (LBH589)",
+                  "pearson_delta": 0.5022323825019928,
+                  "discrimination": 0.33333333333333337,
+                  "spearman_lfc_sig": 0.47241477744221705,
+                  "pr_auc": 0.17366107114308554,
+                  "de_overlap": 0.0,
+                  "n_significant_real": 2607,
+                  "n_significant_pred": 0,
+                  "profile_shift": 0.18692896859814068
+                },
+                {
+                  "perturbation": "Pracinostat (SB939)",
+                  "pearson_delta": 0.5336428189824762,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": 0.4702962257425503,
+                  "pr_auc": 0.18198774313882227,
+                  "de_overlap": 0.0,
+                  "n_significant_real": 2732,
+                  "n_significant_pred": 0,
+                  "profile_shift": 0.16077623920956363
+                },
+                {
+                  "perturbation": "Abexinostat (PCI-24781)",
+                  "pearson_delta": 0.5795439799872651,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.4694306918477495,
+                  "pr_auc": 0.18804956035171863,
+                  "de_overlap": 0.0,
+                  "n_significant_real": 2823,
+                  "n_significant_pred": 0,
+                  "profile_shift": 0.13538218411525782
+                }
+              ],
+              "profile_shift": 0.16102913064098737
+            }
+          },
+          "baseline_other_perturbations": {
+            "pearson_delta_mean": 0.970055341720581,
+            "discrimination_mean": 0.3333333333333333,
+            "per_perturbation": [
+              {
+                "pearson_delta": 0.9673396944999695,
+                "discrimination": 0.33333333333333337
+              },
+              {
+                "pearson_delta": 0.9840278625488281,
+                "discrimination": 0.33333333333333337
+              },
+              {
+                "pearson_delta": 0.958798348903656,
+                "discrimination": 0.33333333333333337
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "info": {
+        "cell_line": "MCF7",
+        "time": 24.0,
+        "dose": 10000.0,
+        "control": "control",
+        "control_dose": 0.0,
+        "perturbations": [
+          "Panobinostat (LBH589)",
+          "Tacedinaline (CI994)",
+          "NVP-BSK805 2HCl"
+        ],
+        "perturbation_cells": {
+          "Panobinostat (LBH589)": 561,
+          "Tacedinaline (CI994)": 541,
+          "NVP-BSK805 2HCl": 532
+        },
+        "screen_delta_norm": {
+          "Panobinostat (LBH589)": 11.788732528686523,
+          "Tacedinaline (CI994)": 6.13613224029541,
+          "NVP-BSK805 2HCl": 4.784732818603516
+        },
+        "selection": "diverse",
+        "diverse_null_multiple": 1.5,
+        "pairwise_shift": 0.46368541320164997,
+        "null_delta_norm": 3.1029417514801025,
+        "control_cells": 7786,
+        "n_screened": 305,
+        "n_context": 333,
+        "n_query": 358,
+        "n_truth": 179,
+        "median_library": {
+          "query": 1458.0,
+          "control_context": 1168.0,
+          "perturbations": {
+            "Panobinostat (LBH589)": {
+              "context": 966.0,
+              "truth": 978.0
+            },
+            "Tacedinaline (CI994)": {
+              "context": 1135.0,
+              "truth": 1239.0
+            },
+            "NVP-BSK805 2HCl": {
+              "context": 1232.0,
+              "truth": 1041.0
+            }
+          }
+        },
+        "split_half_pearson": 0.9240068793296814
+      },
+      "readouts": {
+        "sample": {
+          "perturbation": {
+            "pearson_delta_mean": 0.43689942359924316,
+            "discrimination_mean": 0.6666666666666666,
+            "spearman_lfc_sig_mean": 0.7113121973960298,
+            "pr_auc_mean": 0.18439497552381615,
+            "de_overlap_mean": 0.24787402133967726,
+            "de_spearman_sig": -0.5,
+            "per_perturbation": [
+              {
+                "perturbation": "Panobinostat (LBH589)",
+                "pearson_delta": 0.4509681761264801,
+                "discrimination": 1.0,
+                "spearman_lfc_sig": 0.7497327090914783,
+                "pr_auc": 0.37337976857672683,
+                "de_overlap": 0.46490218642117376,
+                "n_significant_real": 2607,
+                "n_significant_pred": 8160
+              },
+              {
+                "perturbation": "Tacedinaline (CI994)",
+                "pearson_delta": 0.294910728931427,
+                "discrimination": 0.33333333333333337,
+                "spearman_lfc_sig": 0.6406092210756203,
+                "pr_auc": 0.15543954739327445,
+                "de_overlap": 0.20625610948191594,
+                "n_significant_real": 1023,
+                "n_significant_pred": 8227
+              },
+              {
+                "perturbation": "NVP-BSK805 2HCl",
+                "pearson_delta": 0.5648192763328552,
+                "discrimination": 0.6666666666666667,
+                "spearman_lfc_sig": 0.7435946620209909,
+                "pr_auc": 0.0243656106014471,
+                "de_overlap": 0.07246376811594203,
+                "n_significant_real": 69,
+                "n_significant_pred": 8194
+              }
+            ]
+          },
+          "icl": [
+            {
+              "pearson_delta_mean": 0.4285811185836792,
+              "discrimination_mean": 0.6666666666666666,
+              "spearman_lfc_sig_mean": 0.7062362265472076,
+              "pr_auc_mean": 0.18498261901733656,
+              "de_overlap_mean": 0.24450014373141823,
+              "de_spearman_sig": 0.5,
+              "context_ratio": 0.05,
+              "n_context": 154,
+              "n_query": 358,
+              "per_perturbation": [
+                {
+                  "perturbation": "Panobinostat (LBH589)",
+                  "pearson_delta": 0.4425162076950073,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.741683471100198,
+                  "pr_auc": 0.3761443916837432,
+                  "de_overlap": 0.4626006904487917,
+                  "n_significant_real": 2607,
+                  "n_significant_pred": 8938
+                },
+                {
+                  "perturbation": "Tacedinaline (CI994)",
+                  "pearson_delta": 0.28953808546066284,
+                  "discrimination": 0.33333333333333337,
+                  "spearman_lfc_sig": 0.6336863033322532,
+                  "pr_auc": 0.15904930962598035,
+                  "de_overlap": 0.198435972629521,
+                  "n_significant_real": 1023,
+                  "n_significant_pred": 9040
+                },
+                {
+                  "perturbation": "NVP-BSK805 2HCl",
+                  "pearson_delta": 0.5536890625953674,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": 0.7433389052091716,
+                  "pr_auc": 0.019754155742286107,
+                  "de_overlap": 0.07246376811594203,
+                  "n_significant_real": 69,
+                  "n_significant_pred": 8920
+                }
+              ]
+            },
+            {
+              "pearson_delta_mean": 0.429116815328598,
+              "discrimination_mean": 0.6666666666666666,
+              "spearman_lfc_sig_mean": 0.7073614161459235,
+              "pr_auc_mean": 0.1862471664969121,
+              "de_overlap_mean": 0.2445702609922256,
+              "de_spearman_sig": -1.0,
+              "context_ratio": 0.2,
+              "n_context": 231,
+              "n_query": 281,
+              "per_perturbation": [
+                {
+                  "perturbation": "Panobinostat (LBH589)",
+                  "pearson_delta": 0.44257283210754395,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.7422666775469943,
+                  "pr_auc": 0.37851030971790967,
+                  "de_overlap": 0.46183352512466436,
+                  "n_significant_real": 2607,
+                  "n_significant_pred": 8750
+                },
+                {
+                  "perturbation": "Tacedinaline (CI994)",
+                  "pearson_delta": 0.2904796600341797,
+                  "discrimination": 0.33333333333333337,
+                  "spearman_lfc_sig": 0.63670467355793,
+                  "pr_auc": 0.15879645677745136,
+                  "de_overlap": 0.19941348973607037,
+                  "n_significant_real": 1023,
+                  "n_significant_pred": 8852
+                },
+                {
+                  "perturbation": "NVP-BSK805 2HCl",
+                  "pearson_delta": 0.5542979836463928,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": 0.7431128973328464,
+                  "pr_auc": 0.021434732995375263,
+                  "de_overlap": 0.07246376811594203,
+                  "n_significant_real": 69,
+                  "n_significant_pred": 8863
+                }
+              ]
+            },
+            {
+              "pearson_delta_mean": 0.43689942359924316,
+              "discrimination_mean": 0.6666666666666666,
+              "spearman_lfc_sig_mean": 0.7113121973960298,
+              "pr_auc_mean": 0.18439497552381615,
+              "de_overlap_mean": 0.24787402133967726,
+              "de_spearman_sig": -0.5,
+              "context_ratio": 0.4,
+              "n_context": 333,
+              "n_query": 179,
+              "per_perturbation": [
+                {
+                  "perturbation": "Panobinostat (LBH589)",
+                  "pearson_delta": 0.4509681761264801,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.7497327090914783,
+                  "pr_auc": 0.37337976857672683,
+                  "de_overlap": 0.46490218642117376,
+                  "n_significant_real": 2607,
+                  "n_significant_pred": 8160
+                },
+                {
+                  "perturbation": "Tacedinaline (CI994)",
+                  "pearson_delta": 0.294910728931427,
+                  "discrimination": 0.33333333333333337,
+                  "spearman_lfc_sig": 0.6406092210756203,
+                  "pr_auc": 0.15543954739327445,
+                  "de_overlap": 0.20625610948191594,
+                  "n_significant_real": 1023,
+                  "n_significant_pred": 8227
+                },
+                {
+                  "perturbation": "NVP-BSK805 2HCl",
+                  "pearson_delta": 0.5648192763328552,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": 0.7435946620209909,
+                  "pr_auc": 0.0243656106014471,
+                  "de_overlap": 0.07246376811594203,
+                  "n_significant_real": 69,
+                  "n_significant_pred": 8194
+                }
+              ]
+            }
+          ],
+          "icl_gain": 0.008318305015563965,
+          "dependence": {
+            "swapped": {
+              "pearson_delta_mean": 0.43697866797447205,
+              "discrimination_mean": 0.6666666666666666,
+              "spearman_lfc_sig_mean": 0.70716536349219,
+              "pr_auc_mean": 0.1817682941967906,
+              "de_overlap_mean": 0.24742032141680623,
+              "de_spearman_sig": 1.0,
+              "per_perturbation": [
+                {
+                  "perturbation": "Panobinostat (LBH589)",
+                  "pearson_delta": 0.4501139223575592,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.7468155546172109,
+                  "pr_auc": 0.36142413244282473,
+                  "de_overlap": 0.4645186037591101,
+                  "n_significant_real": 2607,
+                  "n_significant_pred": 8227,
+                  "profile_shift": 0.008149445056915283
+                },
+                {
+                  "perturbation": "Tacedinaline (CI994)",
+                  "pearson_delta": 0.29524633288383484,
+                  "discrimination": 0.33333333333333337,
+                  "spearman_lfc_sig": 0.6421631810913646,
+                  "pr_auc": 0.15800249506457795,
+                  "de_overlap": 0.20527859237536658,
+                  "n_significant_real": 1023,
+                  "n_significant_pred": 8194,
+                  "profile_shift": 0.007094681262969971
+                },
+                {
+                  "perturbation": "NVP-BSK805 2HCl",
+                  "pearson_delta": 0.5655757188796997,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": 0.7325173547679942,
+                  "pr_auc": 0.02587825508296918,
+                  "de_overlap": 0.07246376811594203,
+                  "n_significant_real": 69,
+                  "n_significant_pred": 8160,
+                  "profile_shift": 0.00818413496017456
+                }
+              ],
+              "profile_shift": 0.0078094204266866045
+            },
+            "shuffled": {
+              "pearson_delta_mean": 0.43810001015663147,
+              "discrimination_mean": 0.6666666666666666,
+              "spearman_lfc_sig_mean": 0.706711776532528,
+              "pr_auc_mean": 0.1831267062976548,
+              "de_overlap_mean": 0.24753580866990066,
+              "de_spearman_sig": 1.0,
+              "per_perturbation": [
+                {
+                  "perturbation": "Panobinostat (LBH589)",
+                  "pearson_delta": 0.45237311720848083,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.7493264327808626,
+                  "pr_auc": 0.3691039180934423,
+                  "de_overlap": 0.46682009973149213,
+                  "n_significant_real": 2607,
+                  "n_significant_pred": 8217,
+                  "profile_shift": 0.007182419300079346
+                },
+                {
+                  "perturbation": "Tacedinaline (CI994)",
+                  "pearson_delta": 0.29633599519729614,
+                  "discrimination": 0.33333333333333337,
+                  "spearman_lfc_sig": 0.6396433871345878,
+                  "pr_auc": 0.15525013554293282,
+                  "de_overlap": 0.20332355816226785,
+                  "n_significant_real": 1023,
+                  "n_significant_pred": 8196,
+                  "profile_shift": 0.007218480110168457
+                },
+                {
+                  "perturbation": "NVP-BSK805 2HCl",
+                  "pearson_delta": 0.5655909180641174,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": 0.7311655096821339,
+                  "pr_auc": 0.02502606525658923,
+                  "de_overlap": 0.07246376811594203,
+                  "n_significant_real": 69,
+                  "n_significant_pred": 8186,
+                  "profile_shift": 0.00696253776550293
+                }
+              ],
+              "profile_shift": 0.007121145725250244
+            },
+            "removed": {
+              "pearson_delta_mean": 0.43691596388816833,
+              "discrimination_mean": 0.6666666666666666,
+              "spearman_lfc_sig_mean": 0.7050246683790383,
+              "pr_auc_mean": 0.18202662045492624,
+              "de_overlap_mean": 0.2468263869723205,
+              "de_spearman_sig": null,
+              "per_perturbation": [
+                {
+                  "perturbation": "Panobinostat (LBH589)",
+                  "pearson_delta": 0.4507802426815033,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.7436298129238883,
+                  "pr_auc": 0.36520838500867203,
+                  "de_overlap": 0.4656693517453011,
+                  "n_significant_real": 2607,
+                  "n_significant_pred": 8137,
+                  "profile_shift": 0.008146107196807861
+                },
+                {
+                  "perturbation": "Tacedinaline (CI994)",
+                  "pearson_delta": 0.29516252875328064,
+                  "discrimination": 0.33333333333333337,
+                  "spearman_lfc_sig": 0.63504725761058,
+                  "pr_auc": 0.1559946943497729,
+                  "de_overlap": 0.20234604105571846,
+                  "n_significant_real": 1023,
+                  "n_significant_pred": 8137,
+                  "profile_shift": 0.007467925548553467
+                },
+                {
+                  "perturbation": "NVP-BSK805 2HCl",
+                  "pearson_delta": 0.5648051500320435,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": 0.7363969346026469,
+                  "pr_auc": 0.024876782006333815,
+                  "de_overlap": 0.07246376811594203,
+                  "n_significant_real": 69,
+                  "n_significant_pred": 8137,
+                  "profile_shift": 0.007522463798522949
+                }
+              ],
+              "profile_shift": 0.007712165514628093
+            }
+          },
+          "baseline_other_perturbations": {
+            "pearson_delta_mean": 0.5601722598075867,
+            "discrimination_mean": 0.3333333333333333,
+            "per_perturbation": [
+              {
+                "pearson_delta": 0.5476261377334595,
+                "discrimination": 0.33333333333333337
+              },
+              {
+                "pearson_delta": 0.47258687019348145,
+                "discrimination": 0.33333333333333337
+              },
+              {
+                "pearson_delta": 0.6603038311004639,
+                "discrimination": 0.33333333333333337
+              }
+            ]
+          }
+        },
+        "mean": {
+          "perturbation": {
+            "pearson_delta_mean": 0.376402884721756,
+            "discrimination_mean": 0.6666666666666666,
+            "spearman_lfc_sig_mean": 0.7096729080521794,
+            "pr_auc_mean": 0.07056239503339938,
+            "de_overlap_mean": 0.2332566347337239,
+            "de_spearman_sig": null,
+            "per_perturbation": [
+              {
+                "perturbation": "Panobinostat (LBH589)",
+                "pearson_delta": 0.3886459171772003,
+                "discrimination": 1.0,
+                "spearman_lfc_sig": 0.7501434201740009,
+                "pr_auc": 0.14984212272830638,
+                "de_overlap": 0.4376678174146529,
+                "n_significant_real": 2607,
+                "n_significant_pred": 14823
+              },
+              {
+                "perturbation": "Tacedinaline (CI994)",
+                "pearson_delta": 0.2529868185520172,
+                "discrimination": 0.33333333333333337,
+                "spearman_lfc_sig": 0.6401833054439914,
+                "pr_auc": 0.05891302655621732,
+                "de_overlap": 0.18963831867057673,
+                "n_significant_real": 1023,
+                "n_significant_pred": 14823
+              },
+              {
+                "perturbation": "NVP-BSK805 2HCl",
+                "pearson_delta": 0.4875759184360504,
+                "discrimination": 0.6666666666666667,
+                "spearman_lfc_sig": 0.738691998538546,
+                "pr_auc": 0.00293203581567445,
+                "de_overlap": 0.07246376811594203,
+                "n_significant_real": 69,
+                "n_significant_pred": 14823
+              }
+            ]
+          },
+          "icl": [
+            {
+              "pearson_delta_mean": 0.3667367398738861,
+              "discrimination_mean": 0.6666666666666666,
+              "spearman_lfc_sig_mean": 0.7055441789643234,
+              "pr_auc_mean": 0.07270026266086753,
+              "de_overlap_mean": 0.22655317354129648,
+              "de_spearman_sig": -0.8660254037844387,
+              "context_ratio": 0.05,
+              "n_context": 154,
+              "n_query": 358,
+              "per_perturbation": [
+                {
+                  "perturbation": "Panobinostat (LBH589)",
+                  "pearson_delta": 0.37932488322257996,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.7450609693309609,
+                  "pr_auc": 0.15424736482093745,
+                  "de_overlap": 0.43498273878020716,
+                  "n_significant_real": 2607,
+                  "n_significant_pred": 14850
+                },
+                {
+                  "perturbation": "Tacedinaline (CI994)",
+                  "pearson_delta": 0.24618911743164062,
+                  "discrimination": 0.33333333333333337,
+                  "spearman_lfc_sig": 0.634889068475418,
+                  "pr_auc": 0.06067980061213436,
+                  "de_overlap": 0.18670576735092864,
+                  "n_significant_real": 1023,
+                  "n_significant_pred": 14851
+                },
+                {
+                  "perturbation": "NVP-BSK805 2HCl",
+                  "pearson_delta": 0.4746960997581482,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": 0.7366824990865912,
+                  "pr_auc": 0.0031736225495307396,
+                  "de_overlap": 0.057971014492753624,
+                  "n_significant_real": 69,
+                  "n_significant_pred": 14851
+                }
+              ]
+            },
+            {
+              "pearson_delta_mean": 0.3672429621219635,
+              "discrimination_mean": 0.6666666666666666,
+              "spearman_lfc_sig_mean": 0.7057483314612124,
+              "pr_auc_mean": 0.07197891980743025,
+              "de_overlap_mean": 0.23086027423201425,
+              "de_spearman_sig": 0.8660254037844387,
+              "context_ratio": 0.2,
+              "n_context": 231,
+              "n_query": 281,
+              "per_perturbation": [
+                {
+                  "perturbation": "Panobinostat (LBH589)",
+                  "pearson_delta": 0.37956443428993225,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.7451987120805161,
+                  "pr_auc": 0.1526404686277512,
+                  "de_overlap": 0.43536632144227083,
+                  "n_significant_real": 2607,
+                  "n_significant_pred": 14847
+                },
+                {
+                  "perturbation": "Tacedinaline (CI994)",
+                  "pearson_delta": 0.24658575654029846,
+                  "discrimination": 0.33333333333333337,
+                  "spearman_lfc_sig": 0.6351445650944985,
+                  "pr_auc": 0.0603044127714161,
+                  "de_overlap": 0.18475073313782991,
+                  "n_significant_real": 1023,
+                  "n_significant_pred": 14847
+                },
+                {
+                  "perturbation": "NVP-BSK805 2HCl",
+                  "pearson_delta": 0.4755786657333374,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": 0.7369017172086227,
+                  "pr_auc": 0.0029918780231234362,
+                  "de_overlap": 0.07246376811594203,
+                  "n_significant_real": 69,
+                  "n_significant_pred": 14846
+                }
+              ]
+            },
+            {
+              "pearson_delta_mean": 0.376402884721756,
+              "discrimination_mean": 0.6666666666666666,
+              "spearman_lfc_sig_mean": 0.7096729080521794,
+              "pr_auc_mean": 0.07056239503339938,
+              "de_overlap_mean": 0.2332566347337239,
+              "de_spearman_sig": null,
+              "context_ratio": 0.4,
+              "n_context": 333,
+              "n_query": 179,
+              "per_perturbation": [
+                {
+                  "perturbation": "Panobinostat (LBH589)",
+                  "pearson_delta": 0.3886459171772003,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.7501434201740009,
+                  "pr_auc": 0.14984212272830638,
+                  "de_overlap": 0.4376678174146529,
+                  "n_significant_real": 2607,
+                  "n_significant_pred": 14823
+                },
+                {
+                  "perturbation": "Tacedinaline (CI994)",
+                  "pearson_delta": 0.2529868185520172,
+                  "discrimination": 0.33333333333333337,
+                  "spearman_lfc_sig": 0.6401833054439914,
+                  "pr_auc": 0.05891302655621732,
+                  "de_overlap": 0.18963831867057673,
+                  "n_significant_real": 1023,
+                  "n_significant_pred": 14823
+                },
+                {
+                  "perturbation": "NVP-BSK805 2HCl",
+                  "pearson_delta": 0.4875759184360504,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": 0.738691998538546,
+                  "pr_auc": 0.00293203581567445,
+                  "de_overlap": 0.07246376811594203,
+                  "n_significant_real": 69,
+                  "n_significant_pred": 14823
+                }
+              ]
+            }
+          ],
+          "icl_gain": 0.009666144847869873,
+          "dependence": {
+            "swapped": {
+              "pearson_delta_mean": 0.3765803873538971,
+              "discrimination_mean": 0.6666666666666666,
+              "spearman_lfc_sig_mean": 0.7088015083369514,
+              "pr_auc_mean": 0.07059452404780228,
+              "de_overlap_mean": 0.23314114748062942,
+              "de_spearman_sig": null,
+              "per_perturbation": [
+                {
+                  "perturbation": "Panobinostat (LBH589)",
+                  "pearson_delta": 0.3897915482521057,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.7485453002550843,
+                  "pr_auc": 0.14993831166196064,
+                  "de_overlap": 0.43536632144227083,
+                  "n_significant_real": 2607,
+                  "n_significant_pred": 14823,
+                  "profile_shift": 0.0010835528373718262
+                },
+                {
+                  "perturbation": "Tacedinaline (CI994)",
+                  "pearson_delta": 0.25325754284858704,
+                  "discrimination": 0.33333333333333337,
+                  "spearman_lfc_sig": 0.6415786255595695,
+                  "pr_auc": 0.058913017318730096,
+                  "de_overlap": 0.19159335288367546,
+                  "n_significant_real": 1023,
+                  "n_significant_pred": 14823,
+                  "profile_shift": 0.0002409815788269043
+                },
+                {
+                  "perturbation": "NVP-BSK805 2HCl",
+                  "pearson_delta": 0.4866921305656433,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": 0.7362805991962004,
+                  "pr_auc": 0.002932243162716095,
+                  "de_overlap": 0.07246376811594203,
+                  "n_significant_real": 69,
+                  "n_significant_pred": 14823,
+                  "profile_shift": 0.0009610652923583984
+                }
+              ],
+              "profile_shift": 0.000761866569519043
+            },
+            "shuffled": {
+              "pearson_delta_mean": 0.37639960646629333,
+              "discrimination_mean": 0.6666666666666666,
+              "spearman_lfc_sig_mean": 0.7102210987488666,
+              "pr_auc_mean": 0.07056237131962877,
+              "de_overlap_mean": 0.23345461288188576,
+              "de_spearman_sig": null,
+              "per_perturbation": [
+                {
+                  "perturbation": "Panobinostat (LBH589)",
+                  "pearson_delta": 0.388666033744812,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.7502094991868745,
+                  "pr_auc": 0.14984207699674087,
+                  "de_overlap": 0.4372842347525892,
+                  "n_significant_real": 2607,
+                  "n_significant_pred": 14823,
+                  "profile_shift": 2.7000904083251953e-05
+                },
+                {
+                  "perturbation": "Tacedinaline (CI994)",
+                  "pearson_delta": 0.25287723541259766,
+                  "discrimination": 0.33333333333333337,
+                  "spearman_lfc_sig": 0.6397157627155527,
+                  "pr_auc": 0.058913004549861044,
+                  "de_overlap": 0.1906158357771261,
+                  "n_significant_real": 1023,
+                  "n_significant_pred": 14823,
+                  "profile_shift": 3.159046173095703e-05
+                },
+                {
+                  "perturbation": "NVP-BSK805 2HCl",
+                  "pearson_delta": 0.4876555800437927,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": 0.7407380343441725,
+                  "pr_auc": 0.002932032412284384,
+                  "de_overlap": 0.07246376811594203,
+                  "n_significant_real": 69,
+                  "n_significant_pred": 14823,
+                  "profile_shift": 4.51207160949707e-05
+                }
+              ],
+              "profile_shift": 3.457069396972656e-05
+            },
+            "removed": {
+              "pearson_delta_mean": 0.37696313858032227,
+              "discrimination_mean": 0.6666666666666666,
+              "spearman_lfc_sig_mean": 0.7097205709388007,
+              "pr_auc_mean": 0.07059434443876429,
+              "de_overlap_mean": 0.23352473014269312,
+              "de_spearman_sig": null,
+              "per_perturbation": [
+                {
+                  "perturbation": "Panobinostat (LBH589)",
+                  "pearson_delta": 0.3898896276950836,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.7495190184557826,
+                  "pr_auc": 0.14993814669127056,
+                  "de_overlap": 0.43651706942846186,
+                  "n_significant_real": 2607,
+                  "n_significant_pred": 14823,
+                  "profile_shift": 0.0008460283279418945
+                },
+                {
+                  "perturbation": "Tacedinaline (CI994)",
+                  "pearson_delta": 0.25334951281547546,
+                  "discrimination": 0.33333333333333337,
+                  "spearman_lfc_sig": 0.6417544956028555,
+                  "pr_auc": 0.05891280737707165,
+                  "de_overlap": 0.19159335288367546,
+                  "n_significant_real": 1023,
+                  "n_significant_pred": 14823,
+                  "profile_shift": 0.00026726722717285156
+                },
+                {
+                  "perturbation": "NVP-BSK805 2HCl",
+                  "pearson_delta": 0.4876502454280853,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": 0.737888198757764,
+                  "pr_auc": 0.0029320792479506715,
+                  "de_overlap": 0.07246376811594203,
+                  "n_significant_real": 69,
+                  "n_significant_pred": 14823,
+                  "profile_shift": 0.0001207590103149414
+                }
+              ],
+              "profile_shift": 0.0004113515218098958
+            }
+          },
+          "baseline_other_perturbations": {
+            "pearson_delta_mean": 0.5601722598075867,
+            "discrimination_mean": 0.3333333333333333,
+            "per_perturbation": [
+              {
+                "pearson_delta": 0.5476261377334595,
+                "discrimination": 0.33333333333333337
+              },
+              {
+                "pearson_delta": 0.47258687019348145,
+                "discrimination": 0.33333333333333337
+              },
+              {
+                "pearson_delta": 0.6603038311004639,
+                "discrimination": 0.33333333333333337
+              }
+            ]
+          }
+        },
+        "context": {
+          "perturbation": {
+            "pearson_delta_mean": 0.883354814078987,
+            "discrimination_mean": 1.0,
+            "spearman_lfc_sig_mean": 0.8727736647771089,
+            "pr_auc_mean": 0.5553346495379624,
+            "de_overlap_mean": 0.5322323309434286,
+            "de_spearman_sig": 1.0,
+            "per_perturbation": [
+              {
+                "perturbation": "Panobinostat (LBH589)",
+                "pearson_delta": 0.9821372035132783,
+                "discrimination": 1.0,
+                "spearman_lfc_sig": 0.9826504336523331,
+                "pr_auc": 0.869984091993,
+                "de_overlap": 0.7679324894514767,
+                "n_significant_real": 2607,
+                "n_significant_pred": 2892
+              },
+              {
+                "perturbation": "Tacedinaline (CI994)",
+                "pearson_delta": 0.9013671579803912,
+                "discrimination": 1.0,
+                "spearman_lfc_sig": 0.9629266805182338,
+                "pr_auc": 0.5539447559673778,
+                "de_overlap": 0.4809384164222874,
+                "n_significant_real": 1023,
+                "n_significant_pred": 1986
+              },
+              {
+                "perturbation": "NVP-BSK805 2HCl",
+                "pearson_delta": 0.7665600807432912,
+                "discrimination": 1.0,
+                "spearman_lfc_sig": 0.6727438801607599,
+                "pr_auc": 0.24207510065350937,
+                "de_overlap": 0.34782608695652173,
+                "n_significant_real": 69,
+                "n_significant_pred": 206
+              }
+            ]
+          },
+          "icl": [
+            {
+              "pearson_delta_mean": 0.8713868342819598,
+              "discrimination_mean": 1.0,
+              "spearman_lfc_sig_mean": 0.8308684016718404,
+              "pr_auc_mean": 0.5366185233091351,
+              "de_overlap_mean": 0.5315352828801087,
+              "de_spearman_sig": 1.0,
+              "context_ratio": 0.05,
+              "n_context": 154,
+              "n_query": 358,
+              "per_perturbation": [
+                {
+                  "perturbation": "Panobinostat (LBH589)",
+                  "pearson_delta": 0.9803528930329748,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.9802866271036235,
+                  "pr_auc": 0.8491352336323394,
+                  "de_overlap": 0.7345607978519371,
+                  "n_significant_real": 2607,
+                  "n_significant_pred": 4095
+                },
+                {
+                  "perturbation": "Tacedinaline (CI994)",
+                  "pearson_delta": 0.9047719266455317,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.9582447744774801,
+                  "pr_auc": 0.5539156352725694,
+                  "de_overlap": 0.512218963831867,
+                  "n_significant_real": 1023,
+                  "n_significant_pred": 2693
+                },
+                {
+                  "perturbation": "NVP-BSK805 2HCl",
+                  "pearson_delta": 0.7290356831673729,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.5540738034344173,
+                  "pr_auc": 0.20680470102249654,
+                  "de_overlap": 0.34782608695652173,
+                  "n_significant_real": 69,
+                  "n_significant_pred": 809
+                }
+              ]
+            },
+            {
+              "pearson_delta_mean": 0.8925625153180919,
+              "discrimination_mean": 1.0,
+              "spearman_lfc_sig_mean": 0.87197660973791,
+              "pr_auc_mean": 0.5522177213805314,
+              "de_overlap_mean": 0.5204515551595993,
+              "de_spearman_sig": 1.0,
+              "context_ratio": 0.2,
+              "n_context": 231,
+              "n_query": 281,
+              "per_perturbation": [
+                {
+                  "perturbation": "Panobinostat (LBH589)",
+                  "pearson_delta": 0.9828521474152585,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.983714653943685,
+                  "pr_auc": 0.8702080593943309,
+                  "de_overlap": 0.744150364403529,
+                  "n_significant_real": 2607,
+                  "n_significant_pred": 3712
+                },
+                {
+                  "perturbation": "Tacedinaline (CI994)",
+                  "pearson_delta": 0.9065886677979593,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.9665228113679626,
+                  "pr_auc": 0.5562794630810854,
+                  "de_overlap": 0.4838709677419355,
+                  "n_significant_real": 1023,
+                  "n_significant_pred": 2710
+                },
+                {
+                  "perturbation": "NVP-BSK805 2HCl",
+                  "pearson_delta": 0.7882467307410578,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.6656923639020826,
+                  "pr_auc": 0.23016564166617764,
+                  "de_overlap": 0.3333333333333333,
+                  "n_significant_real": 69,
+                  "n_significant_pred": 567
+                }
+              ]
+            },
+            {
+              "pearson_delta_mean": 0.883354814078987,
+              "discrimination_mean": 1.0,
+              "spearman_lfc_sig_mean": 0.8727736647771089,
+              "pr_auc_mean": 0.5553346495379624,
+              "de_overlap_mean": 0.5322323309434286,
+              "de_spearman_sig": 1.0,
+              "context_ratio": 0.4,
+              "n_context": 333,
+              "n_query": 179,
+              "per_perturbation": [
+                {
+                  "perturbation": "Panobinostat (LBH589)",
+                  "pearson_delta": 0.9821372035132783,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.9826504336523331,
+                  "pr_auc": 0.869984091993,
+                  "de_overlap": 0.7679324894514767,
+                  "n_significant_real": 2607,
+                  "n_significant_pred": 2892
+                },
+                {
+                  "perturbation": "Tacedinaline (CI994)",
+                  "pearson_delta": 0.9013671579803912,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.9629266805182338,
+                  "pr_auc": 0.5539447559673778,
+                  "de_overlap": 0.4809384164222874,
+                  "n_significant_real": 1023,
+                  "n_significant_pred": 1986
+                },
+                {
+                  "perturbation": "NVP-BSK805 2HCl",
+                  "pearson_delta": 0.7665600807432912,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.6727438801607599,
+                  "pr_auc": 0.24207510065350937,
+                  "de_overlap": 0.34782608695652173,
+                  "n_significant_real": 69,
+                  "n_significant_pred": 206
+                }
+              ]
+            }
+          ],
+          "icl_gain": 0.011967979797027128,
+          "dependence": {
+            "swapped": {
+              "pearson_delta_mean": 0.5381357152949134,
+              "discrimination_mean": 0.5555555555555556,
+              "spearman_lfc_sig_mean": 0.6262804942864842,
+              "pr_auc_mean": 0.2618172954393602,
+              "de_overlap_mean": 0.21001805295305745,
+              "de_spearman_sig": -0.5,
+              "per_perturbation": [
+                {
+                  "perturbation": "Panobinostat (LBH589)",
+                  "pearson_delta": 0.5148400449020916,
+                  "discrimination": 0.33333333333333337,
+                  "spearman_lfc_sig": 0.6408738459331552,
+                  "pr_auc": 0.49746877460421046,
+                  "de_overlap": 0.4173379363252781,
+                  "n_significant_real": 2607,
+                  "n_significant_pred": 1986,
+                  "profile_shift": 0.1921996861576023
+                },
+                {
+                  "perturbation": "Tacedinaline (CI994)",
+                  "pearson_delta": 0.48388899576191463,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": 0.6123556530022931,
+                  "pr_auc": 0.24268938533264506,
+                  "de_overlap": 0.0967741935483871,
+                  "n_significant_real": 1023,
+                  "n_significant_pred": 206,
+                  "profile_shift": 0.040396430409543105
+                },
+                {
+                  "perturbation": "NVP-BSK805 2HCl",
+                  "pearson_delta": 0.6156781052207341,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": 0.6256119839240045,
+                  "pr_auc": 0.04529372638122516,
+                  "de_overlap": 0.11594202898550725,
+                  "n_significant_real": 69,
+                  "n_significant_pred": 2892,
+                  "profile_shift": 0.18337440323879772
+                }
+              ],
+              "profile_shift": 0.13865683993531439
+            },
+            "shuffled": {
+              "pearson_delta_mean": 0.8833415244129057,
+              "discrimination_mean": 1.0,
+              "spearman_lfc_sig_mean": 0.8725403102441512,
+              "pr_auc_mean": 0.5500250783235439,
+              "de_overlap_mean": 0.5285067910629364,
+              "de_spearman_sig": 1.0,
+              "per_perturbation": [
+                {
+                  "perturbation": "Panobinostat (LBH589)",
+                  "pearson_delta": 0.9821350020722914,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.982657598095842,
+                  "pr_auc": 0.8702587930375376,
+                  "de_overlap": 0.7683160721135405,
+                  "n_significant_real": 2607,
+                  "n_significant_pred": 2900,
+                  "profile_shift": 4.6895979799455034e-07
+                },
+                {
+                  "perturbation": "Tacedinaline (CI994)",
+                  "pearson_delta": 0.9013064369409397,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.9629501795492897,
+                  "pr_auc": 0.5509440605105004,
+                  "de_overlap": 0.4838709677419355,
+                  "n_significant_real": 1023,
+                  "n_significant_pred": 1939,
+                  "profile_shift": 7.474895145076488e-07
+                },
+                {
+                  "perturbation": "NVP-BSK805 2HCl",
+                  "pearson_delta": 0.7665831342254862,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.672013153087322,
+                  "pr_auc": 0.22887238142259342,
+                  "de_overlap": 0.3333333333333333,
+                  "n_significant_real": 69,
+                  "n_significant_pred": 199,
+                  "profile_shift": 8.955038137692384e-07
+                }
+              ],
+              "profile_shift": 7.039843754238125e-07
+            },
+            "removed": {
+              "pearson_delta_mean": 0.519061209886222,
+              "discrimination_mean": 0.6666666666666666,
+              "spearman_lfc_sig_mean": 0.4611490354185453,
+              "pr_auc_mean": 0.1940415627319323,
+              "de_overlap_mean": 0.021529226972442483,
+              "de_spearman_sig": null,
+              "per_perturbation": [
+                {
+                  "perturbation": "Panobinostat (LBH589)",
+                  "pearson_delta": 0.5021542322305258,
+                  "discrimination": 0.33333333333333337,
+                  "spearman_lfc_sig": 0.4723064512872741,
+                  "pr_auc": 0.3465695637552165,
+                  "de_overlap": 0.010356731875719217,
+                  "n_significant_real": 2607,
+                  "n_significant_pred": 31,
+                  "profile_shift": 0.1868605477654981
+                },
+                {
+                  "perturbation": "Tacedinaline (CI994)",
+                  "pearson_delta": 0.36411641467922956,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": 0.41808256216602363,
+                  "pr_auc": 0.14158202798220276,
+                  "de_overlap": 0.010752688172043012,
+                  "n_significant_real": 1023,
+                  "n_significant_pred": 31,
+                  "profile_shift": 0.0473172633630391
+                },
+                {
+                  "perturbation": "NVP-BSK805 2HCl",
+                  "pearson_delta": 0.6909129827489103,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.4930580928023383,
+                  "pr_auc": 0.09397309645837762,
+                  "de_overlap": 0.043478260869565216,
+                  "n_significant_real": 69,
+                  "n_significant_pred": 31,
+                  "profile_shift": 0.014224985361755427
+                }
+              ],
+              "profile_shift": 0.08280093216343087
+            }
+          },
+          "baseline_other_perturbations": {
+            "pearson_delta_mean": 0.5601722598075867,
+            "discrimination_mean": 0.3333333333333333,
+            "per_perturbation": [
+              {
+                "pearson_delta": 0.5476261377334595,
+                "discrimination": 0.33333333333333337
+              },
+              {
+                "pearson_delta": 0.47258687019348145,
+                "discrimination": 0.33333333333333337
+              },
+              {
+                "pearson_delta": 0.6603038311004639,
+                "discrimination": 0.33333333333333337
+              }
+            ]
+          }
+        },
+        "context_prior": {
+          "perturbation": {
+            "pearson_delta_mean": 0.8833719703997452,
+            "discrimination_mean": 1.0,
+            "spearman_lfc_sig_mean": 0.8714145821460422,
+            "pr_auc_mean": 0.5771537924626979,
+            "de_overlap_mean": 0.4866894664327512,
+            "de_spearman_sig": 1.0,
+            "per_perturbation": [
+              {
+                "perturbation": "Panobinostat (LBH589)",
+                "pearson_delta": 0.9821754197383831,
+                "discrimination": 1.0,
+                "spearman_lfc_sig": 0.9826404856369096,
+                "pr_auc": 0.8859765647904445,
+                "de_overlap": 0.7871116225546605,
+                "n_significant_real": 2607,
+                "n_significant_pred": 2777
+              },
+              {
+                "perturbation": "Tacedinaline (CI994)",
+                "pearson_delta": 0.9012172928891024,
+                "discrimination": 1.0,
+                "spearman_lfc_sig": 0.9629514522517099,
+                "pr_auc": 0.6376375648367546,
+                "de_overlap": 0.5425219941348973,
+                "n_significant_real": 1023,
+                "n_significant_pred": 1509
+              },
+              {
+                "perturbation": "NVP-BSK805 2HCl",
+                "pearson_delta": 0.7667231985717504,
+                "discrimination": 1.0,
+                "spearman_lfc_sig": 0.6686518085495068,
+                "pr_auc": 0.20784724776089478,
+                "de_overlap": 0.13043478260869565,
+                "n_significant_real": 69,
+                "n_significant_pred": 22
+              }
+            ]
+          },
+          "icl": [
+            {
+              "pearson_delta_mean": 0.8713289240795913,
+              "discrimination_mean": 1.0,
+              "spearman_lfc_sig_mean": 0.8303288683880812,
+              "pr_auc_mean": 0.5426688410229951,
+              "de_overlap_mean": 0.5356845749020017,
+              "de_spearman_sig": 1.0,
+              "context_ratio": 0.05,
+              "n_context": 154,
+              "n_query": 358,
+              "per_perturbation": [
+                {
+                  "perturbation": "Panobinostat (LBH589)",
+                  "pearson_delta": 0.9803625487984247,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.980249236911567,
+                  "pr_auc": 0.8647364874842621,
+                  "de_overlap": 0.7479861910241657,
+                  "n_significant_real": 2607,
+                  "n_significant_pred": 3918
+                },
+                {
+                  "perturbation": "Tacedinaline (CI994)",
+                  "pearson_delta": 0.9045696510065471,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.9582346280261513,
+                  "pr_auc": 0.5994812791122555,
+                  "de_overlap": 0.5112414467253177,
+                  "n_significant_real": 1023,
+                  "n_significant_pred": 2771
+                },
+                {
+                  "perturbation": "NVP-BSK805 2HCl",
+                  "pearson_delta": 0.7290545724338021,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.5525027402265255,
+                  "pr_auc": 0.16378875647246766,
+                  "de_overlap": 0.34782608695652173,
+                  "n_significant_real": 69,
+                  "n_significant_pred": 310
+                }
+              ]
+            },
+            {
+              "pearson_delta_mean": 0.8925805177960564,
+              "discrimination_mean": 1.0,
+              "spearman_lfc_sig_mean": 0.8723677645933149,
+              "pr_auc_mean": 0.5804442831067201,
+              "de_overlap_mean": 0.5318465963449719,
+              "de_spearman_sig": 1.0,
+              "context_ratio": 0.2,
+              "n_context": 231,
+              "n_query": 281,
+              "per_perturbation": [
+                {
+                  "perturbation": "Panobinostat (LBH589)",
+                  "pearson_delta": 0.9828779148567793,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.9837337314940086,
+                  "pr_auc": 0.8860607262417844,
+                  "de_overlap": 0.7644802454929037,
+                  "n_significant_real": 2607,
+                  "n_significant_pred": 3516
+                },
+                {
+                  "perturbation": "Tacedinaline (CI994)",
+                  "pearson_delta": 0.9064891574767413,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.9665811077736963,
+                  "pr_auc": 0.6339746539134772,
+                  "de_overlap": 0.512218963831867,
+                  "n_significant_real": 1023,
+                  "n_significant_pred": 2318
+                },
+                {
+                  "perturbation": "NVP-BSK805 2HCl",
+                  "pearson_delta": 0.7883744810546486,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.6667884545122397,
+                  "pr_auc": 0.22129746916489898,
+                  "de_overlap": 0.3188405797101449,
+                  "n_significant_real": 69,
+                  "n_significant_pred": 121
+                }
+              ]
+            },
+            {
+              "pearson_delta_mean": 0.8833719703997452,
+              "discrimination_mean": 1.0,
+              "spearman_lfc_sig_mean": 0.8714145821460422,
+              "pr_auc_mean": 0.5771537924626979,
+              "de_overlap_mean": 0.4866894664327512,
+              "de_spearman_sig": 1.0,
+              "context_ratio": 0.4,
+              "n_context": 333,
+              "n_query": 179,
+              "per_perturbation": [
+                {
+                  "perturbation": "Panobinostat (LBH589)",
+                  "pearson_delta": 0.9821754197383831,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.9826404856369096,
+                  "pr_auc": 0.8859765647904445,
+                  "de_overlap": 0.7871116225546605,
+                  "n_significant_real": 2607,
+                  "n_significant_pred": 2777
+                },
+                {
+                  "perturbation": "Tacedinaline (CI994)",
+                  "pearson_delta": 0.9012172928891024,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.9629514522517099,
+                  "pr_auc": 0.6376375648367546,
+                  "de_overlap": 0.5425219941348973,
+                  "n_significant_real": 1023,
+                  "n_significant_pred": 1509
+                },
+                {
+                  "perturbation": "NVP-BSK805 2HCl",
+                  "pearson_delta": 0.7667231985717504,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.6686518085495068,
+                  "pr_auc": 0.20784724776089478,
+                  "de_overlap": 0.13043478260869565,
+                  "n_significant_real": 69,
+                  "n_significant_pred": 22
+                }
+              ]
+            }
+          ],
+          "icl_gain": 0.01204304632015396,
+          "dependence": {
+            "swapped": {
+              "pearson_delta_mean": 0.5381403836335036,
+              "discrimination_mean": 0.5555555555555556,
+              "spearman_lfc_sig_mean": 0.6266648860801628,
+              "pr_auc_mean": 0.2390051917105442,
+              "de_overlap_mean": 0.15168049196135194,
+              "de_spearman_sig": -0.5,
+              "per_perturbation": [
+                {
+                  "perturbation": "Panobinostat (LBH589)",
+                  "pearson_delta": 0.5148786378431335,
+                  "discrimination": 0.33333333333333337,
+                  "spearman_lfc_sig": 0.6408875069559664,
+                  "pr_auc": 0.47161595283777324,
+                  "de_overlap": 0.32834675872650554,
+                  "n_significant_real": 2607,
+                  "n_significant_pred": 1509,
+                  "profile_shift": 0.19223023786444382
+                },
+                {
+                  "perturbation": "Tacedinaline (CI994)",
+                  "pearson_delta": 0.4836931589234413,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": 0.6120702495673129,
+                  "pr_auc": 0.20490560406852604,
+                  "de_overlap": 0.010752688172043012,
+                  "n_significant_real": 1023,
+                  "n_significant_pred": 22,
+                  "profile_shift": 0.040393329436521186
+                },
+                {
+                  "perturbation": "NVP-BSK805 2HCl",
+                  "pearson_delta": 0.6158493541339362,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": 0.6270369017172087,
+                  "pr_auc": 0.040494018225333335,
+                  "de_overlap": 0.11594202898550725,
+                  "n_significant_real": 69,
+                  "n_significant_pred": 2777,
+                  "profile_shift": 0.18341797788627723
+                }
+              ],
+              "profile_shift": 0.13868051506241408
+            },
+            "shuffled": {
+              "pearson_delta_mean": 0.8833719703997452,
+              "discrimination_mean": 1.0,
+              "spearman_lfc_sig_mean": 0.8714145821460422,
+              "pr_auc_mean": 0.5771537924626979,
+              "de_overlap_mean": 0.4866894664327512,
+              "de_spearman_sig": 1.0,
+              "per_perturbation": [
+                {
+                  "perturbation": "Panobinostat (LBH589)",
+                  "pearson_delta": 0.9821754197383831,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.9826404856369096,
+                  "pr_auc": 0.8859765647904445,
+                  "de_overlap": 0.7871116225546605,
+                  "n_significant_real": 2607,
+                  "n_significant_pred": 2777,
+                  "profile_shift": 1.1102230246251565e-16
+                },
+                {
+                  "perturbation": "Tacedinaline (CI994)",
+                  "pearson_delta": 0.9012172928891024,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.9629514522517099,
+                  "pr_auc": 0.6376375648367546,
+                  "de_overlap": 0.5425219941348973,
+                  "n_significant_real": 1023,
+                  "n_significant_pred": 1509,
+                  "profile_shift": -2.220446049250313e-16
+                },
+                {
+                  "perturbation": "NVP-BSK805 2HCl",
+                  "pearson_delta": 0.7667231985717504,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.6686518085495068,
+                  "pr_auc": 0.20784724776089478,
+                  "de_overlap": 0.13043478260869565,
+                  "n_significant_real": 69,
+                  "n_significant_pred": 22,
+                  "profile_shift": -2.220446049250313e-16
+                }
+              ],
+              "profile_shift": -1.1102230246251565e-16
+            },
+            "removed": {
+              "pearson_delta_mean": 0.519025862785477,
+              "discrimination_mean": 0.6666666666666666,
+              "spearman_lfc_sig_mean": 0.4616651459684058,
+              "pr_auc_mean": 0.08213429256594725,
+              "de_overlap_mean": 0.0,
+              "de_spearman_sig": null,
+              "per_perturbation": [
+                {
+                  "perturbation": "Panobinostat (LBH589)",
+                  "pearson_delta": 0.5022323825019928,
+                  "discrimination": 0.33333333333333337,
+                  "spearman_lfc_sig": 0.47241477744221705,
+                  "pr_auc": 0.17366107114308554,
+                  "de_overlap": 0.0,
+                  "n_significant_real": 2607,
+                  "n_significant_pred": 0,
+                  "profile_shift": 0.18692896859814068
+                },
+                {
+                  "perturbation": "Tacedinaline (CI994)",
+                  "pearson_delta": 0.36387359853330536,
+                  "discrimination": 0.6666666666666667,
+                  "spearman_lfc_sig": 0.418828376940896,
+                  "pr_auc": 0.06814548361310951,
+                  "de_overlap": 0.0,
+                  "n_significant_real": 1023,
+                  "n_significant_pred": 0,
+                  "profile_shift": 0.04729740954750117
+                },
+                {
+                  "perturbation": "NVP-BSK805 2HCl",
+                  "pearson_delta": 0.6909716073211332,
+                  "discrimination": 1.0,
+                  "spearman_lfc_sig": 0.4937522835221045,
+                  "pr_auc": 0.004596322941646682,
+                  "de_overlap": 0.0,
+                  "n_significant_real": 69,
+                  "n_significant_pred": 0,
+                  "profile_shift": 0.014224723959825436
+                }
+              ],
+              "profile_shift": 0.08281703403515576
+            }
+          },
+          "baseline_other_perturbations": {
+            "pearson_delta_mean": 0.5601722598075867,
+            "discrimination_mean": 0.3333333333333333,
+            "per_perturbation": [
+              {
+                "pearson_delta": 0.5476261377334595,
+                "discrimination": 0.33333333333333337
+              },
+              {
+                "pearson_delta": 0.47258687019348145,
+                "discrimination": 0.33333333333333337
+              },
+              {
+                "pearson_delta": 0.6603038311004639,
+                "discrimination": 0.33333333333333337
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "existing_generations": [
+    {
+      "name": "cortical_organoid",
+      "files": [
+        "23days.h5ad",
+        "5month.h5ad"
+      ],
+      "n_cells": 179,
+      "mean_profile_shift": 0.05612301826477051,
+      "pairwise_profile_shift": {
+        "23days__5month": 0.05612301826477051
+      }
+    },
+    {
+      "name": "sciplex_previous_run",
+      "files": [
+        "GSK_J1.h5ad",
+        "Ki8751.h5ad",
+        "Tranylcypromine_2-PCPA_HCl.h5ad",
+        "control.h5ad"
+      ],
+      "n_cells": 179,
+      "mean_profile_shift": 0.008196612199147543,
+      "pairwise_profile_shift": {
+        "GSK_J1__Ki8751": 0.007789134979248047,
+        "GSK_J1__Tranylcypromine_2-PCPA_HCl": 0.008409678936004639,
+        "GSK_J1__control": 0.008216261863708496,
+        "Ki8751__Tranylcypromine_2-PCPA_HCl": 0.008186876773834229,
+        "Ki8751__control": 0.008262932300567627,
+        "Tranylcypromine_2-PCPA_HCl__control": 0.008314788341522217
+      }
+    }
+  ],
+  "negative_prediction_entries": 0
+}
