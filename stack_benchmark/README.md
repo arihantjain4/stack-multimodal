@@ -2,7 +2,7 @@
 
 Scores a STACK checkpoint, lines saved runs up, and can train a small CPU adapter on the frozen weights. `src/stack` is unchanged. The baseline run on `main` scores one seeded draw and does not train. This branch adds three more readouts of the same window, a second cohort, and the 200-step adapter.
 
-The perturbation numbers are the six metrics in Tahoe's [Rhaister](https://huggingface.co/tahoebio/Rhaister) `rhaister/state_metrics.py`, the State paper set (Adduri et al. 2025, Figure 2). The context numbers ask whether the prediction depends on the cells in the window.
+The perturbation numbers are the six metrics in Tahoe's [Rhaister](https://huggingface.co/tahoebio/Rhaister) `rhaister/state_metrics.py`, the State paper set (Adduri et al. 2025, Figure 2): `pearson_delta_mean`, `discrimination_mean`, `spearman_lfc_sig_mean`, `pr_auc_mean`, `de_overlap_mean`, `de_spearman_sig`. Deltas are mean log1p(counts), treated minus the same control cells. The context numbers ask whether the prediction depends on the cells in the window. `icl_gain` is headline Pearson minus Pearson at the first context ratio. `swapped`, `shuffled`, and `removed` are `1 - cosine` of the mean log1p profiles. `existing_generations` scores saved generation folders the same way, as a context shift only.
 
 ```bash
 python -m stack_benchmark run
@@ -51,7 +51,7 @@ Two generation folders already in the repo, scored only as a context shift (same
 
 ## Frozen checkpoint, four readouts
 
-`results/20261130T145951-0500.json`. Sample on the three HDACs matches the baseline draw (0.491 against 0.490), so the comparison is the same cells.
+`results/20261130T145951-0500.json`, adapter unset. Sample on the three HDACs matches the baseline draw (0.491 against 0.490), so the comparison is the same cells. Do not quote `results/20261130T144912-0500.json` for this table. That earlier file uses a different diverse cohort (A549, 72 h, (+)-JQ1, Mocetinostat, Decitabine) and its HDAC context readout is 0.822, not 0.978.
 
 | Cohort | Readout | Pearson delta | Baseline | Split-half | PR-AUC | DE overlap | Removed shift |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -100,4 +100,4 @@ The loss is a negative-binomial likelihood on held-out treated cells, a log1p-de
 | Panobinostat / Tacedinaline / NVP-BSK805 | mean | 0.376 | 0.510 | 0.560 | ~0 |
 | Panobinostat / Tacedinaline / NVP-BSK805 | context_prior | 0.883 | 0.883 | 0.560 | 0.083 |
 
-The draw moves toward the real expression change on both cohorts, and swapping or removing context moves it about three times as far. On the diverse cohort the draw, 0.574, is just above the other-drug baseline of 0.560. On the HDACs it is still under that baseline (0.970) and under the split-half ceiling (0.983). Discrimination of the draw stays 0.667. Significant genes on the draw fall from about 8,150 to about 6,900, still well above the 2,600–2,800 real genes on the HDACs. The tilted `context` readout drops slightly (0.978 → 0.948 on the HDACs, 0.883 → 0.819 on the diverse cohort). A forward is 1.3–1.7 s on the machine that produced the table.
+The draw moves toward the real expression change on both cohorts, and swapping or removing context moves it about three times as far. That is not a pass on the hard cohort. On the HDACs the draw goes 0.491 → 0.608, still well under the other-drug baseline of 0.970 and under the split-half ceiling of 0.983. On the diverse cohort 0.437 → 0.574 is only just above the baseline of 0.560. Discrimination of the draw stays 0.667. `icl_gain` on the sample readout stays small and gets smaller: about +0.009 → +0.005 on the HDACs, and +0.008 → +0.002 on the diverse cohort. Removing context still only shifts the mean profile by about 0.024. Significant genes on the draw fall from about 8,150 to about 6,900 (6,888 / 6,903 / 7,001 on the three HDACs), against 2,607 / 2,732 / 2,823 real. The tilted `context` readout is worse than leaving the cells alone: 0.978 → 0.948 on the HDACs and 0.883 → 0.819 on the diverse cohort, while `context_prior` stays at 0.978 and 0.883. A forward is 1.3–1.7 s on the machine that produced the table.
