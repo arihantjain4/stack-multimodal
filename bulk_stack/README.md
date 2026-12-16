@@ -12,8 +12,8 @@ Two real bulk sets: GENtoniK (GSE172544, 29 neuron samples, cocktail vs DMSO, 4 
 
 Training-free:
 
-- `depth_scale` rescales counts to the median single-cell library (~2.2k) before the log. Profiles already that shallow pass through.
-- `thin_ensemble` draws 8 binomial thinnings to that depth and averages the outputs. `pseudocell` puts those thinnings in one window.
+- `depth_scale` rescales counts to the median single-cell library before the log. That library is 2,205.5 reads, the median over every benchmark single cell (organoid cells alone sit at 2,356). The factor is `min(1, D / library)`, so profiles already that shallow pass through. Each sample stays one row. This is input formatting, not a new model: native GENtoniK is 0.293 against an LOO of 0.954, and 0.840 is the same set after `depth_scale_x1`.
+- `thin_ensemble` draws 8 binomial thinnings to that depth, runs each window separately, and averages the outputs. `pseudocell` is the only variant that stacks those thinnings into one window as if they were cells.
 - `context` keeps the neighbours' observed profile and multiplies it by the model's composition ratio, px over the neighbours' px. `context_x1_pool_prior` uses the training-pool mean instead of neighbours, so it runs on one sample.
 
 Trained, backbone frozen, on 384 ARCHS4 samples from GEO series that do not overlap the eval sets (no MCF7/A549). Ten percent held out by series. Windows are an anchor plus its nearest pool neighbours. Each step hides a random 10–40% of genes and mixes native depth with random thinnings.
@@ -24,6 +24,12 @@ Trained, backbone frozen, on 384 ARCHS4 samples from GEO series that do not over
 - `pca_imputer`: 64-PC ridge on the same pool. No STACK. The control.
 
 Output-changing parameters start at zero, so an untrained adapter matches the checkpoint.
+
+This is formatting plus frozen adapters, not a from-scratch pretrain. `src/stack` is unchanged. The published checkpoint stays frozen because the failure was library depth, and the one-line rescale recovers most of the hidden-gene loss. The trained pieces are 592k (`bulk_head`), 1.02M plus that head (`side_channel`), and 667k (`film_lora`), fit on the 384-sample pool. A backbone trained from scratch on bulk and single cells is the recommendation in [`BULK_STACK.md`](BULK_STACK.md) section 9. It was not run. Brainstorm ideas that need it are marked Arch.
+
+## What the window is
+
+The cell sampler inside STACK was not changed, and this folder does not call it. `make_windows` shuffles profiles into windows of 64 and wraps the last window so every window is full. `run_window` passes that window to `_run_attention_layers` with no attention mask, so there is no prompt, context, or query split. Every profile attends across the window. That is masked reconstruction, not `get_incontext_prediction`. Context-versus-query sampling is the sci-Plex generation path, and it still draws real cells.
 
 ## Results
 

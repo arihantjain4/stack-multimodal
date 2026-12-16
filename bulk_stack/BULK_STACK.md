@@ -16,7 +16,9 @@ The full brainstorm, written by the brainstorm agent before any adapter was trai
 - *Small trained adapters on real ARCHS4 bulk:* a 0.59M-parameter bulk output head, and a 1.0M-parameter full-depth side channel feeding that head. They give positive gains over the population mean on the cell lines (+0.044 and +0.070) and on organoid pb400 depth sweeps, without the hand-built context decoder.
 - *Single-cell behaviour:* unchanged by the training-free variants and by the gated side channel's input path. The trained output head costs about 0.02–0.03 in single-cell reconstruction, discussed in Section 7.
 
-**Caveat on downstream biology.** None of the STACK variants recovers GENtoniK drug-response fold changes as well as a plain 64-component linear (PCA-ridge) imputer trained on the same bulk pool. On imputed genes, the PCA imputer reaches r = 0.43 with the measured fold change, against 0.24–0.26 for the best STACK variants. A frozen STACK made bulk-safe is useful for embeddings and imputation, but it is not yet better than a simple bulk-native model at bulk-specific quantitative tasks. Getting there needs the architecture changes in Section 9.
+**What this is.** Formatting into the single-cell count scale, then small adapters around the frozen checkpoint. Not a from-scratch pretrain. `src/stack` is untouched, and the weights stay `arcinstitute/Stack-Large-Aligned`. The reason for stopping there is the diagnosis below: the collapse is library depth, and rescaling to D = 2,205.5 reads (the median library of every benchmark single cell) recovers most of the hidden-gene loss with no new backbone. The trained pieces are the 0.59M bulk head, the 1.0M side channel, and the 667k FiLM+LoRA, all fit on 384 ARCHS4 samples from series disjoint from evaluation. Section 9 is the from-scratch dual-modality model. Brainstorm rows marked Arch need that pretrain, and none of them were run.
+
+**Caveat on downstream biology.** None of the STACK variants recovers GENtoniK drug-response fold changes as well as a plain 64-component linear (PCA-ridge) imputer trained on the same bulk pool. On imputed genes, the PCA imputer reaches r = 0.43 with the measured fold change, against 0.24–0.26 for the best STACK variants (`treatment_effect.csv`: mean of the four lines is 0.429 for the PCA control, 0.262 for `thin_ensemble_x1`, 0.073 for unmodified STACK). A frozen STACK made bulk-safe is useful for embeddings and imputation, but it is not yet better than a simple bulk-native model at bulk-specific quantitative tasks. The 0.84 GENtoniK number is `depth_scale_x1`, not the checkpoint on native counts (native `recon_r` 0.293 against an LOO of 0.954). Getting the drug-response task right needs the architecture changes in Section 9.
 
 ## 2. What was compared
 
@@ -163,7 +165,15 @@ Shortlist mapping: S1 → `depth_scale_*` / `thin_ensemble_*`; S2 → `context_x
 
 ## 6. What was implemented
 
-Every variant is a *runner*: a function from a window of counts (and a hidden-gene mask) to embeddings and px. One benchmark (`evaluate.py`) scores all of them identically. All runners are built from `config.yaml` (`adapter.variants`) in `run_variants.make_runner`. The reference depth D is `auto`: the median library of all benchmark single cells (2,205.5 reads). Every target depth is a multiple of it.
+Every variant is a *runner*: a function from a window of counts (and a hidden-gene mask) to embeddings and px. One benchmark (`evaluate.py`) scores all of them identically. All runners are built from `config.yaml` (`adapter.variants`) in `run_variants.make_runner`. The reference depth D is `auto`: the median library of all benchmark single cells (2,205.5 reads). Every target depth is a multiple of it. Organoid cells alone have median library 2,356; that is not D.
+
+### What attention does on a bulk window
+
+`src/stack` was not modified, including `_run_attention_layers`. That function runs the existing layers on the token tensor it is given. It does not sample cells. Sampling, such as it is, is in this folder.
+
+`make_windows` (`stack_ops.py`) shuffles profiles into windows of `benchmark.window_size` (64). The last window wraps with the front of the permutation so every window is full. `run_window` log1p's the counts (or applies the runner's `transform`), zeroes the hidden genes, and calls `model._run_attention_layers(tokens)` with no `gene_attn_mask`. There is no prompt block, no context block, and no query block. Every profile in the window attends across the window. This is the masked-reconstruction forward used by `get_latent_representation`, not `get_incontext_prediction`.
+
+`depth_scale` keeps one row per sample and multiplies counts by `min(1, target / library)` before the log. It does not draw a population of cells. `thin_ensemble` draws K = 8 binomial thinnings and averages separate forwards. `pseudocell` is the only variant that concatenates those thinnings into the cell axis of one window and averages the outputs per sample. The random context-versus-query draw is the sci-Plex generation path (`stack_benchmark`, `get_incontext_prediction` with a prompt ratio and a context ratio). It still samples real cells, and this folder does not call it.
 
 ### Training-free
 
